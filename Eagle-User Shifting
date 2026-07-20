@@ -1,0 +1,120 @@
+HUKERI,GLBHUKERI,TMPHUKERI 
+
+select username,default_tablespace from dba_users where username='UATZPBANK';   NVMBNK_NAVAPUR   
+select username,default_tablespace from dba_users where default_tablespace='LMCOBNK_LASALGAON1';     SHEDBAL_BANK  nvmbnk
+select username,default_tablespace from dba_users where username='ZPBANK';    TIRUPATI   Tirumalanew TIRUPATI_NEW
+select username,default_tablespace from dba_users where username like'%GANRAJ%';   
+
+drop user PRAGATIUAT cascade;
+
+create USER PRAGATIUAT IDENTIFIED BY PRAGATIUAT default tablespace PRAGATIUAT;
+create USER TMPHUKERI IDENTIFIED BY TMPHUKERI default tablespace BANKTEMP;
+
+
+
+Required grants to user
+
+/oracleapp/setup/root/grants.txt
+
+(on VITHAL)
+
+alter user HUKERI identified by HUKERI_1;
+alter user GLBHUKERI identified by GLBHUKERI_1;
+alter user ORACOREHUKERI identified by ORACOREHUKERI_1;
+alter user TMPHUKERI identified by TMPHUKERI_1;
+
+(On VITHAL)
+
+expdp TIRUMALA/TIRUMALA schemas=TIRUMALA directory=PROD_EXPDP dumpfile=TIRUMALA_7_NOV_22.dmp logfile=expdpTIRUMALA_7_NOV_22.log version=10.2 
+expdp ZPBANK/ZPBANK schemas=ZPBANK directory=EAGLE_PROD_EXPDP dumpfile=ZPBANK_13_DEC_22.dmp logfile=expdpZPBANK_13_DEC_22.log version=10.2 
+expdp INDNANBNK/INDNANBNK schemas=INDNANBNK directory=EAGLE_PROD_EXPDP dumpfile=INDNANBNK_19_OCT_22.dmp logfile=expdpINDNANBNK_19_OCT_22.log version=10.2
+
+impdp TIRUMALANEW/TIRUMALANEW directory=FALCON_EXPDP dumpfile=TIRUMALA_7_NOV_22.dmp logfile=impdpTIRUMALANEW_7_NOV_22.log REMAP_SCHEMA=TIRUMALA:TIRUMALANEW REMAP_TABLESPACE=TIRUPATI:TIRUPATI_NEW transform=OID:n
+
+
+impdp UATZPBANK/UATZPBANK schemas=UATZPBANK directory=FALCON_EXPDP dumpfile=ZPBANK_13_DEC_22.dmp logfile=expdpUATZPBANK_13_DEC_22.log REMAP_SCHEMA=ZPBANK:UATZPBANK REMAP_TABLESPACE=ZPBANK:UATZPBANK 
+
+impdp UATOMERGA/UATOMERGA directory=FALCON_EXPDP dumpfile=OMERGA_6_DEC_22.dmp logfile=impdpUATOMERGA_6_DEC_22.log REMAP_SCHEMA=OMERGA:UATOMERGA REMAP_TABLESPACE=WANICBS:WANICBSTEST transform=OID:n
+
+
+
+(On EAGLE)
+
+create USER NVMBNK IDENTIFIED BY NVMBNK default tablespace NVMBNK_NAVAPUR;
+
+impdp DYPATILUAT/DYPATILUAT directory=FALCON_EXPDP dumpfile=DYPATIL_10_OCT_22.dmp logfile=impdpDYPATILUAT_10_OCT_22.log REMAP_SCHEMA=DYPATIL:DYPATILUAT REMAP_TABLESPACE=DYPATIL:DYPATILUAT transform=OID:n 
+impdp HUKERI/HUKERI schemas=HUKERI directory=FALCON_EXPDP dumpfile=HUKERI_23_SEP_22.dmp logfile=impdpSHUKERI_23_SEP_22.log REMAP_TABLESPACE=HUKERI:HUKERITEST1 transform=OID:n
+impdp NIPHADBNK/NIPHADBNK schemas=NIPHADBNK directory=PROD_EXPDP dumpfile=niphadbnkfull.dmp logfile=impdpniphadbnk_6_OCT_22.log TABLE_EXISTS_ACTION=REPLACE transform=OID:n
+
+impdp CHANDGAD/CHANDGAD directory=FALCON_EXPDP dumpfile=CHANDGAD_10_NOV_22.dmp logfile=impdpCHANDGAD_10_NOV_22.log transform=OID:n
+
+impdp ORACOREPUSHPANJALI/ORACOREPUSHPANJALI schemas=ORACOREPUSHPANJALI directory=SHIVAY_PROD_EXPDP dumpfile=ORACOREPUSHPANJALI_24_DEC_20.dmp logfile=impdpORACOREPUSHPANJALI_24_DEC-20.log  REMAP_SCHEMA=ORACOREPUSHPA:ORACOREPUSHPANJALI TABLE_EXISTS_ACTION=REPLACE
+
+
+alter user HUKERI account unlock;
+alter user GLBHUKERI account unlock;
+alter user TMPHUKERI account unlock;
+
+conn HUKERI/HUKERI
+select count(*) from user_tables;
+conn GLBHUKERI/GLBHUKERI
+select count(*) from user_tables;
+conn TMPHUKERI/TMPHUKERI
+select count(*) from user_tables;
+
+===================================================================================================
+
+create user LMCOBNKLTEST identified by LMCOBNKLTEST  default tablespace LMCOBNK_LASALGAON1;
+expdp LMCOBNKL/LMCOBNKL schemas=LMCOBNKL  directory=EAGLE_PROD_EXPDP dumpfile=LMCOBNKL_06_OCT_21.dmp logfile=expdpLMCOBNKL_06_OCT_21.log version=10.2
+impdp LMCOBNKLTEST/LMCOBNKLTEST directory=FALCON_EXPDP dumpfile=LMCOBNKL_06_OCT_21.dmp logfile=impdpLMCOBNKL_06_OCT_21.log TABLE_EXISTS_ACTION=REPLACE remap_schema=LMCOBNKL:LMCOBNKLTEST  REMAP_TABLESPACE=LMCOBNK_LASALGAON:LMCOBNK_LASALGAON1 transform=OID:n
+	
+PEOPLE_PACHORA1	
+create user PPLCOBNKTEST identified by PPLCOBNKTEST  default tablespace PEOPLE_PACHORA1;	
+impdp PPLCOBNKTEST/PPLCOBNKTEST directory=FALCON_EXPDP dumpfile=PPLCOBNK_22OCT20.dmp logfile=impdpPPLCOBNK_06_OCT_21.log TABLE_EXISTS_ACTION=REPLACE remap_schema=PPLCOBNK:PPLCOBNKTEST  REMAP_TABLESPACE=PEOPLE_PACHORA:PEOPLE_PACHORA1 transform=OID:n
+
+
+SANTDNYEUPI
+ORACORESANTDNYEUPI
+
+SHREERMNSPUPI
+ORACORESHREERMNSPUPI	
+
+
+
+create user SHREERMNSPUPI identified by SHREERMNSPUPI  default tablespace UPIAPP;
+create user ORACORESHREERMNSPUPI identified by ORACORESHREERMNSPUPI  default tablespace UPIAPP;
+
+expdp SANTDNYEUPI/SANTDNYEUPI schemas=SANTDNYEUPI  directory=SHIVAY_PROD_EXPDP dumpfile=SANTDNYEUPI_19_OCT_21.dmp logfile=expdpSANTDNYEUPI_8_OCT_21.log version=10.2
+expdp ORACORESANTDNYEUPI/ORACORESANTDNYEUPI schemas=ORACORESANTDNYEUPI  directory=SHIVAY_PROD_EXPDP dumpfile=ORACORESANTDNYEUPI_8_OCT_21.dmp logfile=expdpORACORESANTDNYEUPI_8_OCT_21.log version=10.2
+
+impdp SHREERMNSPUPI/SHREERMNSPUPI directory=SHIVAY_PROD_EXPDP dumpfile=SANTDNYEUPI_8_OCT_21.dmp logfile=expdpSANTDNYEUPI_8_OCT_21.log TABLE_EXISTS_ACTION=REPLACE remap_schema=SANTDNYEUPI:SHREERMNSPUPI transform=OID:n
+impdp ORACORESHREERMNSPUPI/ORACORESHREERMNSPUPI directory=SHIVAY_PROD_EXPDP dumpfile=ORACORESANTDNYEUPI_8_OCT_21.dmp logfile=expdpORACORESANTDNYEUPI_8_OCT_21.log TABLE_EXISTS_ACTION=REPLACE remap_schema=ORACORESANTDNYEUPI:ORACORESHREERMNSPUPI transform=OID:n
+
+conn SANTDNYEUPI/SANTDNYEUPI
+select count(*) from tab;
+conn ORACORESANTDNYEUPI/ORACORESANTDNYEUPI
+select count(*) from tab;
+
+conn SHREERMNSPUPI/SHREERMNSPUPI
+select count(*) from tab;
+conn ORACORESHREERMNSPUPI/ORACORESHREERMNSPUPI
+select count(*) from tab;
+
+
+
+
+
+
+
+
+expdp JAIKALI/JAIKALI schemas=JAIKALI directory=EAGLE_PROD_EXPDP dumpfile=JAIKALI_12_DEC_2022.dmp logfile=expdpJAIKALI_12_DEC_2022.log version=10.2 content=METADATA_ONLY
+
+impdp JAIKALI/JAIKALI schemas=JAIKALI directory=PROD_EXPDP dumpfile=JAIKALI_12_DEC_2022.dmp logfile=impdpJAIKALI_12_DEC_2022.log transform=OID:n
+
+
+
+
+expdp KALAKRUTI/KALAKRUTI schemas=KALAKRUTI directory=VISHNU_EXPDP dumpfile=KALAKRUTI_15-4-22.dmp logfile=PRAGATI_meta_15-4-22.log content=METADATA_ONLY
+impdp NISHANT/NISHANT schemas=NISHANT directory=PROD_EXPDP dumpfile=NISHANT_meta_15-4-22.dmp logfile=NISHANT_1_meta_15-4-22.log
+
+expdp KALAKRUTI/KALAKRUTI schemas=KALAKRUTI directory=VISHNU_EXPDP dumpfile=KALAKRUTI-$(date +%Y%m%d%H).bak logfile=exp_KALAKRUTI.log exclude=SYNONYM,PACKAGE_SPEC,VIEW,PACKAGE_BODY,MATERIALIZED_VIEW,MATERIALIZED_VIEW_LOG,PACKAGE,FUNCTION,PROCEDURE,STATISTICS,TABLE:"like'%MATVIEW%'"

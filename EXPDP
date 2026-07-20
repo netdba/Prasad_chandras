@@ -1,0 +1,14 @@
+Vikrant
+=========================
+ expdp KRDMRCCSMB/KRDMRCCSMB schemas=KRDMRCCSMB  directory=PROD_EXPDP dumpfile=KRDMRCCSMB_13_SEP_20.dmp logfile=expdpKRDMRCCSMB_13_SEP_20 version=10.2
+ expdp KRDMRCCSMOB/KRDMRCCSMOB schemas=KRDMRCCSMOB  directory=PROD_EXPDP dumpfile=KRDMRCCSMOB_13_SEP_20.dmp logfile=expdpKRDMRCCSMOB_13_SEP_20 version=10.2
+ 
+ 
+  
+ impdp UATPRAGATI/UATPRAGATI schemas=UATPRAGATI directory=PROD_EXPDP dumpfile=PRAGATI_26-june-23.dmp logfile=PRAGATI_26-june-23_imp.log remap_tablespace=PRAGATI:UATPRAGATI remap_schema=PRAGATI:UATPRAGATI
+
+impdp UATPRAGATI/UATPRAGATI directory=BANK_EXPDP dumpfile=PRAGATI_26-june-23.dmp logfile=PRAGATI_26-june-23.log remap_schema=PRAGATI:UATPRAGATI remap_tablespace=PRAGATI_BANK:UATPRAGATI transform=OID:n
+
+impdp CHANDGAD/CHANDGAD directory=BANK_EXPDP dumpfile=CHANDGAD-EXP.dmp logfile=CHANDGAD-IMP.log remap_schema=CHANDGAD:UATCHANDGAD remap_tablespace=CHANDGAD:UATCHANDGAD transform=OID:n
+
+impdp JANTABANK/JANTABANK directory=BANK_EXPDP dumpfile=JANTABANK-07-08-23.dmp logfile=JANTABANK-07-08.log remap_tablespace=JANTABANK_SATARA:JANTABANK transform=OID:n

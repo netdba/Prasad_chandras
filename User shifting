@@ -1,0 +1,364 @@
+VIROBANSP	GLBVIROBANSP	ORACOREVIROBANSP	TMPVIROBANSP	VIROBANSPMOB	VIROBANSPMB	
+
+
+select DISTINCT OWNER,TABLESPACE_NAME from dba_tables where OWNER='
+
+select username,default_tablespace from dba_users where username='VITHALPAN';         SHRIOM_LATUR    1624 MB
+select username,default_tablespace from dba_users where username='GLBVITL';      VIROBA_NSP
+select username,default_tablespace from dba_users where username='ORACOREVITHALPAN';  ORACORE
+select username,default_tablespace from dba_users where username='JSPMANGAL1';      BANKTEMP
+select username,default_tablespace from dba_users where username='AHNSPMAL';      MOBILEAPP
+select username,default_tablespace from dba_users where username='VIROBANSPMB';       MOBILEAPP
+      
+
+2)create tablespace on server which have to shifting users(OEM)--On Vithal
+
+3)create user assign particuler user to respected tablespace
+
+create user VITHALPAN identified by VITHALPAN default tablespace VITHALPAN;
+create user GLBVITL identified by GLBVITL  default tablespace VITHALPAN;
+create user ORACOREVITHALPAN identified by ORACOREVITHALPAN  default tablespace ORACORE;
+create user TMPVIROBANSP identified by TMPVIROBANSP  default tablespace BANKTEMP;
+create user VIROBANSPMOB identified by VIROBANSPMOB  default tablespace MOBILEAPP;
+create user VIROBANSPMB identified by VIROBANSPMB  default tablespace MOBILEAPP;
+
+
+4)Required grants to user
+
+VIROBANSP,GLBVIROBANSP,ORACOREVIROBANSP,TMPVIROBANSP,VIROBANSPMOB,VIROBANSPMB	
+
+5)check active and inactive session (On VIshnu)
+
+6)alter user on vishnu instance
+
+alter user VIROBANSP identified by VIROBANSP_1;
+alter user GLBVIROBANSP identified by GLBVIROBANSP_1;
+alter user ORACOREVIROBANSP identified by ORACOREVIROBANSP_1;
+alter user TMPVIROBANSP identified by TMPVIROBANSP_1;
+alter user VIROBANSPMOB identified by VIROBANSPMOB_1;
+alter user VIROBANSPMB identified by VIROBANSPMB_1;
+
+ 
+7) Check active and inactive session
+
+
+8) expdp
+
+expdp SHRIOM/SHRIOM schemas=SHRIOM directory=PROD_EXPDP dumpfile=SHRIOM_2_NOV_22.dmp logfile=expdpSHRIOM_2_NOV_22.log version=10.2
+expdp GLBSROM/GLBSROM schemas=GLBSROM  directory=PROD_EXPDP dumpfile=GLBSROM_2_NOV_22.dmp logfile=expdpGLBSROM_2_NOV_22.log version=10.2
+expdp ORACORESHRIOM/ORACORESHRIOM schemas=ORACORESHRIOM directory=PROD_EXPDP dumpfile=ORACORESHRIOM_2_NOV_22.dmp logfile=expdpORACORESHRIOM_22_OCT_20.log version=10.2
+
+impdp SHRIOM/SHRIOM directory=FALCON_EXPDP dumpfile=SHRIOM_2_NOV_22.dmp logfile=impdpSHRIOM_2_NOV_22.log TABLE_EXISTS_ACTION=REPLACE transform=OID:n  
+impdp GLBSROM/GLBSROM directory=FALCON_EXPDP dumpfile=GLBSROM_2_NOV_22.dmp logfile=impdpGLBSROM_2_NOV_22.log TABLE_EXISTS_ACTION=REPLACE transform=OID:n  
+impdp ORACORESHRIOM/ORACORESHRIOM directory=FALCON_EXPDP dumpfile=ORACORESHRIOM_2_NOV_22.dmp logfile=impdpORACORESHRIOM_2_NOV_22.log TABLE_EXISTS_ACTION=REPLACE transform=OID:n  
+
+
+
+
+expdp system/Isro2001 schemas=VITHALPAN  directory=PROD_EXPDP dumpfile=VITHALPAN_21_NOV_22.dmp logfile=expdpVITHALPAN_21_NOV_22.log version=10.2
+expdp system/Isro2001 schemas=GLBVITL directory=PROD_EXPDP dumpfile=GLBVITL_21_NOV_22.dmp logfile=expdpGLBVITL_21_NOV_22.log version=10.2
+expdp system/Isro2001 schemas=ORACOREVITHALPAN directory=PROD_EXPDP dumpfile=ORACOREVITHALPAN_21_NOV_22.dmp logfile=expdpORACOREVITHALPAN_21_NOV_22.log version=10.2
+
+expdp system/Rukhamini786 schemas=SANJIVANI directory=PROD_EXPDP network_link=PROD_EXPDP dumpfile=SANJIVANI_7_MAY_22.DMP logfile=exp_SANJIVANI.log  version=10.2
+expdp system/Rukhamini786 schemas=VIDSAKOLI directory=PROD_EXPDP network_link=PROD_EXPDP dumpfile=VIDSAKOLI_2_MAY_22.DMP logfile=exp_VIDSAKOLI.log  version=10.2
+expdp system/Rukhamini786 schemas=MNSAUSAR3 directory=PROD_EXPDP network_link=PROD_EXPDP dumpfile=MNSAUSAR3_2_MAY_22.DMP logfile=exp_MNSAUSAR3.log  version=10.2
+
+expdp system/Rukhamini786 schemas=SHARNIRA directory=PROD_EXPDP network_link=PROD_EXPDP dumpfile=SHARNIRA_28_APR_22.DMP logfile=exp_SHARNIRA.log  version=10.2
+expdp system/Rukhamini786 schemas=GLBSHAR directory=PROD_EXPDP network_link=PROD_EXPDP dumpfile=GLBSHAR_28_APR_22.DMP logfile=exp_GLBSHAR.log  version=10.2
+expdp system/Rukhamini786 schemas=ORACORESHARNIRA directory=PROD_EXPDP network_link=PROD_EXPDP dumpfile=ORACORESHARNIRA_28_APR_22.DMP logfile=exp_ORACORESHARNIRA.log  version=10.2
+
+create user FINCOV2 identified by FINCOV2 default tablespace SHARNIRA_ANJANGAON;
+create user GLBFINCOV2 identified by GLBFINCOV2 default tablespace SHARNIRA_ANJANGAON;
+create user ORACOREFINCOV2 identified by ORACOREFINCOV2 default tablespace ORACORE;
+
+impdp VITHALPAN/VITHALPAN directory=FALCON_EXPDP dumpfile=VITHALPAN_21_NOV_22.dmp logfile=impdpVITHALPAN_21_NOV_22.log TABLE_EXISTS_ACTION=REPLACE transform=OID:n  
+impdp GLBVITL/GLBVITL directory=FALCON_EXPDP dumpfile=GLBVITL_21_NOV_22.dmp logfile=impdpGLBVITL_21_NOV_22.log REMAP_SCHEMA=GLBSHAR:GLBFINCOV2  
+impdp ORACOREVITHALPAN/ORACOREVITHALPAN directory=FALCON_EXPDP dumpfile=ORACOREVITHALPAN_21_NOV_22.dmp logfile=impdpORACOREVITHALPAN_21_NOV_22.log remap_tablespace=GORESH_GBSSP:GORESH_GBSSP1  
+
+RUPANSP,GLBRUPANSP,TMPRUPANSP
+SAISKAIJ,GLBSAISKAIJ,TMPSAISKAIJ
+
+expdp system/Parvati786 schemas=RAJCBS directory=SHIVAY_EXPDP network_link=LINK_EXPDP dumpfile=RAJCBS_6_SEP_22.DMP logfile=exp_RAJCBS.log version=10.2
+
+expdp system/Rukhamini786 schemas=MAULINIDHI directory=PROD_EXPDP network_link=PROD_EXPDP dumpfile=MAULINIDHI_11_AUG_22.DMP logfile=exp_MAULINIDHI.log version=10.2
+
+expdp system/Vishnu786 schemas=VITAUCCS directory=PROD_EXPDP network_link=PROD_EXPDP dumpfile=VITAUCCS_13_JULY_22.DMP logfile=exp_VITAUCCS.log version=10.2
+
+expdp system/Fighter786 schemas=ZPBANK directory=EAGLE_PROD_EXPDP dumpfile=ZPBANK-$(date +%Y%m%d%H).bak logfile=exp_ZPBANK.log exclude=SYNONYM,PACKAGE_SPEC,VIEW,PACKAGE_BODY,MATERIALIZED_VIEW,MATERIALIZED_VIEW_LOG,PACKAGE,FUNCTION,PROCEDURE,STATISTICS,TABLE:"like'%MATVIEW%'" version=10.2
+
+expdp system/Fighter786 schemas=OMERGA directory=EAGLE_PROD_EXPDP network_link=PROD_EXPDP dumpfile=OMERGA_17_AUG_22.DMP logfile=exp_OMERGA.log version=10.2
+
+
+impdp RAJCBS/RAJCBS schemas=RAJCBS directory=FALCON_EXPDP dumpfile=RAJCBS_6_SEP_22.DMP logfile=impdpRAJCBS_6_SEP_2022.log TABLE_EXISTS_ACTION=REPLACE
+
+impdp NISHANT1/NISHANT1 directory=FALCON_EXPDP dumpfile=NISHANT_13_MAY_22.DMP logfile=impdpNISHANT1_13_MAY_22.log  REMAP_SCHEMA=NISHANT:NISHANT1 REMAP_TABLESPACE=NISHANT:NISHANT1 transform=OID:n 
+
+
+
+9)gzip 
+
+10) win copy on f:/ 
+
+11)filzzila
+
+12winscp (vithal)
+
+13)gunzip
+
+14)IMPDP
+
+
+expdp system/Laxmi786 schemas=KRDMRCCS  directory=PROD_EXPDP dumpfile=KRDMRCCS_5_APR_22.dmp logfile=expdpKRDMRCCS_5_APR_22.log version=10.2
+expdp system/Laxmi786 schemas=BHAGYAN  directory=PROD_EXPDP dumpfile=BHAGYAN_5_APR_22.dmp logfile=expdpBHAGYAN_5_APR_22.log version=10.2
+
+
+
+impdp VIROBANSP/VIROBANSP schemas=VIROBANSP directory=V_IMP_EXP_DP_2 dumpfile=VIROBANSP_22_SEP_20.dmp logfile=impdpVIROBANSP_22_SEP-20.log TABLE_EXISTS_ACTION=REPLACE
+impdp GLBVIROBANSP/GLBVIROBANSP schemas=GLBVIROBANSP directory=V_IMP_EXP_DP_2 dumpfile=GLBVIROBANSP_22_SEP_20.dmp logfile=impdpGLBVIROBANSP_22_SEP-20.log TABLE_EXISTS_ACTION=REPLACE
+impdp ORACOREVIROBANSP/ORACOREVIROBANSP schemas=ORACOREVIROBANSP directory=V_IMP_EXP_DP_2 dumpfile=ORACOREVIROBANSP_22_SEP_20.dmp logfile=impdpORACOREVIROBANSP_22_SEP-20.log TABLE_EXISTS_ACTION=REPLACE
+impdp TMPVIROBANSP/TMPVIROBANSP schemas=TMPVIROBANSP directory=V_IMP_EXP_DP_2 dumpfile=TMPVIROBANSP_22_SEP_20.dmp logfile=impdpTMPVIROBANSP_22_SEP-20.log TABLE_EXISTS_ACTION=REPLACE
+impdp VIROBANSPMOB/VIROBANSPMOB schemas=VIROBANSPMOB directory=V_IMP_EXP_DP_2 dumpfile=VIROBANSPMOB_22_SEP_20.dmp logfile=impdpVIROBANSPMOB_22_SEP-20.log TABLE_EXISTS_ACTION=REPLACE
+impdp VIROBANSPMB/VIROBANSPMB schemas=VIROBANSPMB directory=V_IMP_EXP_DP_2 dumpfile=VIROBANSPMB_22_SEP_20.dmp logfile=impdpVIROBANSPMB_22_SEP-20.log TABLE_EXISTS_ACTION=REPLACE
+
+
+
+conn ORACOREPUSHPANJALI/ORACOREPUSHPANJALI
+select count(*) from user_tables;
+conn GLBVIROBANSP/GLBVIROBANSP
+select count(*) from user_tables;
+conn ORACOREVIROBANSP/ORACOREVIROBANSP
+select count(*) from user_tables;
+conn TMPVIROBANSP/TMPVIROBANSP
+select count(*) from user_tables;
+conn VIROBANSPMOB/VIROBANSPMOB
+select count(*) from user_tables;
+conn VIROBANSPMB/VIROBANSPMB
+select count(*) from user_tables;
+
+
+alter user VIROBANSP account unlock;
+alter user GLBVIROBANSP account unlock;
+alter user ORACOREVIROBANSP account unlock;
+alter user TMPVIROBANSP account unlock;
+alter user VIROBANSPMOB account unlock;
+alter user VIROBANSPMB account unlock;
+
+
+
+
+
+
+
+select username,default_tablespace from dba_users where username='ORACOREPUSHPA'; 
+
+create user ORACOREPUSHPANJALI identified by ORACOREPUSHPANJALI default tablespace ORACORE;
+
+expdp ORACOREPUSHPA/ORACOREPUSHPA schemas=ORACOREPUSHPA  directory=VISHNU_PROD_EXPDP dumpfile=ORACOREPUSHPA_24_DEC_20.dmp logfile=expdpORACOREPUSHPA_24_DEC_20.log version=10.2
+
+impdp ORACOREPUSHPANJALI/ORACOREPUSHPANJALI schemas=ORACOREPUSHPANJALI directory=SHIVAY_PROD_EXPDP dumpfile=ORACOREPUSHPANJALI_24_DEC_20.dmp logfile=impdpORACOREPUSHPANJALI_24_DEC-20.log  REMAP_SCHEMA=ORACOREPUSHPA:ORACOREPUSHPANJALI TABLE_EXISTS_ACTION=REPLACE
+
+
+
+select username,default_tablespace from dba_users where username='YOGIRAJNSP';
+select username,default_tablespace from dba_users where username='MODERN';
+select username,default_tablespace from dba_users where username='DESAIGUNJ';
+select username,default_tablespace from dba_users where username='JAYMALNSP';
+select username,default_tablespace from dba_users where username='MAASAHEB';
+select username,default_tablespace from dba_users where username='SHIVSAGAR';
+select username,default_tablespace from dba_users where username='ARIHANT';
+select username,default_tablespace from dba_users where username='VISHWNNSP';
+select username,default_tablespace from dba_users where username='SAIBABANSP';
+select username,default_tablespace from dba_users where username='RTGSNEFTJSP';
+
+select username,default_tablespace from dba_users where default_tablespace='YOGIRAJ_BANER';
+select username,default_tablespace from dba_users where default_tablespace='MODERN';
+select username,default_tablespace from dba_users where default_tablespace='DESAIGUNJ';
+select username,default_tablespace from dba_users where default_tablespace='JAYMALHAR_NSP';
+select username,default_tablespace from dba_users where default_tablespace='MAASAHEB_GBSP';
+select username,default_tablespace from dba_users where default_tablespace='SHIVSAGAR_CCS';
+select username,default_tablespace from dba_users where default_tablespace='ARIHANT_NSP';
+select username,default_tablespace from dba_users where default_tablespace='VISHWANATH_NSP';
+select username,default_tablespace from dba_users where default_tablespace='SAIBABA_CHAKAN';
+select username,default_tablespace from dba_users where default_tablespace='USERS';
+====================================================================================================================================
+conn CITOBRJM/CITOBRJM_55
+select count(*) from tab;
+select count(*) from acbk;
+conn GLBCITOB/GLBCITOB_56
+select count(*) from tab;
+conn ORACORECITOBRJM/ORACORECITOBRJM_57
+select count(*) from tab;
+select name,open_mode from v$database;
+
+conn CITOBRJM/Rj#47CbI
+select count(*) from tab;
+select count(*) from acbk;
+conn GLBCITOB/GLBCITOB
+select count(*) from tab;
+conn ORACORECITOBRJM/ORACORECITOBRJM
+select count(*) from tab;
+select name,open_mode from v$database;
+
+
+conn SADGURUMB/SADGURUMB
+select count(*) from tab;
+conn SADGURUMOB/SADGURUMOB
+select count(*) from tab;
+select name,open_mode from v$database;
+
+
+===================================================================================
+
+
+
+conn JANHITMB/JANHITMB_10
+select count(*) from tab;
+conn SPMGBSPMOB/SPMGBSPMOB_13
+select count(*) from tab;
+select name,open_mode from v$database;
+
+
+
+conn JANHITMB/JANHITMB
+select count(*) from tab;
+conn SPMGBSPMOB/SPMGBSPMOB	
+select count(*) from tab;
+select name,open_mode from v$database;
+
+
+========================================================================================
+conn RUPAMULTIUPI/RUPAMULTIUPI
+select count(*) from user_tables;
+conn ORACORERUPAMULTIUPI/ORACORERUPAMULTIUPI
+select count(*) from user_tables;
+conn SADGURUUPI/SADGURUUPI
+select count(*) from user_tables;
+conn ORACORESADGURUUPI/ORACORESADGURUUPI
+select count(*) from user_tables;
+
+======================================================================
+
+conn SMRTABNK/SMRTABNK_5
+select count(*) from acbk;
+select count(*) from user_tables;
+conn GLBSMRTABNK/GLBSMRTABNK_6
+select count(*) from user_tables;
+conn ORACORESMRTABNK/ORACORESMRTABNK_7
+select count(*) from user_tables;
+
+
+conn SMRTABNK/SMRTABNK
+select count(*) from acbk;
+select count(*) from user_tables;
+conn GLBSMRTABNK/GLBSMRTABNK
+select count(*) from user_tables;
+conn ORACORESMRTABNK/ORACORESMRTABNK
+select count(*) from user_tables;
+
+==============================================================================
+
+conn DYPATIL/DYPATIL_1
+select count(*) from acbk;
+select count(*) from user_tables;
+conn GLBDYPATIL/GLBDYPATIL_2
+select count(*) from user_tables;
+conn ORACOREDYPATIL/ORACOREDYPATIL_3
+select count(*) from user_tables;
+conn DYPATILMOB/DYPATILMOB_4;
+select count(*) from user_tables;
+
+conn DYPATIL/DYPATIL
+select count(*) from acbk;
+select count(*) from user_tables;
+conn GLBDYPATIL/GLBDYPATIL
+select count(*) from user_tables;
+conn ORACOREDYPATIL/ORACOREDYPATIL
+select count(*) from user_tables;
+conn DYPATILMOB/DYPATILMOB;
+select count(*) from user_tables;
+
+======================================================================================s
+conn YMCOBANK/YMCOBANK_1
+select count(*) from acbk;
+select count(*) from user_tables;
+conn YMCOBANKMOB/YMCOBANKMOB_2
+select count(*) from user_tables;
+conn GLBYMCOBANK/GLBYMCOBANK_3
+select count(*) from user_tables;
+conn ORACOREYMCOBANKHOMBR/ORACOREYMCOBANKHOMBR_4
+select count(*) from user_tables;
+onn ORACOREYMCOBANK/ORACOREYMCOBANK_5
+select count(*) from user_tables;
+
+conn YMCOBANK/YMCOBANK
+select count(*) from acbk;
+select count(*) from user_tables;
+conn YMCOBANKMOB/YMCOBANKMOB
+select count(*) from user_tables;
+conn GLBYMCOBANK/GLBYMCOBANK
+select count(*) from user_tables;
+conn ORACOREYMCOBANKHOMBR/ORACOREYMCOBANKHOMBR;
+select count(*) from user_tables;
+onn ORACOREYMCOBANK/ORACOREYMCOBANK;
+select count(*) from user_tables;
+====================================================================================================================================
+Marcos to Tirupati
+
+NCMCCS	GLBNCMG	ORACORENCMCCS	NCMCCSMOB	NCMCCSMB		
+
+
+select username,default_tablespace from dba_users where username='VITHALPAN';         SHRIOM_LATUR    1624 MB
+select username,default_tablespace from dba_users where username='GLBVITL';      VIROBA_NSP
+select username,default_tablespace from dba_users where username='ORACOREVITHALPAN';  ORACORE
+select username,default_tablespace from dba_users where username='JSPMANGAL1';      BANKTEMP
+select username,default_tablespace from dba_users where username='AHNSPMAL';      MOBILEAPP
+select username,default_tablespace from dba_users where username='VIROBANSPMB';       MOBILEAPP
+      
+
+2)create tablespace on server which have to shifting users(OEM)--On Vithal
+
+3)create user assign particuler user to respected tablespace
+
+create user VITHALPAN identified by VITHALPAN default tablespace VITHALPAN;
+create user GLBVITL identified by GLBVITL  default tablespace VITHALPAN;
+create user ORACOREVITHALPAN identified by ORACOREVITHALPAN  default tablespace ORACORE;
+create user TMPVIROBANSP identified by TMPVIROBANSP  default tablespace BANKTEMP;
+create user VIROBANSPMOB identified by VIROBANSPMOB  default tablespace MOBILEAPP;
+create user VIROBANSPMB identified by VIROBANSPMB  default tablespace MOBILEAPP;
+
+
+4)Required grants to user
+
+VIROBANSP,GLBVIROBANSP,ORACOREVIROBANSP,TMPVIROBANSP,VIROBANSPMOB,VIROBANSPMB	
+
+5)check active and inactive session (On VIshnu)
+
+6)alter user on vishnu instance
+
+alter user NCMCCS identified by NCMCCS_11;
+alter user GLBNCMG identified by GLBNCMG_12;
+alter user ORACORENCMCCS identified by ORACORENCMCCS_13;
+alter user NCMCCSMOB identified by NCMCCSMOB_14;
+alter user NCMCCSMOB identified by NCMCCSMOB_15;
+alter user NCMCCSMB identified by NCMCCSMB_16;
+
+ 
+7) Check active and inactive session
+
+
+8) expdp
+
+expdp NCMCCS/NCMCCS_11 schemas=NCMCCS directory=PROD_EXPDP dumpfile=NCMCCS-06-MAY_25.dmp logfile=expdp-NCMCCS_2_NOV_22.log 
+expdp GLBNCMG/GLBNCMG_12 schemas=GLBNCMG  directory=PROD_EXPDP dumpfile=GLBNCMG-06-MAY_25.dmp logfile=expdp-GLBNCMG-06-MAY_25.log 
+expdp ORACORENCMCCS/ORACORENCMCCS schemas=ORACORENCMCCS directory=PROD_EXPDP dumpfile=ORACORENCMCCS-06-MAY_25.dmp logfile=expdp-ORACORENCMCCS-06-MAY_25.log  version=10.2
+
+
+impdp SHRIOM/SHRIOM directory=FALCON_EXPDP dumpfile=SHRIOM_2_NOV_22.dmp logfile=impdpSHRIOM_2_NOV_22.log TABLE_EXISTS_ACTION=REPLACE transform=OID:n  
+impdp GLBSROM/GLBSROM directory=FALCON_EXPDP dumpfile=GLBSROM_2_NOV_22.dmp logfile=impdpGLBSROM_2_NOV_22.log TABLE_EXISTS_ACTION=REPLACE transform=OID:n  
+impdp ORACORESHRIOM/ORACORESHRIOM directory=FALCON_EXPDP dumpfile=ORACORESHRIOM_2_NOV_22.dmp logfile=impdpORACORESHRIOM_2_NOV_22.log TABLE_EXISTS_ACTION=REPLACE transform=OID:n  
+
+
+
+
+
+

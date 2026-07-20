@@ -1,0 +1,88 @@
+AJINKYA, GLBAJIN,GLBAJINKYA,ORACOREAJINKYA
+
+on --Vithal (DB)
+
+select username,default_tablespace from dba_users where username like'%AJINKYA%';            
+select username,default_tablespace from dba_users where username ='AJINKYA';   
+select username,default_tablespace from dba_users where username='GLBAJIN';
+select username,default_tablespace from dba_users where username='GLBAJINKYA';
+select username,default_tablespace from dba_users where username='ORACOREAJINKYA';
+
+On---Mercury (DB)
+
+2)create tablespace on server which have to shifting users --On Mercury
+
+CREATE TABLESPACE "AJNKYAMCC" DATAFILE '+DATA/vikram/datafile/KHANDESH_BHIVANDI' SIZE 15G AUTOEXTEND ON NEXT 10K MAXSIZE UNLIMITED LOGGING FORCE LOGGING EXTENT MANAGEMENT LOCAL SEGMENT SPACE MANAGEMENT AUTO;
+
+
+3)create user assign particuler user to respected tablespace
+
+create user AJINKYA identified by AJINKYA  default tablespace AJNKYAMCC;
+create user GLBAJIN identified by GLBDESAIGUNJ  default tablespace AJNKYAMCC;
+create user GLBAJINKYA identified by ORACOREDESAIGUNJ default tablespace AJNKYAMCC;
+create user ORACOREAJINKYA identified by TMPDESAIGUNJ default tablespace ORACORE;
+
+4)Required grants to user
+
+/oracleapp/setup/grants.txt
+
+5. On --Vithal---(DB)
+
+alter user AJINKYA identified by AJINKYA_1 account unlock;;
+alter user GLBAJIN identified by GLBAJIN_1 account unlock;;
+alter user GLBAJINKYA identified by GLBAJINKYA_1account unlock;;
+alter user ORACOREAJINKYA identified by ORACOREAJINKYA_1 account unlock;;
+
+5)check active and inactive session (ON Vithal)
+
+ KILL acitve and inactive session on vitthal
+ 
+6)
+expdp AJINKYA/AJINKYA_1 schemas=AJINKYA directory=PROD_EXPDP dumpfile=AJINKYA-05-03-24.dmp logfile=expAJINKYA-05-MAR-24.log version=10.2
+
+expdp GLBAJIN/GLBAJIN_1 schemas=GLBAJIN  directory=PROD_EXPDP dumpfile=GLBAJIN-05-MAR-24.dmp logfile=expGLBAJIN-05-MAR-24.log version=10.2
+
+expdp GLBAJINKYA/GLBAJINKYA_1 schemas=GLBAJINKYA  directory=PROD_EXPDP dumpfile=GLBAJINKYA-05-MAR-24.dmp logfile=expGLBAJINKYA-05-MAR-24.log version=10.
+
+expdp ORACOREAJINKYA/ORACOREAJINKYA_1 schemas=ORACOREAJINKYA  directory=PROD_EXPDP dumpfile=ORACOREAJINKYA-05-03-24.dmp logfile=expORACOREAJINKYA05-MAR-24.log version=10.2
+
+
+(on Mercury)
+
+impdp AJINKYA/AJINKYA_1 schemas=AJINKYA directory=PROD_EXPDP dumpfile=AJINKYA-05-03-24.dmp logfile=impAJINKYA-05-MAR-24.log version=10.2
+
+impdp GLBAJIN/GLBAJIN_1 schemas=GLBAJIN  directory=PROD_EXPDP dumpfile=GLBAJIN-05-MAR-24.dmp logfile=impGLBAJIN-05-MAR-24.log version=10.2
+
+impdp GLBAJINKYA/GLBAJINKYA_1 schemas=GLBAJINKYA  directory=PROD_EXPDP dumpfile=GLBAJINKYA-05-MAR-24.dmp logfile=impGLBAJINKYA-05-MAR-24.log version=10.
+
+impdp ORACOREAJINKYA/ORACOREAJINKYA_1 schemas=ORACOREAJINKYA  directory=PROD_EXPDP dumpfile=ORACOREAJINKYA-05-03-24.dmp logfile=impORACOREAJINKYA05-MAR-24.log version=10.2
+
+
+
+
+on Vithal (DB)
+
+conn AJINKYA/AJINKYA_1
+select count(*) from acbk;
+select count(*) from user_tables;
+conn GLBAJIN/GLBAJIN_1
+select count(*) from user_tables;
+conn GLBAJINKYA/GLBAJINKYA_1
+select count(*) from user_tables;
+conn ORACOREAJINKYA/ORACOREAJINKYA_1
+select count(*) from user_tables;
+
+
+crosscheck data import and count must be match
+
+ON -Mercury (DB)
+
+conn AJINKYA/AJINKYA
+select count(*) from acbk;
+select count(*) from user_tables;
+conn GLBAJIN/GLBAJIN
+select count(*) from user_tables;
+conn GLBAJINKYA/GLBAJINKYA
+select count(*) from user_tables;
+conn ORACOREAJINKYA/ORACOREAJINKYA
+select count(*) from user_tables;

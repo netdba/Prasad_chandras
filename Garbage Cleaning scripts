@@ -1,0 +1,79 @@
+
+Vithal script:
+-------------------------------
+find /oracleapp/app/oracle/diag/rdbms/vithal/vithal/incident/incdir* -mtime +20 -exec rm -rf {} \;
+find /oracleapp/app/oracle/diag/rdbms/vithal/vithal/trace/cdmp_* -mtime +10 -exec rm -rf {} \;
+find /oracleapp/app/oracle/diag/rdbms/vithal/vithal/trace/ -type f -name '*.trc' -mtime +10 -exec rm -rf {} \;
+find /oracleapp/app/oracle/diag/rdbms/vithal/vithal/trace/ -type f -name '*.trm' -mtime +10 -exec rm -rf {} \;
+find /oracleapp/app/oracle/diag/tnslsnr/vitthaldp222/listener/alert/ -type f -name '*.xml' -mtime +30 -exec rm -rf {} \;
+
+Eagle script:
+-------------------------------
+find /oracleapp/app/oracle/diag/rdbms/eagle/eagle/incident/incdir* -mtime +20 -exec rm -rf {} \;
+find /oracleapp/app/oracle/diag/rdbms/eagle/eagle/trace/cdmp_* -mtime +10 -exec rm -rf {} \;
+find /oracleapp/app/oracle/diag/rdbms/eagle/eagle/trace/ -type f -name '*.trc' -mtime +10 -exec rm -rf {} \;
+find /oracleapp/app/oracle/diag/rdbms/eagle/eagle/trace/ -type f -name '*.trm' -mtime +10 -exec rm -rf {} \;
+find /oracleapp/app/oracle/diag/tnslsnr/ambaddb2/listener/alert/ -type f -name '*.xml' -mtime +30 -exec rm -rf {} \;
+
+Shivay script:
+-------------------------------
+find /oracleapp/app/oracle/diag/rdbms/shivay/shivay/incident/incdir* -mtime +20 -exec rm -rf {} \;
+find /oracleapp/app/oracle/diag/rdbms/shivay/shivay/trace/cdmp_* -mtime +10 -exec rm -rf {} \;
+find /oracleapp/app/oracle/diag/rdbms/shivay/shivay/trace/ -type f -name '*.trc' -mtime +10 -exec rm -rf {} \;
+find /oracleapp/app/oracle/diag/rdbms/shivay/shivay/trace/ -type f -name '*.trm' -mtime +10 -exec rm -rf {} \;
+find /oracleapp/app/oracle/diag/tnslsnr/ambaddb2/listener/alert/ -type f -name '*.xml' -mtime +30 -exec rm -rf {} \;
+
+Vishnu script:
+-------------------------------
+find /oracleapp/app/oracle/diag/rdbms/vishnu/vishnu/incident/incdir* -mtime +20 -exec rm -rf {} \;
+find /oracleapp/app/oracle/diag/rdbms/vishnu/vishnu/trace/cdmp_* -mtime +10 -exec rm -rf {} \;
+find /oracleapp/app/oracle/diag/rdbms/vishnu/vishnu/trace/ -type f -name '*.trc' -mtime +10 -exec rm -rf {} \;
+find /oracleapp/app/oracle/diag/rdbms/vishnu/vishnu/trace/ -type f -name '*.trm' -mtime +10 -exec rm -rf {} \;
+find /oracleapp/app/oracle/diag/tnslsnr/racdb1/listener/alert/ -type f -name '*.xml' -mtime +30 -exec rm -rf {} \;
+
+Marcos script:
+-------------------------------
+find /oracleapp/app/oracle/diag/rdbms/marcos/marcos/incident/incdir* -mtime +20 -exec rm -rf {} \;
+find /oracleapp/app/oracle/diag/rdbms/marcos/marcos/trace/cdmp_* -mtime +10 -exec rm -rf {} \;
+find /oracleapp/app/oracle/diag/rdbms/marcos/marcos/trace/ -type f -name '*.trc' -mtime +10 -exec rm -rf {} \;
+find /oracleapp/app/oracle/diag/rdbms/marcos/marcos/trace/ -type f -name '*.trm' -mtime +10 -exec rm -rf {} \;
+find /oracleapp/app/oracle/diag/tnslsnr/brahmos/listener/alert/ -type f -name '*.xml' -mtime +30 -exec rm -rf {} \;
+
+vikram script:
+-------------------------------
+find /app/app/oracle/diag/rdbms/vikram/vikram/incident/incdir* -mtime +20 -exec rm -rf {} \;
+find /app/app/oracle/diag/rdbms/vikram/vikram/trace/cdmp_* -mtime +10 -exec rm -rf {} \;
+find /app/app/oracle/diag/rdbms/vikram/vikram/trace/ -type f -name '*.trc' -mtime +10 -exec rm -rf {} \;
+find /app/app/oracle/diag/rdbms/vikram/vikram/trace/ -type f -name '*.trm' -mtime +10 -exec rm -rf {} \;
+find /app/app/oracle/diag/tnslsnr/arihant/listener/alert/ -type f -name '*.xml' -mtime +30 -exec rm -rf {} \;
+
+Aryabhat script:
+-------------------------------
+find /oracleapp/app/oracle/diag/rdbms/aryabhat/aryabhat/incident/incdir* -mtime +20 -exec rm -rf {} \;
+find /oracleapp/app/oracle/diag/rdbms/aryabhat/aryabhat/trace/cdmp_* -mtime +10 -exec rm -rf {} \;
+find /oracleapp/app/oracle/diag/rdbms/aryabhat/aryabhat/trace/ -type f -name '*.trc' -mtime +10 -exec rm -rf {} \;
+find /oracleapp/app/oracle/diag/rdbms/aryabhat/aryabhat/trace/ -type f -name '*.trm' -mtime +10 -exec rm -rf {} \;
+find /oracleapp/app/oracle/diag/tnslsnr/ambaddb1/listener/alert/ -type f -name '*.xml' -mtime +30 -exec rm -rf {} \;
+
+mercury script:
+-------------------------------
+find /oracleapp/app/oracle/diag/rdbms/mercury/mercury/incident/incdir* -mtime +20 -exec rm -rf {} \;
+find /oracleapp/app/oracle/diag/rdbms/mercury/mercury/trace/cdmp_* -mtime +10 -exec rm -rf {} \;
+find /oracleapp/app/oracle/diag/rdbms/mercury/mercury/trace/ -type f -name '*.trc' -mtime +10 -exec rm -rf {} \;
+find /oracleapp/app/oracle/diag/rdbms/mercury/mercury/trace/ -type f -name '*.trm' -mtime +10 -exec rm -rf {} \;
+find /oracleapp/app/oracle/diag/tnslsnr/merc-dbpr/listener/alert/ -type f -name '*.xml' -mtime +30 -exec rm -rf {} \;
+
+Orange script:
+-------------------------------
+find /oracleapp/app/oracle/diag/rdbms/orange/orange/incident/incdir* -mtime +20 -exec rm -rf {} \;
+find /oracleapp/app/oracle/diag/rdbms/orange/orange/trace/cdmp_* -mtime +10 -exec rm -rf {} \;
+find /oracleapp/app/oracle/diag/rdbms/orange/orange/trace/ -type f -name '*.trc' -mtime +10 -exec rm -rf {} \;
+find /oracleapp/app/oracle/diag/rdbms/orange/orange/trace/ -type f -name '*.trm' -mtime +10 -exec rm -rf {} \;
+find /oracleapp/app/oracle/diag/tnslsnr/db1/listener/alert/ -type f -name '*.xml' -mtime +30 -exec rm -rf {} \;
+
+===========================
+
+NAS MOUNTE
+
+mkdir -p /home/oracle/BNK
+mount -t nfs 192.168.222.40:/BNK /home/oracle/BNK

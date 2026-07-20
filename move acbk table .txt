@@ -1,0 +1,73 @@
+--For Index Move
+set echo off
+set heading off
+set verify off
+set feedback off
+set echo off
+set pagesize 300
+set linesize 300
+spool /rman_backup/VIKRAM_EXPDP/OTHER.sql
+select 'ALTER TABLE ' || OWNER || '.' || TABLE_NAME || ' MOVE TABLESPACE JANHIT_GBSP;' from DBA_TABLES WHERE owner='JANHIT' AND TABLE_NAME<>'ACBK';
+select 'ALTER INDEX ' || OWNER || '.'|| index_name ||' rebuild tablespace JANHIT_GBSP;' from dba_indexes where owner='JANHIT' AND TABLE_NAME<>'ACBK';
+spool off
+
+
+--For Table Move
+
+conn SARSAN/SARSAN
+
+set echo off
+set heading off
+set verify off
+set feedback off
+set echo off
+set pagesize 300
+set linesize 300
+spool /rman_backup/VIKRAM_EXPDP/SARSAN_ACBK.sql
+select 'ALTER TABLE ' || OWNER || '.' || TABLE_NAME || ' MOVE TABLESPACE SARSAN_ACBK;' from DBA_TABLES WHERE owner='SARSAN' AND TABLE_NAME='ACBK';
+select 'ALTER INDEX ' || OWNER || '.'|| index_name ||' rebuild tablespace SARSAN_ACBK;' from dba_indexes where owner='SARSAN' AND TABLE_NAME='ACBK';
+spool off
+
+conn RANGNATH/RANGNATH
+@/rman_backup/VIKRAM_EXPDP/SARSAN_ACBK.sql
+
+
+select tablespace_name from all_tables where owner = 'SARSAN' and table_name = 'ACBK';
+
+select DISTINCT OWNER,TABLESPACE_NAME from dba_tables where OWNER='SARSAN';
+
+
+
+
+
+
+
+
+ALTER INDEX RANGNATH.IND_ACBK9 rebuild tablespace RANGNATH_ACBK;                                                                                                                              
+ALTER INDEX RANGNATH.IND_ACBK4 rebuild tablespace RANGNATH_ACBK;                                                                                                                              
+ALTER INDEX RANGNATH.IND_ACBK5 rebuild tablespace RANGNATH_ACBK;                                                                                                                              
+ALTER INDEX RANGNATH.IDX$$_ACBK_9 rebuild tablespace RANGNATH_ACBK;                                                                                                                           
+ALTER INDEX RANGNATH.IDX$$_ACBK_7 rebuild tablespace RANGNATH_ACBK;                                                                                                                           
+ALTER INDEX RANGNATH.IDX$$_ACBK_4 rebuild tablespace RANGNATH_ACBK;                                                                                                                           
+ALTER INDEX RANGNATH.IDX$$_ACBK_A01 rebuild tablespace RANGNATH_ACBK;                                                                                                                         
+ALTER INDEX RANGNATH.IDX$$_ACBK_A1 rebuild tablespace RANGNATH_ACBK;                                                                                                                          
+ALTER INDEX RANGNATH.IDX_ACBKOUOFDTTRN rebuild tablespace RANGNATH_ACBK;                                                                                                                      
+ALTER INDEX RANGNATH.IND_ACMSTACMCD rebuild tablespace RANGNATH_ACBK;                                                                                                                         
+ALTER INDEX RANGNATH.IND_CBS_ACBK rebuild tablespace RANGNATH_ACBK;                                                                                                                           
+ALTER INDEX RANGNATH.ATBRANCH rebuild tablespace RANGNATH_ACBK;                                                                                                                               
+ALTER INDEX RANGNATH.CBS_ACBK_LOG_NO rebuild tablespace RANGNATH_ACBK;                                                                                                                        
+ALTER INDEX RANGNATH.IND_ACBK rebuild tablespace RANGNATH_ACBK;                                                                                                                               
+ALTER INDEX RANGNATH.IND_ACBK1 rebuild tablespace RANGNATH_ACBK;                                                                                                                              
+ALTER INDEX RANGNATH.IND_ACBK2 rebuild tablespace RANGNATH_ACBK;                                                                                                                              
+ALTER INDEX RANGNATH.IND_ACBK3 rebuild tablespace RANGNATH_ACBK;                                                                                                                              
+ALTER INDEX RANGNATH.IND_ACBK10 rebuild tablespace RANGNATH_ACBK;                                                                                                                             
+ALTER INDEX RANGNATH.IND_ACBK6 rebuild tablespace RANGNATH_ACBK;                                                                                                                              
+ALTER INDEX RANGNATH.IND_ACBK7 rebuild tablespace RANGNATH_ACBK;                                                                                                                              
+ALTER INDEX RANGNATH.IND_ACBK8 rebuild tablespace RANGNATH_ACBK;                                                                                                                              
+ALTER INDEX RANGNATH.PK_ACBK rebuild tablespace RANGNATH_ACBK;                                                                                                                                
+ALTER INDEX RANGNATH.IND_ACBK_CBS rebuild tablespace RANGNATH_ACBK;                                                                                                                           
+ALTER INDEX RANGNATH.CBS_ACBK_LOGNO rebuild tablespace RANGNATH_ACBK;                                                                                                                         
+ALTER INDEX RANGNATH.IDX$$_ACBK_1 rebuild tablespace RANGNATH_ACBK;                                                                                                                           
+ALTER INDEX RANGNATH.IDX$$_ACBK_5 rebuild tablespace RANGNATH_ACBK;                                                                                                                           
+ALTER INDEX RANGNATH.IDX$$_ACBK_3 rebuild tablespace RANGNATH_ACBK;                                                                                                                           
+ALTER INDEX RANGNATH.IDX$$_ACBK_6 rebuild tablespace RANGNATH_ACBK;

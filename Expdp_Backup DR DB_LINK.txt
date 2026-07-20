@@ -1,0 +1,212 @@
+Vishnu DB_links
+======================
+expdp system/Laxmi786 network_link=VISHNU_LINK schemas=SIDDOSM directory=PROD_EXPDP dumpfile=SIDDOSM-23-06-26.dmp logfile=SIDDOSM-23-JUN-26.log version=10.2
+
+expdp system/Laxmi786 network_link=VISHNU_LINK schemas=ORACOREMHVRNSP directory=PROD_EXPDP  dumpfile=ORACOREMHVRNSP-04-11-25.dmp logfile=ORACOREMHVRNSP-04-NOV-25.log version=10.2
+
+ORACORESAMATA
+	
+Marcos--DB_links
+=========================
+LINK_EXPDP   
+
+expdp system/Marcos786 network_link=LINK_EXPDP schemas=	JYOTIGBSP directory=ISRO_PROD_EXPDP dumpfile=JYOTIGBSP-15-04-26.dmp logfile=JYOTIGBSP-15-APR-26.log version=10.2
+
+expdp system/Marcos786 network_link=LINK_EXPDP schemas=JANSNIDHI directory=ISRO_PROD_EXPDP dumpfile=JANSNIDHI-16-06-25.dmp logfile=JANSNIDHI-16-jun-25.log version=10.2
+
+expdp system/Marcos786 network_link=LINK_EXPDP schemas=	JYOTI directory=ISRO_PROD_EXPDP dumpfile=	JYOTI-26-08-25.dmp logfile=NAVBHRTCCS-26-AUG-25.log version=10.2
+
+
+Shivay---DB_links
+======================
+expdp system/Shivay786 network_link=LINK_EXPDP schemas=TMPJAGDAMBA directory=SHIVAY_EXPDP dumpfile=TMPJAGDAMBA-03-02-26.dmp logfile=TMPJAGDAMBA-03-FEB-26.log version=10.2
+expdp system/Shivay786 network_link=LINK_EXPDP schemas=PRGTGBSP directory=SHIVAY_EXPDP dumpfile=PRGTGBSP-17-06-25.dmp logfile=PRGTGBSP-17-JUN-25.log version=10.2
+expdp system/Shivay786 network_link=LINK_EXPDP schemas=JYOTIMOB directory=SHIVAY_EXPDP dumpfile=JYOTIMOB-03-09-25.dmp logfile=JYOTIMOB-03-SEPT-25.log version=10.2
+		
+
+
+
+Eagle ---DB_links     
+=========================
+expdp system/Sukhoi786 network_link=PROD_EXPDP schemas=LMCOBNKL directory=PROD_EXPDP dumpfile=LMCOBNKL-04-07-26.dmp logfile=LMCOBNKL-04-07-JUL-26.log version=10.2
+
+expdp system/Sukhoi786 network_link=PROD_EXPDP schemas=VYNKBANK directory=PROD_EXPDP dumpfile=VYNKBANK-05-03-25.dmp logfile=VYNKBANK-05-MAR-25.log version=10.2
+
+
+Vithal ----DB Links
+========================
+expdp system/Rukhamini786 network_link=PROD_EXPDP schemas=KMNPSOC directory=PROD_EXPDP dumpfile=KMNPSOC-24-03-26.dmp logfile=KMNPSOC-24-MAR-26.log  version=10.2
+		
+
+
+Vikram-----DB links
+=============================================
+expdp system/Aditya786 network_link=LINK_EXPDP schemas=SHSKABH directory=PROD_EXPDP dumpfile=SHSKABH-22-04-26.dmp logfile=SHSKABH-22-APR-26.log  version=10.2 
+
+KUBER-----DB links
+=============================================
+expdp system/Kuber786 network_link=LINK_EXPDP  schemas=RUPAMULTI directory=PROD_EXPDP dumpfile=RUPAMULTI-21-06-25.dmp logfile=RUPAMULTI-21-JUN-25.log  version=10.2
+
+
+Mercury --DB_links
+========================================
+expdp system/Mercury786 network_link=LINK_EXPDP schemas=GLBFABE directory=PROD_EXPDP dumpfile=GLBFABE-13-01-26.dmp logfile=GLBFABE-13-JAN-25.log
+
+expdp system/Mercury786 network_link=LINK_EXPDP schemas=THORLEB directory=PROD_EXPDP dumpfile=THORLEB-10-07-25.dmp logfile=THORLEB-10-JUL-25.log  
+
+
+Krishna --bkp
+================
+expdp system/Radha786 network_link=LINK_EXPDP schemas=SAIBANND directory=PROD_EXPDP dumpfile=SAIBANND-16-06-25.dmp logfile=SAIBANND-16-JUN-25.log
+expdp system/Radha786 network_link=LINK_EXPDP schemas=SHRISEVALAL directory=PROD_EXPDP dumpfile=SHRISEVALAL-16-06-25.dmp logfile=SHRISEVALAL-16-JUN-25.log
+expdp system/Radha786 network_link=LINK_EXPDP schemas=ORACOREMAHALAXMI directory=PROD_EXPDP dumpfile=ORACOREMAHALAXMI-18-06-25.dmp logfile=ORACOREMAHALAXMI-18-JUN-25.log
+
+expdp ORACOREPAHALINDIA/ORACOREPAHALINDIA directory=PROD_EXPDP dumpfile=ORACOREPAHALINDIA-11-11-24.dmp logfile=ORACOREPAHALINDIA-11-NOV-24.log
+
+Aryabhat--DB-Links
+==========================================
+
+expdp system/Aryabhat786 network_link=LINK_EXPDP schemas=YVTMLUYML directory=PROD_EXPDP dumpfile=YVTMLUYML-10-07-25.dmp logfile=YVTMLUYML-10-JUL-25.log
+
+
+Tirupati--DB-Links
+==========================================
+expdp system/Tirupati786 network_link=LINK_EXPDP schemas=MANGAL1 directory=PROD_EXPDP dumpfile=MANGAL1-17-01-26.dmp logfile=MANGAL1-17-JAN-26.log
+
+==============================================================================================================================================
+for client backup 
+
+
+Vithal- Link
+
+expdp system/Rukhamini786 network_link=PROD_EXPDP compression=all encryption_password=Vithal786 schemas=GKCCS directory=PROD_EXPDP dumpfile=GKCCS-$(date +%Y%m%d%H).bak logfile=exp_INDIACF.log exclude=SYNONYM,PACKAGE_SPEC,VIEW,PACKAGE_BODY,MATERIALIZED_VIEW,MATERIALIZED_VIEW_LOG,PACKAGE,FUNCTION,PROCEDURE,STATISTICS,TABLE:"like'%MATVIEW%'"
+
+
+
+Vishnu --Link----backup DR
+
+expdp system/Laxmi786 network_link=VISHNU_LINK encryption=all encryption_password=Vishnu786 schemas=RAYATSALGNDA directory=PROD_EXPDP dumpfile=RAYATSALGNDA-$(date +%Y%m%d%H).bak logfile=RAYATSALGNDA.log exclude=SYNONYM,PACKAGE_SPEC,VIEW,PACKAGE_BODY,MATERIALIZED_VIEW,MATERIALIZED_VIEW_LOG,PACKAGE,FUNCTION,PROCEDURE,STATISTICS,TABLE:"like'%MATVIEW%'"
+
+for --PR
+expdp encryption=all encryption_password=Vishnu786 schemas=MANGANGAS directory=PROD_EXPDP dumpfile=MANGANGAS-$(date +%Y%m%d%H).bak logfile=MANGANGAS.log exclude=SYNONYM,PACKAGE_SPEC,VIEW,PACKAGE_BODY,MATERIALIZED_VIEW,MATERIALIZED_VIEW_LOG,PACKAGE,FUNCTION,PROCEDURE,STATISTICS,TABLE:"like'%MATVIEW%'"
+
+
+Marcos--DB_links
+
+expdp system/Marcos786 network_link=LINK_EXPDP encryption=all encryption_password=Marcos786 schemas=LKPMCCS directory=ISRO_PROD_EXPDP dumpfile=LKPMCCS-$(date +%Y%m%d%H).bak logfile=LKPMCCS.log exclude=SYNONYM,PACKAGE_SPEC,VIEW,PACKAGE_BODY,MATERIALIZED_VIEW,MATERIALIZED_VIEW_LOG,PACKAGE,FUNCTION,PROCEDURE,STATISTICS,TABLE:"like'%MATVIEW%'"
+
+
+Mercury--DB_links----- for client
+
+expdp system/Planet786 schemas=SUNJANCCS directory=PROD_EXPDP dumpfile=SUNJANCCS-$(date +%Y%m%d%H).bak logfile=SUNJANCCS.log exclude=SYNONYM,PACKAGE_SPEC,VIEW,PACKAGE_BODY,MATERIALIZED_VIEW,MATERIALIZED_VIEW_LOG,PACKAGE,FUNCTION,PROCEDURE,STATISTICS,TABLE:"like'%MATVIEW%'" version=10.2
+
+
+Aryabhat--DB-Links -----for client
+
+expdp system/Math314 schemas=KBPMJ directory=PROD_EXPDP dumpfile=KBPMJ-$(date +%Y%m%d%H).bak logfile=KBPMJ.log exclude=SYNONYM,PACKAGE_SPEC,VIEW,PACKAGE_BODY,MATERIALIZED_VIEW,MATERIALIZED_VIEW_LOG,PACKAGE,FUNCTION,PROCEDURE,STATISTICS,TABLE:"like'%MATVIEW%'" version=10.2
+
+
+expdp schemas=DRHSPMLS directory=PROD_EXPDP dumpfile=DRHSPMLS-$(date +%Y%m%d%H).bak logfile=DRHSPMLS.log exclude=SYNONYM,PACKAGE_SPEC,VIEW,PACKAGE_BODY,MATERIALIZED_VIEW,MATERIALIZED_VIEW_LOG,PACKAGE,FUNCTION,PROCEDURE,STATISTICS,TABLE:"like'%MATVIEW%'" 
+
+for the production script ----cutomer backup only
+
+for vishnu only--
+=============================
+expdp system/Laxmi786 schemas=SIDDOSM network_link=VISHNU_LINK directory=PROD_EXPDP dumpfile=SIDDOSM-$(date +%Y%m%d%H).bak logfile=exp_SIDDOSM.log exclude=SYNONYM,PACKAGE_SPEC,VIEW,PACKAGE_BODY,MATERIALIZED_VIEW,MATERIALIZED_VIEW_LOG,PACKAGE,FUNCTION,PROCEDURE,STATISTICS,TABLE:"like'%MATVIEW%'"
+
+
+expdp directory=PROD_EXPDP schemas=QUEPEMGOA dumpfile=QUEPEMGOA-$(date +%Y%m%d%H).bak logfile=QUEPEMGOA.log exclude=SYNONYM,PACKAGE_SPEC,VIEW,PACKAGE_BODY,MATERIALIZED_VIEW,MATERIALIZED_VIEW_LOG,PACKAGE,FUNCTION,PROCEDURE,STATISTICS,TABLE:"like'%MATVIEW%'"
+
+
+
+Mercury--DB_links -----------Customer backup only
+================================
+expdp system/Planet786 schemas=STNSPKND directory=SUPPORT_EXPDP dumpfile=STNSPKND-$(date +%Y%m%d%H).bak logfile=STNSPKND.log exclude=SYNONYM,PACKAGE_SPEC,VIEW,PACKAGE_BODY,MATERIALIZED_VIEW,MATERIALIZED_VIEW_LOG,PACKAGE,FUNCTION,PROCEDURE,STATISTICS,TABLE:"like'%MATVIEW%'" version=10.2
+
+
+
+for Shivay links ------------client 
+===============================
+expdp system/Shivay786 network_link=LINK_EXPDP compression=all encryption_password=Parvati786 schemas=MPHULE directory=SHIVAY_EXPDP dumpfile=MPHULE-$(date +%Y%m%d%H).bak logfile=exp_MPHULE.log exclude=SYNONYM,PACKAGE_SPEC,VIEW,PACKAGE_BODY,MATERIALIZED_VIEW,MATERIALIZED_VIEW_LOG,PACKAGE,FUNCTION,PROCEDURE,STATISTICS,TABLE:"like'%MATVIEW%'"
+
+
+for the customer backup------------ production
+Shivay
+==================
+expdp schemas=SHRIRAM directory=PROD_EXPDP dumpfile=SHRIRAM-$(date +%Y%m%d%H).bak logfile=SHRIRAM.log exclude=SYNONYM,PACKAGE_SPEC,VIEW,PACKAGE_BODY,MATERIALIZED_VIEW,MATERIALIZED_VIEW_LOG,PACKAGE,FUNCTION,PROCEDURE,STATISTICS,TABLE:"like'%MATVIEW%'" version=10.2
+
+expdp system/Shivay786 network_link=LINK_EXPDP compression=all encryption_password=Parvati786 schemas=SHARDA directory=SHIVAY_EXPDP dumpfile=SHARDA-$(date +%Y%m%d%H).bak logfile=exp_SHARDA.log exclude=SYNONYM,PACKAGE_SPEC,VIEW,PACKAGE_BODY,MATERIALIZED_VIEW,MATERIALIZED_VIEW_LOG,PACKAGE,FUNCTION,PROCEDURE,STATISTICS,TABLE:"like'%MATVIEW%'"
+
+
+
+Eagle ----DB ---client backup
+==================================
+expdp system/Sukhoi786 network_link=PROD_EXPDP compression=all encryption_password=Sukhoi786 schemas=MPUCBNK directory=PROD_EXPDP dumpfile=MPUCBNK-$(date +%Y%m%d%H).bak logfile=MPUCBNK.log exclude=SYNONYM,PACKAGE_SPEC,VIEW,PACKAGE_BODY,MATERIALIZED_VIEW,MATERIALIZED_VIEW_LOG,PACKAGE,FUNCTION,PROCEDURE,STATISTICS,TABLE:"like'%MATVIEW%'"
+
+
+
+Marcos---bkp ----for client
+===============
+
+expdp system/Marcos786 network_link=LINK_EXPDP schemas=EASTERNHG directory=ISRO_PROD_EXPDP dumpfile=MHLXJSP-$(date +%Y%m%d%H).dmp logfile=MHLXJSP.log exclude=SYNONYM,PACKAGE_SPEC,VIEW,PACKAGE_BODY,MATERIALIZED_VIEW,MATERIALIZED_VIEW_LOG,PACKAGE,FUNCTION,PROCEDURE,STATISTICS,TABLE:"like'%MATVIEW%'"
+
+
+Aryabhat bkp ----for client
+=======================================
+
+
+expdp system/Math314 schemas=KBPMJ directory=PROD_EXPDP dumpfile=KBPMJ-$(date +%Y%m%d%H).bak logfile=KBPMJ.log exclude=SYNONYM,PACKAGE_SPEC,VIEW,PACKAGE_BODY,MATERIALIZED_VIEW,MATERIALIZED_VIEW_LOG,PACKAGE,FUNCTION,PROCEDURE,STATISTICS,TABLE:"like'%MATVIEW%'" version=10.2
+
+
+Krishna bkp ----for client
+=======================================
+
+expdp system/Krishnacbs786 schemas=CITIZEN directory=SUPPORT_EXPDP dumpfile=CITIZEN-$(date +%Y%m%d%H).bak logfile=CITIZEN.log exclude=SYNONYM,PACKAGE_SPEC,VIEW,PACKAGE_BODY,MATERIALIZED_VIEW,MATERIALIZED_VIEW_LOG,PACKAGE,FUNCTION,PROCEDURE,STATISTICS,TABLE:"like'%MATVIEW%'" version=11.2
+
+
+
+
+expdp schemas=DHNVRDNGBSP directory=PROD_EXPDP dumpfile=DHNVRDNGBSP-$(date +%Y%m%d%H).bak logfile=DHNVRDNGBSP.log exclude=SYNONYM,PACKAGE_SPEC,VIEW,PACKAGE_BODY,MATERIALIZED_VIEW,MATERIALIZED_VIEW_LOG,PACKAGE,FUNCTION,PROCEDURE,STATISTICS,TABLE:"like'%MATVIEW%'" version=10.2
+
+
+
+Vikram bkp ----for client
+======================================
+
+
+
+expdp system/Aditya786 network_link=LINK_EXPDP schemas=MANYAT directory=PROD_EXPDP dumpfile=MANYAT-$(date +%Y%m%d%H).bak logfile=MANYAT.log exclude=SYNONYM,PACKAGE_SPEC,VIEW,PACKAGE_BODY,MATERIALIZED_VIEW,MATERIALIZED_VIEW_LOG,PACKAGE,FUNCTION,PROCEDURE,STATISTICS,TABLE:"like'%MATVIEW%'"
+
+
+Kuber Client Bkp
+-----------------------------------
+expdp system/Kuber786 network_link=LINK_EXPDP compression=all encryption_password=Kuber786 directory=PROD_EXPDP schemas=KPLXMNJR dumpfile=KPLXMNJR-$(date +%Y%m%d%H).bak logfile=KPLXMNJR.log exclude=SYNONYM,PACKAGE_SPEC,VIEW,PACKAGE_BODY,MATERIALIZED_VIEW,MATERIALIZED_VIEW_LOG,PACKAGE,FUNCTION,PROCEDURE,STATISTICS,TABLE:"like'%MATVIEW%'"
+
+expdp system/Riddhi786 directory=PROD_EXPDP schemas=QUEPEMGOA dumpfile=QUEPEMGOA-$(date +%Y%m%d%H).bak logfile=QUEPEMGOA.log exclude=SYNONYM,PACKAGE_SPEC,VIEW,PACKAGE_BODY,MATERIALIZED_VIEW,MATERIALIZED_VIEW_LOG,PACKAGE,FUNCTION,PROCEDURE,STATISTICS,TABLE:"like'%MATVIEW%'"
+
+
+
+Tirupati-----bkp client
+------------------------------------
+
+
+expdp system/Padmavati786 directory=PROD_EXPDP schemas=TRISHMOHOL dumpfile=TRISHMOHOL-$(date +%Y%m%d%H).bak logfile=TRISHMOHOL.log exclude=SYNONYM,PACKAGE_SPEC,VIEW,PACKAGE_BODY,MATERIALIZED_VIEW,MATERIALIZED_VIEW_LOG,PACKAGE,FUNCTION,PROCEDURE,STATISTICS,TABLE:"like'%MATVIEW%'"
+
+
+Mercury---client Bkp
+---------------------------------------------
+
+expdp system/Planet786 schemas=DHNVRDNGBSP directory=PROD_EXPDP dumpfile=DHNVRDNGBSP-$(date +%Y%m%d%H).bak logfile=exp_DHNVRDNGBSP.log exclude=SYNONYM,PACKAGE_SPEC,VIEW,PACKAGE_BODY,MATERIALIZED_VIEW,MATERIALIZED_VIEW_LOG,PACKAGE,FUNCTION,PROCEDURE,STATISTICS,TABLE:"like'%MATVIEW%'" version=10.2
+
+
+
+Tirupati-----bkp
+
+expdp schemas=LKPMCCS directory=PROD_EXPDP network_link=LINK_EXPDP dumpfile=LKPMCCS-06-7-26.dmp logfile=LKPMCCS-06-JUL-26.log
+
+
+
+Natarj-------------Bkp server
+
+
+expdp directory=PROD_EXPDP schemas=PALANADU network_link=LINK_EXPDP dumpfile=PALANADU-06-07-2026 logfile=PALANADU-07-JUN-26.log

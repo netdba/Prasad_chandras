@@ -1,0 +1,225 @@
+
+alter user GANGANSP identified by "G8h8GS5%";
+alter user DLMPTL identified by "Dpt_qwe11";
+alter user DHNVANTARI identified by "dzaN2J4!";
+alter user ANANTGBSP identified by "A6!nt5^p";
+
+alter user YAVTMALNL identified by "y5a!MaNL";
+alter user VYANAGPUR identified by "Vy%ag4p7";
+alter user RAJMNSP identified by "Ra2j%nsP";
+alter user DEEPJSP identified by "dEe!7Jsp";
+
+alter user RAMKRGBSP identified by "RA8!5MRp";
+alter user JANNIDHI identified by "J%nrdi5hI";
+alter user JAMLGBSP identified by "J*AMB3sp";
+alter user RAGHUGBSP identified by "R7Gh2B#p";
+
+alter user JGDEVIGBSP identified by "Jg8DV!sp";
+alter user JANLGBSP identified by "JAn#mG!s";
+alter user KAMPIM identified by "K4c3pI!7";
+
+Schema_Name: GANGANSP    	pass: gANG6AN#P
+Schema_Name: DLMPTL         pass: DL4!7Ptl
+Schema_Name: DHNVANTARI     pass: D%2V7T2r
+------------------------------------------------------
+alter user RAMKRGBSP account unlock;
+alter user GLBRAMK account unlock;
+alter user ORACORERAMKRGBSP account unlock;
+alter user RAMKRGBSPMOB account unlock;
+
+alter user JANNIDHI account unlock;
+alter user GLBJANN account unlock;
+alter user ORACOREJANNIDHI account unlock;
+alter user JANNIDHIMOB account unlock;
+alter user JANNIDHIMB account unlock;
+
+alter user GLBJAP account unlock;
+alter user GLBJAP account unlock;
+alter user ORACOREJAMLGBSP account unlock;
+alter user JAMLGBSPMOB account unlock;
+
+alter user RAGHUGBSP account unlock;
+alter user GLBRAGHU account unlock;
+alter user ORACORERAGHUGBSP account unlock;
+-------------------------------------------------------
+alter user JGDEVIGBSP account unlock;
+alter user GLBJGDE account unlock;
+alter user ORACOREJGDEVIGBSP account unlock;
+
+alter user JANLGBSP account unlock;
+alter user GLBJANL account unlock;
+alter user ORACOREJANLGBSP account unlock;
+alter user JANLGBSPMOB account unlock;
+
+alter user KAMPIM account unlock;
+alter user GLBKAMPI account unlock;
+alter user ORACOREKAMPIM account unlock;
+alter user KAMPIMMOB account unlock;
+----------------------------------------------------
+GANGANSP,GLBGANGA,ORACOREGANGANSP	 	 	
+DLMPTL,GLBDILI,ORACOREDLMPTL,DLMPTLMOB	 	
+DHNVANTARI,GLBDHNV,ORACOREDHNVANTARI	 	 	
+ANANTGBSP,GLBANANT,ORACOREANANTGBSP,ANANTGBSPMOB
+	 	
+conn GANGANSP/gANG6AN#P
+select count(*) from user_tables;
+conn GLBGANGA/GLBGANGA
+select count(*) from user_tables;
+conn ORACOREGANGANSP/ORACOREGANGANSP
+select count(*) from user_tables;
+
+conn DLMPTL/DL4!7Ptl
+select count(*) from user_tables;
+conn GLBDILI/GLBDILI
+select count(*) from user_tables;
+conn ORACOREDLMPTL/ORACOREDLMPTL
+select count(*) from user_tables;
+conn DLMPTLMOB/DLMPTLMOB
+select count(*) from user_tables;
+
+conn DHNVANTARI/D%2V7T2r
+select count(*) from user_tables;
+conn GLBDHNV/GLBDHNV
+select count(*) from user_tables;
+conn ORACOREDHNVANTARI/ORACOREDHNVANTARI
+select count(*) from user_tables;
+
+conn ANANTGBSP/A6!nt5^p;
+select count(*) from user_tables;
+conn GLBANANT/GLBANANT
+select count(*) from user_tables;
+conn ORACOREANANTGBSP/ORACOREANANTGBSP
+select count(*) from user_tables;
+conn ANANTGBSPMOB/ANANTGBSPMOB
+select count(*) from user_tables;
+=============================================================
+YAVTMALNL,GLBYAVTM,ORACOREYAVTMALNL,YAVTMALNLMOB	 	
+VYANAGPUR,GLBVYANA,ORACOREVYANAGPUR	 	 	
+RAJMNSP,GLBRAJM,ORACORERAJMNSP,RAJMNSPMOB	 	
+DEEPJSP,GLBDEEP,ORACOREDEEPJSP
+
+conn YAVTMALNL/y5a!MaNL;
+select count(*) from user_tables;
+conn GLBYAVTM/GLBYAVTM
+select count(*) from user_tables;
+conn ORACOREYAVTMALNL/ORACOREYAVTMALNL
+select count(*) from user_tables;
+conn YAVTMALNLMOB/YAVTMALNLMOB
+select count(*) from user_tables;
+
+conn VYANAGPUR/Vy%ag4p7
+select count(*) from user_tables;
+conn GLBVYANA/GLBVYANA
+select count(*) from user_tables;
+conn ORACOREVYANAGPUR/ORACOREVYANAGPUR
+select count(*) from user_tables;
+
+conn RAJMNSP/Ra2j%nsP
+select count(*) from user_tables;
+conn GLBRAJM/GLBRAJM
+select count(*) from user_tables;
+conn ORACORERAJMNSP/ORACORERAJMNSP
+select count(*) from user_tables;
+conn RAJMNSPMOB/RAJMNSPMOB
+select count(*) from user_tables;
+
+conn DEEPJSP/dEe!7Jsp
+select count(*) from user_tables;
+conn GLBDEEP/GLBDEEP
+select count(*) from user_tables;
+conn ORACOREDEEPJSP/ORACOREDEEPJSP
+select count(*) from user_tables;
+
+-------------------------------------------------
+alter user GANGANSP account unlock;
+alter user GLBGANGA account unlock;
+alter user ORACOREGANGANSP account unlock;
+
+alter user DLMPTL account unlock;
+alter user GLBDILI account unlock;
+alter user ORACOREDLMPTL account unlock;
+alter user DLMPTLMOB account unlock;
+
+alter user DHNVANTARI account unlock;
+alter user GLBDHNV account unlock;
+alter user ORACOREDHNVANTARI account unlock;
+
+alter user ANANTGBSP account unlock;
+alter user GLBANANT account unlock;
+alter user ORACOREANANTGBSP account unlock;
+alter user ANANTGBSPMOB account unlock;
+-----------------------------------------------------
+alter user YAVTMALNL account unlock;
+alter user GLBYAVTM account unlock;
+alter user ORACOREYAVTMALNL account unlock;
+alter user YAVTMALNLMOB account unlock;
+
+alter user VYANAGPUR account unlock;
+alter user GLBVYANA account unlock;
+alter user ORACOREDHNVANTARI account unlock;
+
+alter user RAJMNSP account unlock;
+alter user GLBRAJM account unlock;
+alter user ORACORERAJMNSP account unlock;
+alter user RAJMNSPMOB account unlock;
+
+alter user DEEPJSP account unlock;
+alter user GLBDEEP account unlock;
+alter user ORACOREDEEPJSP account unlock;
+
+
+
+Dear all,
+
+As per previous mail below user has been shifted from RAFALE db server to DHANUSH db server.
+for more details please check the screen shot.
+alter user GANGANSP identified by "gANG6AN#P";
+alter user DLMPTL identified by "DL4!7Ptl";
+alter user DHNVANTARI identified by "D%2V7T2r";
+alter user ANANTGBSP identified by "A6!nt5^p";
+
+alter user YAVTMALNL identified by "y5a!MaNL";
+alter user VYANAGPUR identified by "Vy%ag4p7";
+alter user RAJMNSP identified by "Ra2j%nsP";
+alter user DEEPJSP identified by "dEe!7Jsp";
+
+alter user RAMKRGBSP identified by "RA8!5MRp";
+alter user JANNIDHI identified by "J%nrdi5hI";
+alter user JAMLGBSP identified by "J*AMB3sp";
+alter user RAGHUGBSP identified by "R7Gh2B#p";
+
+alter user JGDEVIGBSP identified by "Jg8DV!sp";
+alter user JANLGBSP identified by "JAn#mG!s";
+alter user KAMPIM identified by "K4c3pI!7";
+
+Dear Team,
+
+As a reference to trailing mail,
+DBA team completed a user/schema shifting schedule from RAFALE instance to DHANUSH instance for the listed user/schema.
+
+Following are the details to access user:
+Schema_Name: GANGANSP    	pass: G8h8GS5%
+Schema_Name: DLMPTL         pass: Dpt_qwe11
+Schema_Name: DHNVANTARI     pass: dzaN2J4!
+Schema_Name: ANANTGBSP   	pass: APa22$Q8
+Schema_Name: YAVTMALNL   	pass: y5a!MaNL 
+Schema_Name: VYANAGPUR      pass: Vy%ag4p7
+Schema_Name: RAJMNSP    	pass: Ra2j%nsP
+Schema_Name: DEEPJSP        pass: dEe!7Jsp
+Schema_Name: RAMKRGBSP      pass: RA8!5MRp
+Schema_Name: JANNIDHI       pass: J%nrdi5hI
+Schema_Name: JAMLGBSP 		pass: J*AMB3sp
+Schema_Name: RAGHUGBSP		pass: R7Gh2B#p
+Schema_Name: JGDEVIGBSP		pass: Jg8DV!sp
+Schema_Name: JANLGBSP		pass: JAn#mG!s
+Schema_Name: KAMPIM			pass: K4c3pI!7
+
+kindly verify all data at your end and revert if have any query or assessment required regarding the same.
+
+kindly unfold the attached screenshot for your reference.
+
+
+Thanks & Regards,
+Ajay kshirsagar
+Oracle DBA 
+

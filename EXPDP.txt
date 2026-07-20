@@ -1,0 +1,546 @@
+create directory VIKRAM_PROD_EXPDP as '/rman_backup/RMAN_BACKUP/VIKRAM_PROD_EXPDP';
+GRANT read,write ON DIRECTORY VIKRAM_PROD_EXPDP TO public;
+
+create directory PROD_EXPDP as '/app/TRISHUL_EXPDP';
+GRANT read,write ON DIRECTORY PROD_EXPDP TO public;
+
+=========================
+ expdp KRDMRCCSMB/KRDMRCCSMB schemas=KRDMRCCSMB  directory=PROD_EXPDP dumpfile=KRDMRCCSMB_13_SEP_20.dmp logfile=expdpKRDMRCCSMB_13_SEP_20 version=10.2
+ expdp KRDMRCCSMOB/KRDMRCCSMOB schemas=KRDMRCCSMOB  directory=PROD_EXPDP dumpfile=KRDMRCCSMOB_13_SEP_20.dmp logfile=expdpKRDMRCCSMOB_13_SEP_20 version=10.2
+ =======================================================================
+expdp KAMGRNSP/KAMGRNSP_1 schemas=KAMGRNSP  directory=VISHNU_PROD_EXPDP dumpfile=KAMGRNSP_14_SEP_20.dmp logfile=expdpKAMGRNSP_14_SEP_20 version=10.2
+expdp GLBKAMGRNSP/GLBKAMGRNSP_1 schemas=GLBKAMGRNSP  directory=VISHNU_PROD_EXPDP dumpfile=GLBKAMGRNSP_14_SEP_20.dmp logfile=expdpGLBKAMGRNSP_14_SEP_20 version=10.2
+expdp ORACOREKAMGRNSP/ORACOREKAMGRNSP_1 schemas=ORACOREKAMGRNSP  directory=VISHNU_PROD_EXPDP dumpfile=ORACOREKAMGRNSP_14_SEP_20.dmp logfile=expdpORACOREKAMGRNSP_14_SEP_20 version=10.2
+
+expdp MHSHSNGR/MHSHSNGR_1 schemas=MHSHSNGR  directory=VISHNU_PROD_EXPDP dumpfile=MHSHSNGR_14_SEP_20.dmp logfile=expdpMHSHSNGR_14_SEP_20 version=10.2
+expdp GLBMHSHSNGR/GLBMHSHSNGR_1 schemas=GLBMHSHSNGR  directory=VISHNU_PROD_EXPDP dumpfile=GLBMHSHSNGR_14_SEP_20.dmp logfile=expdpGLBMHSHSNGR_14_SEP_20 version=10.2
+expdp ORACOREMHSHSNGR/ORACOREMHSHSNGR_1 schemas=ORACOREMHSHSNGR  directory=VISHNU_PROD_EXPDP dumpfile=ORACOREMHSHSNGR_14_SEP_20.dmp logfile=expdpORACOREMHSHSNGR_14_SEP_20 version=10.2
+
+MHLXMCCS====MAHALAXMI_CCS      
+
+expdp MHLXMCCS/MHLXMCCS schemas=MHLXMCCS  directory=V_IMP_EXP_DP_2 dumpfile=MHLXMCCS_1_DEC_20.dmp logfile=expdpMHLXMCCS_1_DEC_20 version=10.2
+
+impdp system directory=FALCON_PROD_EXPDP dumpfile=MHLXMCCS_1_DEC_20.dmp logfile=impdpMHLXMCCS_1_DEC_20.log REMAP_SCHEMA=MHLXMCCS:NBFCDEMO REMAP_TABLESPACE=MAHALAXMI_CCS:NBFCDEMO 
+
+expdp NISHANT/NISHANT schemas=NISHANT  estimate_only=Y 
+
+create USER JAIKALINEW IDENTIFIED BY JAIKALINEW default tablespace JAIKALINEW;
+expdp JAIKALI/JAIKALI schemas=JAIKALI  directory=V_IMP_EXP_DP_2 dumpfile=JAIKALI_19_AUG_21.dmp logfile=expdpJAIKALI_19_AUG_21.log version=10.2
+impdp JAIKALINEW/JAIKALINEW schemas=JAIKALI directory=FALCON_EXPDP dumpfile=JAIKALI_19_AUG_21.dmp logfile=impdpJAIKALI_19_AUG_21.log REMAP_SCHEMA=JAIKALI:JAIKALINEW REMAP_TABLESPACE=JAIKALI:JAIKALINEW 
+
+RAJIVNIDHI===DAMRU
+JIVANND=====TRISHUL  PYTHON
+
+MAULIPAN
+
+create tablespace JANTABNK_SAHAKARI datafile '/oracleapp/app/oracle/oradata/potter/JANTABNK_SAHAKARI01.dbf' size 1G autoextend on maxsize unlimited;
+create tablespace JIVANND datafile '+DATA/TRISHUL/DATAFILE/JIVANND01.dbf' size 500m autoextend on maxsize unlimited;
+create USER JANBANK IDENTIFIED BY JANBANK default tablespace JANTABNK_SAHAKARI;
+
+create tablespace RAJIVNIDHI datafile '+DATA/DAMRU/DATAFILE/RAJIVNIDHI01.dbf' size 500m autoextend on maxsize unlimited;
+create USER RAJIVNIDHI IDENTIFIED BY RAJIVNIDHI default tablespace RAJIVNIDHI;
+
+
+
+create tablespace NETDEMO datafile '/data2/oracle/oradata/falcon/falcon/NETDEMO.dbf' size 1G autoextend on maxsize unlimited;
+create tablespace RAJIVNIDHI datafile '+DATA/DAMRU/DATAFILE/RAJIVNIDHI01.dbf' size 500m autoextend on maxsize unlimited;
+create USER RAJIVNIDHI IDENTIFIED BY RAJIVNIDHI default tablespace RAJIVNIDHI;
+
+
+create tablespace 
+
+create USER VIJAYNSP IDENTIFIED BY VIJAYNSP default tablespace VIJAYNSP;
+
+/db/app/oracle/oradata/JAGUAR/system01.dbf
+
+alter tablespace SYSTEM add datafile '/db/app/oracle/oradata/JAGUAR/system03.dbf' size 5G autoextend on maxsize unlimited;
+
+impdp system directory=FALCON_PROD_EXPDP dumpfile=VIJAYNSP_Full.dmp logfile=impdpVIJAYNSP.log TABLE_EXISTS_ACTION=REPLACE 
+
+============================================================================ 
+CREATE OR REPLACE DIRECTORY JSPTEST_EXPDP AS '/oracleapp/JSPTEST_EXPDP';
+ 
+GRANT READ,WRITE ON DIRECTORY JSPTEST_EXPDP TO PUBLIC;
+
+create tablespace NETDEMO datafile '/backup/oracle/oradata/falcon/NBFCDEMO01.dbf' size 30G autoextend on maxsize unlimited;
+
+alter tablespace TIRUPATI add datafile '/data1/oracle/oradata/falcon/falcon/TIRUPATI01.dbf' size 1G autoextend on maxsize unlimited;
+
+/data1/oracle/oradata/falcon/falcon/TIRUPATI
+
+create USER NBFCDEMO IDENTIFIED BY NBFCDEMO default tablespace NBFCDEMO;
+ 
+expdp KRDMRCCS/KRDMRCCS schemas=KRDMRCCS directory=KALASH_EXPDP dumpfile=KRDMRCCS_9-11-20.dmp logfile=expdpKRDMRCCS_9-11-20.log version=10.2
+
+impdp KRDMRCCS/KRDMRCCS schemas=KRDMRCCS directory=JSPTEST_EXPDP dumpfile=KRDMRCCS_9-11-20.dmp logfile=impdpKRDMRCCS_10-9-20.log TABLE_EXISTS_ACTION=REPLACE
+================================================================================================= 
+VYANKATESH
+
+CREATE OR REPLACE DIRECTORY JSPTEST_EXPDP AS '/oracleapp/JSPTEST_EXPDP';
+ 
+GRANT READ,WRITE ON DIRECTORY JSPTEST_EXPDP TO PUBLIC;
+ 
+create tablespace VIJAYNSP datafile '/db/app/oracle/oradata/wolf/VIJAYNSP01.dbf' size 1G autoextend on maxsize unlimited;
+ 
+create USER VYANKATESH IDENTIFIED BY VYANKATESH default tablespace VYANKATESH;
+ 
+expdp VYANKATESH/VYANKATESH schemas=VYANKATESH directory=V_IMP_EXP_DP_2 dumpfile=VYANKATESH_9-11-20.dmp logfile=expdpVYANKATESH_9-11-20.log version=10.2 
+ 
+impdp VIJAYNSP/VIJAYNSP schemas=VIJAYNSP directory=PROD_EXPDP dumpfile=VIJAYNSP_21_JULY_22.DMP logfile=impdpVIJAYNSP_21-7-22.log TABLE_EXISTS_ACTION=REPLACE
+  
+================================================================================================================= 
+impdp GLBGVIKASMULTI/GLBGVIKASMULTI schemas=GLBGVIKASMULTI directory=V_IMP_EXP_DP_2 dumpfile=GLBGVIKASMULTI_10-9-20.dmp logfile=impdpGLBGVIKASMULTI_10-9-20.log TABLE_EXISTS_ACTION=REPLACE
+impdp ORACOREGVIKASMULTI/ORACOREGVIKASMULTI schemas=ORACOREGVIKASMULTI directory=V_IMP_EXP_DP_2 dumpfile=ORACOREGVIKASMULTI_10-9-20.dmp logfile=impdpORACOREGVIKASMULTI_10-9-20.log TABLE_EXISTS_ACTION=REPLACE
+	
+impdp KAMGRNSP/KAMGRNSP schemas=KAMGRNSP directory=V_IMP_EXP_DP_2 dumpfile=KAMGRNSP_14_SEP_20.dmp logfile=impdpKAMGRNSP_14_SEP-20.log TABLE_EXISTS_ACTION=REPLACE
+impdp GLBKAMGRNSP/GLBKAMGRNSP schemas=GLBKAMGRNSP directory=V_IMP_EXP_DP_2 dumpfile=GLBKAMGRNSP_14_SEP_20.dmp logfile=impdpGLBKAMGRNSP_14_SEP-20.log TABLE_EXISTS_ACTION=REPLACE
+impdp ORACOREKAMGRNSP/ORACOREKAMGRNSP schemas=ORACOREKAMGRNSP directory=V_IMP_EXP_DP_2 dumpfile=ORACOREKAMGRNSP_14_SEP_20.dmp logfile=impdpORACOREKAMGRNSP_14_SEP-20.log TABLE_EXISTS_ACTION=REPLACE
+
+impdp MHSHSNGR/MHSHSNGR schemas=MHSHSNGR directory=V_IMP_EXP_DP_2 dumpfile=MHSHSNGR_14_SEP_20.dmp logfile=impdpMHSHSNGR_14_SEP-20.log TABLE_EXISTS_ACTION=REPLACE
+impdp GLBMHSHSNGR/GLBMHSHSNGR schemas=GLBMHSHSNGR directory=V_IMP_EXP_DP_2 dumpfile=GLBMHSHSNGR_14_SEP_20.dmp logfile=impdpGLBMHSHSNGR_14_SEP-20.log TABLE_EXISTS_ACTION=REPLACE
+impdp ORACOREMHSHSNGR/ORACOREMHSHSNGR schemas=ORACOREMHSHSNGR directory=V_IMP_EXP_DP_2 dumpfile=ORACOREMHSHSNGR_14_SEP_20.dmp logfile=impdpORACOREMHSHSNGR_14_SEP-20.log TABLE_EXISTS_ACTION=REPLACE
+ 
+create user SHREERMNSPUPI identified by SHREERMNSPUPI  default tablespace UPIAPP;
+create user ORACORESHREERMNSPUPI identified by ORACORESHREERMNSPUPI  default tablespace ORACORE;
+
+impdp SHREERMNSPUPI/SHREERMNSPUPI schemas=SANTDNYEUPI directory=PROD_EXPDP dumpfile=SANTDNYEUPI_9-8-2021.dmp logfile=SANTDNYEUPI_9-8-2021.log remap_schema=SANTDNYEUPI:SHREERMNSPUPI 
+impdp ORACORESHREERMNSPUPI/ORACORESHREERMNSPUPI schemas=ORACORESANTDNYEUPI directory=PROD_EXPDP dumpfile=ORACORESANTDNYEUPI_15-7-2021.dmp logfile=ORACORESANTDNYEUPI_15-7-2021.log remap_schema=ORACORESANTDNYEUPI:ORACORESHREERMNSPUPI TABLE_EXISTS_ACTION=REPLACE
+
+SHREERMNSPUPI
+ORACORESHREERMNSPUPI
+
+ 
+CREATE OR REPLACE DIRECTORY SHIVAY_PROD_EXPDP AS '/media/rman_backup_db2/SHIVAY_PROD_EXPDP'; 
+GRANT READ,WRITE ON DIRECTORY SHIVAY_PROD_EXPDP TO PUBLIC;
+
+create USER RUDRESHWAR IDENTIFIED BY "R*d1esh*r" default tablespace RUDRESHWAR; 
+create USER AGRESENNSP IDENTIFIED BY "AgReS72p" default tablespace AGRESENNSP_NSP;
+create USER CHAAUG IDENTIFIED BY CHAAUG default tablespace CHAAUG_NSP; 
+create USER WRNMHLPT IDENTIFIED BY WRNMHLPT default tablespace WARNAMAHILA_PAT;
+create USER DATTAGBSP IDENTIFIED BY "DaTgs84p" default tablespace DATTAGBSP_GBSP;
+create USER MAHESHCBS IDENTIFIED BY "MaHcb73s" default tablespace MAHESHCBS_NSP;
+create USER SARTHAKNIDHI IDENTIFIED BY "S*AR%NIDHI" default tablespace SARTHAKNIDHI;
+create USER GAJHNIDHI IDENTIFIED BY "G%jhN5Hi" default tablespace GAJHNIDHI;
+create USER JAGDNIDHI IDENTIFIED BY "j*GnH%5hI" default tablespace JAGDNIDHI;
+create USER MAHATMANSP IDENTIFIED BY "m*a3HT%n*P" default tablespace MAHATMA_NSP;
+create USER ASHTAVNK IDENTIFIED BY ASHTAVNK default tablespace ASHTAVINAYAK;
+create USER VENUTAIY IDENTIFIED BY VENUTAIY default tablespace VENUTAI_URBAN;
+create USER TAKALIJAN IDENTIFIED BY "TaK#lI!N" default tablespace TAKALI_JANSEVA;
+create USER SHETKARICCS IDENTIFIED BY "s%EtKi*CS" default tablespace SHETKARICCS;
+create USER SWAMIVIVBEED IDENTIFIED BY "S*WV1*Be1D" default tablespace SWAMIVIVBEED;
+create USER SANTMODEM IDENTIFIED BY "s*AN53tM%e" default tablespace SANTMODE_MOHA;
+
+create user VITHALNSP identified by "ViH#ln!p"  default tablespace VITHAL_NSP; 
+
+create user MVLNSP identified by "MvL#nS!p"  default tablespace MAVAL_NSP;
+create user MNGLGBSP identified by "M$#LG*sP"  default tablespace MNGLGBSP;
+
+create user PWNRAJPRL identified by "PSD*R8JE"  default tablespace PWNRAJPRL;
+
+create user BHVGBSP identified by "BHV*B5SP"  default tablespace BHAVANI_GBSP;
+
+create user DHANSNSP identified by "D12$**nsp"  default tablespace DHANASHRI_DAUND;
+
+create user RAMSNIDHI identified by "rA*S8%N5i"  default tablespace RAMSNIDHI;
+
+create user NEKRRAR identified by "nEK*r5%3r"  default tablespace NEKRRAR_BAGALKOT;
+
+create user NEKRRAR identified by "nEK*r5%3r"  default tablespace NEKRRAR_BAGALKOT;
+create user SARIPAWAR identified by "sAr*P3%wR"  default tablespace SARIKA_PAWAR;
+create user SHIVGBSP identified by "S*HI5%Sp"  default tablespace SHIVGBSP;
+create user VITBARSHI identified by "v%TbR3ShI"  default tablespace VITBARSHI;
+create user PIMPRINSP identified by "PiM#rI!p"  default tablespace PIMPRI_NSP;
+create user VISHWAMANI identified by "VI6$3W*NI" default tablespace VISHWAMANI;
+create user DHYAHMND01 identified by "Dh*i01%N" default tablespace DHYAHMND01;
+create user DHYBHIND02 identified by "d*5BH02n" default tablespace DHYBHIND02;
+create user KISHORSNSP identified by "K*3IR0%S" default tablespace KISHORS_NSP;
+create user TSGBSPSH identified by "T*7SB%P!H" default tablespace TSGBSP_SHINOLI;
+create user GREENCITY identified by "G3*E%NcY" default tablespace GREENCITY_PAUNI;
+create user MAULINDHSKR04 identified by "MSFDI3sd*r04" default tablespace MAULINDHSKR04;
+create user ISHWARINIDHINSK identified by "Is2dnDHsfasK" default tablespace ISHWARINIDHINSK;
+create user KRANTISURYA identified by "Ksds*5srYA" default tablespace MAULINDHSKR04;
+create user VISHVANIDHI identified by "V*sV%dHi" default tablespace VISHVANIDHI;
+create user DHYMKTYD03 identified by "D*h1yK%03" default tablespace DHYMKTYD03;
+create user DHYKEDG04 identified by "Hy1%Ke*G04" default tablespace DHYKEDG04;
+create user ASHAPURI identified by "As4H%pu*Ri5" default tablespace ASHAPURI_GBSP;
+create user KRANTI identified by "kRa*p5%tI" default tablespace KRANTI_KUNDAL;
+create user KRANTI identified by "kRa*p5%tI" default tablespace KRANTI_KUNDAL;
+create user DHARAMVIR identified by "DHa*r9%vI" default tablespace DHARAMVIR_GBSP;
+create user JAYKRANTI identified by "Ja8*Kr%tI" default tablespace JAYKRANTI;
+create user RAHURIUCCS identified by "r*Ah8Cc%S" default tablespace RAHURIUCCS;
+create user SURYACCS identified by "s8*Ry%5Cs" default tablespace SURYACCS;
+create user SAMASOLAPUR identified by "s*MA%9LAr" default tablespace SAMASOLAPUR;
+create user MATGBSP identified by "m*AT%5BsP" default tablespace MATOSHREE_GBSP;
+create user DHYGHGRD11 identified by "dHY11*Grd" default tablespace DHYGHGRD11;
+create user DHYMDVGD10 identified by "dHy8M*g10" default tablespace DHYMDVGD10;
+create user SARVADNYA identified by "S*AR1vD%yA" default tablespace SARVADNYA;
+create user VATNIDHI2 identified by "v%At9D*hI" default tablespace VATNIDHI2;
+create user JANSNIDHI2 identified by "j%NS5*DhI2" default tablespace JANSNIDHI2;
+create user ATMSHKTI identified by "A%tm3*DhK2" default tablespace ATMSHKTI;
+alter user LAXMINARAYAN identified by "L*xM%4rYn" account unlock;        default tablespace LAXMINSP_TASGAON;
+create user  JAYMALNSP identified by "J2*yMaL%Sp" default tablespace JAYMALNSP;
+create user  ANANDSH identified by "A4*NaDs%h" default tablespace ANAND_SHIRUR;
+create user SHIVP identified by "S%hI6*Vp4" default tablespace SHIVP;
+create user SHARADC identified by "S%ha4R*Dc4" default tablespace SHARADC;
+create user SAVALAJCCS identified by "s%V*5JCcS" default tablespace SAVALAJCCS;
+create user DHYBLWN13 identified by "Dy*bL%13N" default tablespace DHYBLWN13;
+create user DHYVSPR12 identified by "dh%V12*PR" default tablespace DHYVSPR12;
+create user OZARNSP identified by "Oz*a%7sp" default tablespace OZARNSP;
+alter user CDPATNI identified by "Cd*%P%6NI" default tablespace CDPATNI_YEOLA;
+create user CDPATNI identified by "cdp6ni34" default tablespace CDPATNI;
+create user AAKASHCCS identified by "a8K9sCs" default tablespace AAKASHCCS;
+
+
+create user JANTABANK identified by JANTABANK default tablespace JANTABANK_SATARA;
+create user GLBMSKR identified by GLBMSKR default tablespace MAULINDHSKR04;
+create user GLBINSK identified by GLBINSK default tablespace ISHWARINIDHINSK;
+create user GLBKSRY identified by GLBKSRY default tablespace MAULINDHSKR04;
+create user NAGANUR identified by NAGANUR default tablespace NAGANUR_URBAN;
+create user PARMATA identified by PARMATA default tablespace PARMATMA_PAUNI;
+create user RADHAMAL identified by RADHAMAL default tablespace RADHA_MALKAPUR;
+create user SHIVP identified by SHIVP default tablespace SHIVP;
+create user DHANSNCT identified by DHANSNCT default tablespace DHANSNCT_MIRAJ;
+create user RKSIDH identified by RKSIDH default tablespace RKSIDH;
+create user GNGGRNSP identified by GNGGRNSP default tablespace GANGAGIRI_NSP;
+create user WANICBS identified by WANICBS default tablespace WANICBS;
+create user MAHMAL identified by MAHMAL default tablespace MAHESH_MAL;
+create user LAXMINARAYAN identified by LAXMINARAYAN default tablespace LAXMINSP_TASGAON;
+create user JAYMALNSP identified by JAYMALNSP default tablespace JAYMALHAR_NSP;
+create user  NAVCHTYA identified by  NAVCHTYA default tablespace NAVCHAITYANA_NSP;
+create user  GARGIUN identified by  GARGIUN default tablespace GARGIUN;
+create user CDPATNI identified by CDPATNI default tablespace CDPATNI_YEOLA;
+create user SANTMGSP identified by SANTMGSP default tablespace SANTAJI_MGSP;
+create user SARVODAY identified by SARVODAY default tablespace SARVODAY_GBSP;
+create user VVKNSP identified by VVKNSP default tablespace VVKNSP_PACHORA;
+
+expdp VYNKBANK/VYNKBANK schemas=VYNKBANK directory=PROD_EXPDP dumpfile=VYNKBANK_meta_29-4-22.dmp logfile=VYNKBANK_meta_29-4-22.log content=METADATA_ONLY
+impdp VYNKBANK/VYNKBANK schemas=VYNKBANK directory=PROD_EXPDP dumpfile=VYNKBANK_meta_29-4-22.dmp logfile=PRAGATI_meta_29-4-22.log
+
+
+create tablespace CDPATNI_YEOLA datafile '/db/app/oracle/oradata/JAGUAR/JAGUAR/datafile/CDPATNI_YEOLA01.dbf' size 1G autoextend on maxsize unlimited;
+
+PRAGATI_BANK	
+
+create tablespace PRAGATI_BANK datafile '/db/app/oracle/oradata/wolf/PRAGATI_BANK01.dbf' size 8G autoextend on maxsize unlimited;
+create user PRAGATI identified by PRAGATI default tablespace PRAGATI_BANK;
+
+LMCOBNKL  MAHESHUCCS
+
+create user  LMCOBNKL identified by  LMCOBNKL default tablespace LMCOBNKL;
+
+create user SANJIVNSP identified by "S%Njv*7*p" default tablespace SANJIVNSP_MALKAPUR;
+create user SHANTICCS identified by "S%HNT*5CSS" default tablespace SHANTICCS;
+create user SHARVAREE identified by "SHFG33DJSE" default tablespace SHARVAREE;
+create user AMBIKAPAT identified by AMBIKAPAT default tablespace AMBIKA_PAT;
+create user KARMVEERJSP identified by KARMVEERJSP default tablespace KARMVEERJSP;
+create user JSPKARMVEER identified by JSPKARMVEER default tablespace JSPKARMVEER;
+create user MAHANAND identified by MAHANAND default tablespace MAHANAND_MULTI;
+create user PRERANAPAT identified by PRERANAPAT default tablespace PRERANA_PAT;
+create user KAKAGBSP identified by KAKAGBSP default tablespace KAKAGBSP;
+create user SKRISH identified by SKRISH default tablespace SKRISH_NAGPUR;
+create user SHRISMGBSP identified by SHRISMGBSP default tablespace SAMARTHSHIN_GBSP;
+create user SANTGBSP identified by "S%n3t*Sp" default tablespace SANT_GBSP;
+create user VIGNAHARTA identified by "V%Ina8H*t" default tablespace VIGNAHARTA_NSP;
+
+SHREE_SIDHIVINAYAK  SHREESIDH
+
+/db/app/oracle/oradata/JAGUAR/JAGUAR/datafile/PPSANEGURU01.dbf
+create tablespace PANDHARIDNRD datafile '/data2/oracle/oradata/falcon/falcon/PANDHARIDNRD.dbf' size 250m autoextend on maxsize unlimited;
+create user PANDHARIDNRD identified by PANDHARIDNRD default tablespace PANDHARIDNRD;
+create user GLBPNDR identified by GLBPNDR default tablespace PANDHARIDNRD;
+create user ORACOREPANDHARIDNRD identified by ORACOREPANDHARIDNRD default tablespace ORACORE;
+
+
+create tablespace MAULINIDHI datafile '/data2/oracle/oradata/falcon/falcon/MAULINIDHI.dbf' size 500M autoextend on maxsize unlimited;
+
+alter tablespace RAJCBSUAT  add datafile '/data2/oracle/oradata/falcon/falcon/RAJCBSUAT02.dbf' size 2G autoextend on maxsize unlimited;
+alter tablespace RAJCBSUAT  add datafile '/data2/oracle/oradata/falcon/falcon/RAJCBSUAT03.dbf' size 2G autoextend on maxsize unlimited;
+alter tablespace RAJCBSUAT  add datafile '/data2/oracle/oradata/falcon/falcon/RAJCBSUAT04.dbf' size 2G autoextend on maxsize unlimited;
+alter tablespace RAJCBSUAT  add datafile '/data2/oracle/oradata/falcon/falcon/RAJCBSUAT05.dbf' size 2G autoextend on maxsize unlimited;
+
+BHAGYAN    PYTHON_EXPDP
+alter tablespace USERS  add datafile '/data2/oracle/oradata/falcon/falcon/USER65.dbf' size 2G autoextend on maxsize unlimited;
+create user RAVERCBSUAT identified by RAVERCBSUAT default tablespace RAVERCBSUAT;
+
+expdp SHIVP/S%hI6*Vp4 schemas=SHIVP  directory=VISHNU_EXPDP dumpfile=SHIVP_17_FEB_22.dmp logfile=expdpSHIVP_17_FEB_22.log version=10.2
+impdp RAMBANER/RAMBANER schemas=RAMBANER directory=PYTHON_EXPDP dumpfile=RAMBANER_18_AUG_22.dmp logfile=impdpRAMBANER_18_AUG_22.log TABLE_EXISTS_ACTION=REPLACE transform=OID:n
+
+SHIVP
+create tablespace CHHATRAPATI_NASHIK datafile '/data2/oracle/oradata/python/python/PYTHON/CHHATRAPATI_NASHIK.dbf' size 2G autoextend on maxsize unlimited;
+alter tablespace SAMTA add datafile '/data2/oracle/oradata/python/python/PYTHON/SAMTA03.dbf' size 2G autoextend on maxsize unlimited; 
+create user CHHNSK identified by CHHNSK default tablespace CHHATRAPATI_NASHIK;
+
+
+create tablespace KBPMJ datafile '/app/BALAJI/KBPMJ01.dbf' size 2G autoextend on maxsize unlimited;
+alter tablespace KBPMJ add datafile '/app/BALAJI/KBPMJ02.dbf' size 2G autoextend on maxsize unlimited;
+alter tablespace KBPMJ add datafile '/app/BALAJI/KBPMJ03.dbf' size 2G autoextend on maxsize unlimited;
+alter tablespace KBPMJ add datafile '/app/BALAJI/KBPMJ04.dbf' size 2G autoextend on maxsize unlimited;
+alter tablespace KBPMJ add datafile '/app/BALAJI/KBPMJ05.dbf' size 2G autoextend on maxsize unlimited;
+
+alter tablespace USERS add datafile '/app/BALAJI/users02.dbf' size 2G autoextend on maxsize unlimited;
+
+
+/data2/oracle/oradata/python/python/PYTHON/USERS16.dbf
+alter tablespace USERS  add datafile '/data2/oracle/oradata/python/python/PYTHON/USER21.dbf' size 2G autoextend on maxsize unlimited;
+create tablespace SATRALNIDHI datafile '/data2/oracle/oradata/python/python/PYTHON/SATRALNIDHI.dbf' size 200m autoextend on maxsize unlimited;
+
+create tablespace CBI_SVK datafile '/oracleapp/app/oracle/oradata/panther/CBI_SVK01.dbf' size 200m autoextend on maxsize unlimited;
+
+SAMATAKOP
+expdp RAVERCBS/RAVERCBS schemas=RAVERCBS  directory=EAGLE_PROD_EXPDP dumpfile=RAVERCBS_10_3_22.dmp logfile=expdpRAVERCBS_10_3_22.log version=10.2
+impdp RAMBANER/RAMBANER directory=PYTHON_EXPDP dumpfile=RAMBANER_26_SEP_22.dmp logfile=impdpRAMBANER_26_SEP_22.log TABLE_EXISTS_ACTION=REPLACE transform=OID:n remap_schema=KBPMJ:KBPMJV1 remap_tablespace=KBPMJ:KBPMJV1
+
+alter tablespace USERS add datafile '/data2/oracle/oradata/python/python/PYTHON/USERS21.dbf' size 1G autoextend on maxsize unlimited;
+
+expdp SURECELLDEMOUPI/SURECELLDEMOUPI schemas=SURECELLDEMOUPI  directory=FALCON_EXPDP dumpfile=SURECELLDEMOUPI_23_SEP_22.dmp logfile=expdSURECELLDEMOUPI_23_SEP_22.log version=10.2
+expdp GLBNUCBUAT/GLBNUCBUAT schemas=GLBNUCBUAT  directory=FALCON_EXPDP dumpfile=GLBNUCBUAT_28_1_22.dmp logfile=expdGLBNUCBUAT_28_1_22.log version=10.2
+impdp SURECELLDEMOUPI/SURECELLDEMOUPI schemas=SURECELLDEMOUPI directory=PROD_EXPDP dumpfile=SURECELLDEMOUPI_23_SEP_22.dmp logfile=expdpSURECELLDEMOUPI_23_SEP_22.log version=10.2
+
+
+impdp GLBSHARN/GLBSHARN directory=FALCON_EXPDP dumpfile=GLBSHARfull.dmp logfile=expdGLBSHAR_13_OCT_22.log transform=OID:n remap_schema=GLBSHAR:GLBSHARN
+
+
+
+VYNKBANK
+
+create user NAVBHRTCCS identified by "N%V3h*Cs"  default tablespace NAVBHARAT_CCS;
+create user JAGRUTINSP identified by "J*GR%T5nS*"  default tablespace JAG_NSP;
+create user GDRBHOSALE identified by "G*D%H47L"  default tablespace GDRBHOSALE_URBAN;
+create user SIDDOSM identified by "S*ID%S7M*"  default tablespace SIDDOSM;
+create user DNYNSPB identified by "D%N4sPB*"  default tablespace DNYNSPB_BHOSARI;
+create user AARADHANA identified by "A*3AdH%Na"  default tablespace AARADHANA;
+create user MORNAWARNA identified by "M5*rNWa%Na"  default tablespace MORNAWARNA_MUMBAI;
+create user KULABANSP identified by "K7l*ABn%Sp"  default tablespace KULABANSP_ALIBAG;
+create user DINSHGBSP identified by "D2In*Hb%Sp"  default tablespace DINESH_GBSP;
+create user ASHTVYNER identified by "AS4tV*N%D"  default tablespace ASHTVINAYAK_NSP;
+create user VVKNSP identified by "v6#vk7s*p" default tablespace VVKNSP_PACHORA;
+
+create user SHIVUHINGOLI identified by "SHsw792sfI" default tablespace SHIVUHINGOLI;
+create user TIRUBSPM identified by "Tiru5B*PM" default tablespace TIRUBSPM_NAGPUR;
+
+CREATE TABLESPACE "KESHVUCCS" DATAFILE '+DATA/marcos/datafile/KESHVUCCS.dbf' SIZE 500M AUTOEXTEND ON NEXT 10K MAXSIZE UNLIMITED LOGGING FORCE LOGGING EXTENT MANAGEMENT LOCAL SEGMENT SPACE MANAGEMENT AUTO;
+create user KESHVUCCS identified by "K#s%V*c*S" default tablespace KESHVUCCS;
+ 
+CREATE TABLESPACE "UNITED_UCCS" DATAFILE '+DATA/vishnu/datafile/UNITED_UCCS.dbf' SIZE 500M AUTOEXTEND ON NEXT 10K MAXSIZE UNLIMITED LOGGING FORCE LOGGING EXTENT MANAGEMENT LOCAL SEGMENT SPACE MANAGEMENT AUTO;
+create user LAKSHMISOC identified by "L*kS#MIsOC" default tablespace LAKSHMISOC;  
+ 
+
+
+CREATE TABLESPACE "JSPSAMATA" DATAFILE '+SDATA/shivay/datafile/JSPSAMATA.dbf' SIZE 500M AUTOEXTEND ON NEXT 10K MAXSIZE UNLIMITED LOGGING FORCE LOGGING EXTENT MANAGEMENT LOCAL SEGMENT SPACE MANAGEMENT AUTO;
+create user JSPSAMATA identified by JSPSAMATA default tablespace JSPSAMATA; 
+
+ 
+ navbharat  NAVBHARAT
+ 
+expdp system/Wings786 schemas=NAVBHARAT directory=RAFALE_EXPDP dumpfile=NAVBHARAT_28_JULY_22.dmp logfile=impdpNAVBHARAT_28-JULY-22.log version=10.2
+
+expdp sys/Falcon786 schemas=USHTAIMULTI directory=FALCON_EXPDP dumpfile=USHTAIMULTI_1-SEP-22.dmp logfile=expdpUSHTAIMULTI_1-SEP-22.log version=10.2
+expdp sys/Falcon786 schemas=HARIPUR directory=FALCON_PROD_EXPDP dumpfile=HARIPUR_25-05-21.dmp logfile=expdpHARIPUR_15-05-21.log version=10.2
+expdp sys/Falcon786 schemas=GLBARTH directory=FALCON_PROD_EXPDP dumpfile=GLBARTH_25-05-21.dmp logfile=expdpGLBARTH_15-05-21.log version=10.2
+expdp sys/Falcon786 schemas=ARTHPURTI directory=FALCON_PROD_EXPDP dumpfile=ARTHPURTI_25-05-21.dmp logfile=expdpARTHPURTI_15-05-21.log version=10.2
+expdp sys/Falcon786 schemas=KRISHNACBS directory=FALCON_PROD_EXPDP dumpfile=KRISHNACBS_25-05-21.dmp logfile=expdpKRISHNACBS_15-05-21.log version=10.2
+#expdp sys/Falcon786 schemas=GLBKRISHNACBS directory=FALCON_PROD_EXPDP dumpfile=GLBKRISHNACBS_25-05-21.dmp logfile=expdpGLBKRISHNACBS_15-05-21.log version=10.2
+#expdp sys/Falcon786 schemas=TMPKRISHNACBS directory=FALCON_PROD_EXPDP dumpfile=TMPKRISHNACBS_25-05-21.dmp logfile=expdpTMPKRISHNACBS_15-05-21.log version=10.2
+#expdp sys/Falcon786 schemas=Sahyog directory=FALCON_PROD_EXPDP dumpfile=Sahyog_25-05-21.dmp logfile=expdpSahyog_15-05-21.log version=10.2
+#expdp sys/Falcon786 schemas=GlbSahyog directory=FALCON_PROD_EXPDP dumpfile=GlbSahyog_25-05-21.dmp logfile=expdpGlbSahyog_15-05-21.log version=10.2
+expdp sys/Falcon786 schemas=TmpS directory=EXPDP dumpfile=TmpS_25-05-21.dmp logfile=expdpTmpS_15-05-21.log version=10.2
+
+expdp sys/Falcon786 schemas=KBPMJ directory=EXPDP dumpfile=KBPMJ_25-05-21.dmp logfile=expdpKBPMJ_15-05-21.log version=10.2
+#expdp sys/Falcon786 schemas=AADHAAR directory=EXPDP dumpfile=AADHAAR_25-05-21.dmp logfile=expdpAADHAAR_15-05-21.log version=10.2
+expdp sys/Falcon786 schemas=JYOTI directory=EXPDP dumpfile=JYOTI_25-05-21.dmp logfile=expdpJYOTI_15-05-21.log version=10.2
+#expdp sys/Falcon786 schemas=MANDAV directory=EXPDP dumpfile=MANDAV_25-05-21.dmp logfile=expdpMANDAV_15-05-21.log version=10.2
+#expdp sys/Falcon786 schemas=VIJAYNSP directory=EXPDP dumpfile=VIJAYNSP_25-05-21.dmp logfile=expdpVIJAYNSP_15-05-21.log version=10.2
+#expdp sys/Falcon786 schemas=JANALINSP directory=EXPDP dumpfile=JANALINSP_25-05-21.dmp logfile=expdpJANALINSP_15-05-21.log version=10.2
+#expdp sys/Falcon786 schemas=RAJCBS directory=EXPDP dumpfile=RAJCBS_25-05-21.dmp logfile=expdpRAJCBS_15-05-21.log version=10.2
+#expdp sys/Falcon786 schemas=SHARDA directory=EXPDP dumpfile=SHARDA_25-05-21.dmp logfile=expdpSHARDA_15-05-21.log version=10.2
+expdp TIRUMALA/TIRUMALA schemas=TIRUMALA directory=PROD_EXPDP dumpfile=TIRUMALA_9-MAR-22.dmp logfile=expdpTIRUMALA_9-MAR-22.log version=10.2
+
+impdp USHTAIMULTI/USHTAIMULTI schemas=USHTAIMULTI directory=SHIVAY_PROD_EXPDP dumpfile=USHTAIMULTI_1-SEP-22.dmp logfile=USHTAIMULTI_1-SEP-22.log TABLE_EXISTS_ACTION=REPLACE transform=OID:n
+
+conn USHTAIMULTI/USHTAIMULTI
+select count(*) from acbk;
+select count(*) from tab;
+
+
+
+
+/backup
+/data/expdp
+
+GLBHARI
+HARIPUR
+GLBARTH
+ARTHPURTI
+KRISHNACBS
+GLBKRISHNACBS
+TMPKRISHNACBS
+Sahyog
+GlbSahyog
+TmpS
+KBPMJ,
+AADHAAR
+JYOTI
+MANDAV
+VIJAYNSP
+JANALINSP
+RAJCBS
+SHARDA
+ANANDCCS
+
+
+select username,default_tablespace from dba_users where username='GLBNEKR';
+select username,default_tablespace from dba_users where username='ORACORENEKRRAR';
+
+create user SMRTABNK identified by SMRTABNK  default tablespace SMRTABNK_OSMANABAD;
+create user VIGHNMULTI identified by VIGHNMULTI  default tablespace VIGHNMULTI;
+create user GLBVIGHNMULTI identified by GLBVIGHNMULTI  default tablespace VIGHNMULTI;
+
+create user JAGVALNSP identified by JAGVALNSP  default tablespace JAGVALNSP;
+
+create user KULABANSP identified by KULABANSP  default tablespace KULABA_ALIBAG;
+
+create user BHRVSRNSP identified by "b%H6V*sR"  default tablespace BHAIRAVNSP_SINNAR;
+
+alter user MAHARAJANIDHI identified by "M*h%5Jn*I"  default tablespace MAHARAJANIDHI account unlock;
+
+create user GURSANGOL identified  by "GUR781GO#" default tablespace GURSANGOL;
+
+expdp TIRUMALA/TIRUMALA schemas=TIRUMALA directory=PROD_EXPDP dumpfile=TIRUMALA_10-JUNE-22.dmp logfile=expdpTIRUMALA_10-JUNE-22.log version=10.2
+expdp GLBVIGHNMULTI/GLBVIGHNMULTI schemas=GLBVIGHNMULTI directory=V_IMP_EXP_DP_2 dumpfile=GLBVIGHNMULTI_15-01-21.dmp logfile=expdpGLBVIGHNMULTI_15-01-21.log version=10.2
+
+impdp VIGHNMULTI/VIGHNMULTI schemas=VIGHNMULTI directory=PROD_IMPDP dumpfile=VIGHNMULTI_15-01-21.dmp logfile=impdpVIGHNMULTI_15-01-21.log TABLE_EXISTS_ACTION=REPLACE
+impdp GLBVIGHNMULTI/GLBVIGHNMULTI schemas=GLBVIGHNMULTI directory=PROD_IMPDP dumpfile=GLBVIGHNMULTI_15-01-21.dmp logfile=impdpGLBVIGHNMULTI_15-01-21.log TABLE_EXISTS_ACTION=REPLACE
+
+SAHYOGQAMB
+expdp SAHYOGQAMB/SAHYOGQAMB schemas=SAHYOGQAMB directory=IMPDP dumpfile=SAHYOGQAMB_26-04-22.dmp logfile=expdpSAHYOGQAMB_26-04-22.log version=10.2
+
+
+/data2/oracle/oradata/falcon/falcon/
+
+create tablespace UATDESAIGUNJ datafile '/data2/oracle/oradata/falcon/falcon/UATDESAIGUNJ.dbf' size 1G autoextend on maxsize unlimited;
+create USER UATDESAIGUNJ IDENTIFIED BY UATDESAIGUNJ default tablespace UATDESAIGUNJ;
+
+impdp UATDESAIGUNJ/UATDESAIGUNJ directory=FALCON_EXPDP dumpfile=DESAIGUNJ_10_NOV_22.dmp logfile=impdpUATDESAIGUNJ_10_NOV_22.log REMAP_SCHEMA=DESAIGUNJ:UATDESAIGUNJ REMAP_TABLESPACE=DESAIGUNJ:UATDESAIGUNJ transform=OID:n
+
+
+
+create tablespace JYOTIUAT datafile '/data2/oracle/oradata/falcon/falcon/JYOTIUAT01.dbf' size 2G autoextend on maxsize unlimited;
+alter tablespace JYOTIUAT add datafile '/data2/oracle/oradata/falcon/falcon/JYOTIUAT02.dbf' size 2G autoextend on maxsize unlimited; 
+create USER JYOTIUAT IDENTIFIED BY JYOTIUAT default tablespace JYOTIUAT;
+
+create user PPLCOBNKTEST identified by PPLCOBNKTEST default tablespace PEOPLE_PACHORA1;
+
+impdp SHALIWAHANUAT/SHALIWAHANUAT directory=FALCON_EXPDP dumpfile=SHALIWAHAN_5_APR_22.DMP logfile=impdpSHALIWAHAN_5_APR_22.log REMAP_SCHEMA=SHALIWAHAN:SHALIWAHANUAT REMAP_TABLESPACE=SHALIWAHAN_NSP:SHALIWAHANUAT 
+impdp JYOTIUAT/JYOTIUAT directory=FALCON_EXPDP dumpfile=JYOTI_8_APR_22.DMP logfile=impdpJYOTI_8_APR_22.log REMAP_SCHEMA=JYOTI:JYOTIUAT REMAP_TABLESPACE=JYOTI:JYOTIUAT 
+impdp PRAGATIUAT/PRAGATIUAT directory=FALCON_EXPDP dumpfile=PRAGATI_7_JUNE_22.dmp logfile=impdpPRAGATIUAT_7_JUNE_22.log REMAP_SCHEMA=PRAGATI:PRAGATIUAT REMAP_TABLESPACE=PRAGATI:PRAGATIUAT 
+
+
+create tablespace AMBIKA_NSP datafile '/db/app/oracle/oradata/JAGUAR/JAGUAR/datafile/AMBIKA_NSP.dbf' size 500m autoextend on maxsize unlimited;
+
+CREATE TABLESPACE "SAMARTHNSP" DATAFILE '+DATA/marcos/datafile/SAMARTHNSP.dbf' SIZE 500M AUTOEXTEND ON NEXT 10K MAXSIZE UNLIMITED LOGGING FORCE LOGGING EXTENT MANAGEMENT LOCAL SEGMENT SPACE MANAGEMENT AUTO;
+create user SAMARTHNSP identified by "S#m*R%h*sP"  default tablespace SAMARTHNSP;
+
+
+CREATE TABLESPACE "NARSHBNK" DATAFILE '+DATA/rptvithal/datafile/NARSHBNK.dbf' SIZE 100M AUTOEXTEND ON NEXT 10K MAXSIZE UNLIMITED LOGGING FORCE LOGGING EXTENT MANAGEMENT LOCAL SEGMENT SPACE MANAGEMENT AUTO;
+create user NARSHBNK identified by NARSHBNK default tablespace NARSHBNK;
+
+BHAIRAVNSP
+/db/app/oracle/oradata/JAGUAR/JAGUAR/datafile/
+create tablespace SAWATA_SAHKARI datafile '/db/app/oracle/oradata/JAGUAR/JAGUAR/datafile/SAWATA_SAHKARI01.dbf' size 500m autoextend on maxsize unlimited;
+create USER SAWATASPS IDENTIFIED BY SAWATASPS default tablespace SAWATA_SAHKARI;
+
+JAGPNSP_SANGLI
+JAGPNSP
+create tablespace JAGPNSP_SANGLI datafile '/db/app/oracle/oradata/JAGUAR/JAGUAR/datafile/JAGPNSP_SANGLI_01.dbf' size 500m autoextend on maxsize unlimited;
+create USER JAGPNSP IDENTIFIED BY JAGPNSP default tablespace JAGPNSP_SANGLI;
+
+
+create tablespace sundemo datafile '/oracleapp/u01/app/oracle/oradata/SUN/sundemo01.dbf' size 30G autoextend on maxsize unlimited;
+ALTER TABLESPACE sundemo ADD DATAFILE '/oracleapp/u01/app/oracle/oradata/SUN/sundemo02.dbf' size 30G autoextend on maxsize unlimited;
+create USER KRDMRCCS IDENTIFIED BY KRDMRCCS default tablespace sundemo;
+impdp KRDMRCCS/KRDMRCCS schemas=KRDMRCCS directory=SUN_EXPDP dumpfile=KRDMRCCS_9-2-2021.dmp logfile=impdpKRDMRCCS_9-2-2021.dmp.log remap_tablespace=KARAD_MARCHANT:sundemo TABLE_EXISTS_ACTION=REPLACE
+ 
+ 
+create user RAMBANER identified by RAMBANER default tablespace SHRIRAM_BANER;
+
+
+NEKRRAR_BAGALKOT
+
+create tablespace SHRIRAM_BANER datafile '/data2/oracle/oradata/python/python/PYTHON/SHRIRAM_BANER.dbf' size 2G autoextend on maxsize unlimited;
+
+NEKRRAR,GLBNEKR,ORACORENEKRRAR
+
+create USER DHANSHRIUPI IDENTIFIED BY DHANSHRIUPI default tablespace UPIAPP;
+create USER ORACOREDHANSHRIUPI IDENTIFIED BY ORACOREDHANSHRIUPI default tablespace UPIAPP;
+create USER CDPATNIUPI IDENTIFIED BY CDPATNIUPI default tablespace UPIAPP;
+create USER ORACORECDPATNIUPI IDENTIFIED BY ORACORECDPATNIUPI default tablespace UPIAPP;
+
+
+
+
+conn KARMVEERUPI/KARMVEERUPI
+select count(*) from tab;
+conn ORACOREKARMVEERUPI/ORACOREKARMVEERUPI
+select count(*) from tab;
+conn ORACORENEKRRAR/ORACORENEKRRAR
+select count(*) from tab;
+
+
+exec dbms_stats.gather_schema_stats('SURVODAY',options=>'GATHER',estimate_percent => DBMS_STATS.AUTO_SAMPLE_SIZE, method_opt => 'FOR ALL COLUMNS SIZE AUTO', cascade => TRUE,FORCE=>TRUE);
+
+
+
+
+
+
+
+JAIHANUMAN
+SHARDA
+SHIVSAGAR
+GODAVARI_NEW
+SHIVSMULTI
+SHIVSATARA
+JAGRUTI
+FRIENDSNSP
+MAHMAL
+RADHAMAL
+LAXMIJAL
+AMBKGBSP
+JOSWAL
+UMASOL
+GORESH
+SAWATASPS
+FABTECH
+GRSHGBSP
+ACHARYA
+SARSAN
+SAMATAOLD
+AJINKYA
+SAISKAIJ
+
+drop user JAIHANUMAN cascade;
+drop user SHARDA cascade;
+drop user SHIVSAGAR cascade;
+drop user GODAVARI_NEW cascade;
+drop user SHIVSMULTI cascade;
+drop user SHIVSATARA cascade;
+drop user JAGRUTI cascade;
+drop user MAHMAL cascade;
+drop user RADHAMAL cascade;
+drop user LAXMIJAL cascade;
+drop user AMBKGBSP cascade;
+drop user JOSWAL cascade;
+drop user UMASOL cascade;
+drop user GORESH cascade;
+drop user SAWATASPS cascade;
+drop user FABTECH cascade;
+drop user GRSHGBSP cascade;
+drop user ACHARYA cascade;
+drop user SARSAN cascade;
+drop user SAMATAOLD cascade;
+drop user AJINKYA cascade;
+drop user SAISKAIJ cascade;
+drop user FRIENDSNSP cascade;
+
+
+

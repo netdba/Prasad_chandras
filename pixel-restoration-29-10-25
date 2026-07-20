@@ -1,0 +1,97 @@
+
+
+run
+{
+SET NEWNAME FOR DATAFILE 1 TO '/data2/pixel/datafile/system.266.1187874191';
+SET NEWNAME FOR DATAFILE 2 TO '/data2/pixel/datafile/sysaux.261.1187874191';
+SET NEWNAME FOR DATAFILE 3 TO '/data2/pixel/datafile/undotbs1.260.1187874191';
+SET NEWNAME FOR DATAFILE 4 TO '/data2/pixel/datafile/users.265.1187874191';
+SET NEWNAME FOR DATAFILE 5 TO '/data2/pixel/datafile/banktemp01.dbf';
+SET NEWNAME FOR DATAFILE 6 TO '/data2/pixel/datafile/constemp01.dbf';
+SET NEWNAME FOR DATAFILE 7 TO '/data2/pixel/datafile/jaikali.262.1192113945';
+SET NEWNAME FOR DATAFILE 8 TO '/data2/pixel/datafile/oracore.259.1192117049';
+SET NEWNAME FOR DATAFILE 9 TO '/data2/pixel/datafile/vyas';
+SET NEWNAME FOR DATAFILE 10 TO '/data2/pixel/datafile/maheshbnk';
+SET NEWNAME FOR DATAFILE 11 TO '/data2/pixel/datafile/mobileapp01.dbf';
+SET NEWNAME FOR DATAFILE 12 TO '/data2/pixel/datafile/bedkihal.270.1192832253';
+SET NEWNAME FOR DATAFILE 13 TO '/data2/pixel/datafile/ratnagiri.271.1192833703';
+SET NEWNAME FOR DATAFILE 14 TO '/data2/pixel/datafile/vikhe_patil.272.1192918373';
+SET NEWNAME FOR DATAFILE 15 TO '/data2/pixel/datafile/mphuleurb_patoda.273.1192919237';
+SET NEWNAME FOR DATAFILE 16 TO '/data2/pixel/datafile/users.274.1192919495';
+SET NEWNAME FOR DATAFILE 17 TO '/data2/pixel/datafile/jijamata_satara.275.1192919967';
+SET NEWNAME FOR DATAFILE 18 TO '/data2/pixel/datafile/jijamata_satara.276.1192962427';
+SET NEWNAME FOR DATAFILE 19 TO '/data2/pixel/datafile/faiz.277.1193004957';
+SET NEWNAME FOR DATAFILE 20 TO '/data2/pixel/datafile/narsinha_bank.278.1193005801';
+SET NEWNAME FOR DATAFILE 21 TO '/data2/pixel/datafile/jaiprakash.279.1193006425';
+SET NEWNAME FOR DATAFILE 22 TO '/data2/pixel/datafile/users.280.1193006947';
+SET NEWNAME FOR DATAFILE 23 TO '/data2/pixel/datafile/ganraj.281.1193083473';
+SET NEWNAME FOR DATAFILE 24 TO '/data2/pixel/datafile/desaigunj.282.1193083713';
+SET NEWNAME FOR DATAFILE 25 TO '/data2/pixel/datafile/users.283.1193084185';
+SET NEWNAME FOR DATAFILE 26 TO '/data2/pixel/datafile/nvmbnk_navapur.284.1193316577';
+SET NEWNAME FOR DATAFILE 27 TO '/data2/pixel/datafile/wanicbs.285.1193317401';
+SET NEWNAME FOR DATAFILE 28 TO '/data2/pixel/datafile/users.286.1193392941';
+SET NEWNAME FOR DATAFILE 29 TO '/data2/pixel/datafile/hukeri.287.1193409493';
+SET NEWNAME FOR DATAFILE 30 TO '/data2/pixel/datafile/indira_nandurbar.288.1193409825';
+SET NEWNAME FOR DATAFILE 31 TO '/data2/pixel/datafile/janta.289.1193410173';
+SET NEWNAME FOR DATAFILE 32 TO '/data2/pixel/datafile/ravercbs.290.1193569953';
+SET NEWNAME FOR DATAFILE 33 TO '/data2/pixel/datafile/raver_acbk.291.1193569977';
+SET NEWNAME FOR DATAFILE 34 TO '/data2/pixel/datafile/shedbal_bank.292.1193570177';
+SET NEWNAME FOR DATAFILE 35 TO '/data2/pixel/datafile/indira.293.1193570469';
+SET NEWNAME FOR DATAFILE 36 TO '/data2/pixel/datafile/indira_acbk.294.1193570503';
+SET NEWNAME FOR DATAFILE 37 TO '/data2/pixel/datafile/upiapp.295.1193570743';
+SET NEWNAME FOR DATAFILE 38 TO '/data2/pixel/datafile/goverdhan.296.1193571103';
+SET NEWNAME FOR DATAFILE 39 TO '/data2/pixel/datafile/users.297.1193586719';
+SET NEWNAME FOR DATAFILE 40 TO '/data2/pixel/datafile/vyankatesh.298.1193691615';
+SET NEWNAME FOR DATAFILE 41 TO '/data2/pixel/datafile/snmbnk.299.1193692253';
+SET NEWNAME FOR DATAFILE 42 TO '/data2/pixel/datafile/gbank_kurundwad.300.1193692941';
+SET NEWNAME FOR DATAFILE 43 TO '/data2/pixel/datafile/smrtabnk_osmanabad.301.1193829695';
+SET NEWNAME FOR DATAFILE 44 TO '/data2/pixel/datafile/dypatil.302.1193829925';
+SET NEWNAME FOR DATAFILE 45 TO '/data2/pixel/datafile/ymcobank_yeola.303.1193830375';
+SET NEWNAME FOR DATAFILE 46 TO '/data2/pixel/datafile/ymcobank_yeola.304.1193830671';
+SET NEWNAME FOR DATAFILE 47 TO '/data2/pixel/datafile/bhadgaon.305.1193921777';
+SET NEWNAME FOR DATAFILE 48 TO '/data2/pixel/datafile/modern.306.1193922085';
+SET NEWNAME FOR DATAFILE 49 TO '/data2/pixel/datafile/users.307.1193951673';
+SET NEWNAME FOR DATAFILE 50 TO '/data2/pixel/datafile/niphadbnk.308.1194951791';
+SET NEWNAME FOR DATAFILE 51 TO '/data2/pixel/datafile/smcbank.309.1194952649';
+SET NEWNAME FOR DATAFILE 52 TO '/data2/pixel/datafile/smcbank.310.1194952729';
+SET NEWNAME FOR DATAFILE 53 TO '/data2/pixel/datafile/jspsmcbank.311.1194952933';
+SET NEWNAME FOR DATAFILE 54 TO '/data2/pixel/datafile/vitaurban.312.1195406499';
+SET NEWNAME FOR DATAFILE 55 TO '/data2/pixel/datafile/lmcobnk_lasalgaon.313.1195406953';
+SET NEWNAME FOR DATAFILE 56 TO '/data2/pixel/datafile/lmcobnk_lasalgaon.314.1195407079';
+SET NEWNAME FOR DATAFILE 57 TO '/data2/pixel/datafile/lmcobnk_lasalgaon.315.1195407147';
+SET NEWNAME FOR DATAFILE 58 TO '/data2/pixel/datafile/krishna.316.1195407759';
+SET NEWNAME FOR DATAFILE 59 TO '/data2/pixel/datafile/users.317.1195424967';
+SET NEWNAME FOR DATAFILE 60 TO '/data2/pixel/datafile/users.318.1195424993';
+SET NEWNAME FOR DATAFILE 61 TO '/data2/pixel/datafile/system.319.1195470323';
+SET NEWNAME FOR DATAFILE 62 TO '/data2/pixel/datafile/chandgad.320.1195553203';
+SET NEWNAME FOR DATAFILE 63 TO '/data2/pixel/datafile/pragati_bank.321.1195553829';
+SET NEWNAME FOR DATAFILE 64 TO '/data2/pixel/datafile/vyankateshwara.322.1195554815';
+SET NEWNAME FOR DATAFILE 65 TO '/data2/pixel/datafile/users.323.1195643871';
+SET NEWNAME FOR DATAFILE 66 TO '/data2/pixel/datafile/zpbank.324.1196002393';
+SET NEWNAME FOR DATAFILE 67 TO '/data2/pixel/datafile/zpbank.325.1196002489';
+SET NEWNAME FOR DATAFILE 68 TO '/data2/pixel/datafile/muktai.326.1196002825';
+SET NEWNAME FOR DATAFILE 69 TO '/data2/pixel/datafile/jspmuktai.327.1196002965';
+SET NEWNAME FOR DATAFILE 70 TO '/data2/pixel/datafile/gajanan.328.1196003357';
+SET NEWNAME FOR DATAFILE 71 TO '/data2/pixel/datafile/gajanan.329.1196003455';
+SET NEWNAME FOR DATAFILE 72 TO '/data2/pixel/datafile/users.330.1196033479';
+SET NEWNAME FOR DATAFILE 73 TO '/data2/pixel/datafile/users.331.1196033559';
+SET NEWNAME FOR DATAFILE 74 TO '/data2/pixel/datafile/andersul.332.1196290557';
+SET NEWNAME FOR DATAFILE 75 TO '/data2/pixel/datafile/jspandersul.333.1196290941';
+SET NEWNAME FOR DATAFILE 76 TO '/data2/pixel/datafile/people_pachora.334.1196291149';
+SET NEWNAME FOR DATAFILE 77 TO '/data2/pixel/datafile/people_pachora.335.1196291279';
+SET NEWNAME FOR DATAFILE 78 TO '/data2/pixel/datafile/people_pachora.336.1196291489';
+SET NEWNAME FOR DATAFILE 79 TO '/data2/pixel/datafile/users.337.1196291597';
+SET NEWNAME FOR DATAFILE 80 TO '/data2/pixel/datafile/users.338.1196291619';
+SET NEWNAME FOR DATAFILE 81 TO '/data2/pixel/datafile/jsppplcobnk.339.1196291893';
+SET NEWNAME FOR DATAFILE 82 TO '/data2/pixel/datafile/system.340.1196294737';
+SET NEWNAME FOR TEMPFILE 1 TO '/data2/pixel/datafile/temp.258.1187874257';
+restore database;
+switch datafile all;
+switch tempfile all;
+recover database;
+}
+
+
+
+
+1    12576    TEMP                 32767       +EDATA/pixel/tempfile/temp.258.1187874257

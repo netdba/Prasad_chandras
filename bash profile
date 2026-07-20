@@ -1,0 +1,251 @@
+# Oracle Settings
+TMP=/tmp; export TMP
+TMPDIR=$TMP; export TMPDIR
+
+ORACLE_HOSTNAME=drdbbrm; export ORACLE_HOSTNAME
+ORACLE_UNQNAME=marcosdr; export ORACLE_UNQNAME
+ORACLE_BASE=/app/app/oracle; export ORACLE_BASE
+ORACLE_HOME=$ORACLE_BASE/product/11.2.0.4/db_1; export ORACLE_HOME
+ORACLE_SID=marcos; export ORACLE_SID
+ORACLE_TERM=xterm; export ORACLE_TERM
+PATH=/usr/sbin:$PATH; export PATH
+PATH=$ORACLE_HOME/bin:$PATH; export PATH
+
+LD_LIBRARY_PATH=$ORACLE_HOME/lib:/lib:/usr/lib; export LD_LIBRARY_PATH
+CLASSPATH=$ORACLE_HOME/JRE:$ORACLE_HOME/jlib:$ORACLE_HOME/rdbms/jlib; export CLASSPATH
+
+
+
+
+
+
+mkdir -p /app/app/oracle/product/11.2.0.4/db_1
+chown -R oracle:oinstall /app
+chmod -R 775 /app
+
+============================================================
+
+cat: .: Is a directory
+#cat: .: Is a directory
+# User specific environment and startup programs
+umask 022
+if [ -f ~/.bashrc ]; then
+    . ~/.bashrc
+fi
+
+if [ -d ~/bin ] ; then
+    PATH=~/bin:"${PATH}"
+fi
+
+
+# Oracle Settings
+
+TMP=/tmp; export TMP
+TMPDIR=$TMP; export TMPDIR
+
+ORACLE_HOSTNAME=drdbbrm; export ORACLE_HOSTNAME
+ORACLE_BASE=/app/app/oracle; export ORACLE_BASE
+DB_HOME=$ORACLE_BASE/product/11.2.0.4/db_1; export DB_HOME
+ORACLE_HOME=$DB_HOME; export ORACLE_HOME
+ORACLE_UNQNAME=marcosdr; export ORACLE_UNQNAME
+ORACLE_SID=marcos; export ORACLE_SID
+ORACLE_TERM=xterm; export ORACLE_TERM
+BASE_PATH=/usr/sbin:$PATH; export BASE_PATH
+PATH=$ORACLE_HOME/bin:$BASE_PATH; export PATH
+
+LD_LIBRARY_PATH=$ORACLE_HOME/lib:/lib:/usr/lib; export LD_LIBRARY_PATH
+CLASSPATH=$ORACLE_HOME/JRE:$ORACLE_HOME/jlib:$ORACLE_HOME/rdbms/jlib; export CLASSPATH
+
+if [ $USER = "oracle" ]; then
+  if [ $SHELL = "/bin/ksh" ]; then
+        ulimit -p 16384
+        ulimit -n 65536
+else
+        ulimit -u 16384 -n 65536
+fi
+        umask 022
+fi
+
+alias grid_env='. /home/oracle/grid_env'
+alias db_env='. /home/oracle/db_env'
+======================================================================
+
+Eagle DR Bash Profile
+
+# .bash_profile
+
+# Get the aliases and functions
+if [ -f ~/.bashrc ]; then
+        . ~/.bashrc
+fi
+
+# User specific environment and startup programs
+
+PATH=$PATH:$HOME/.local/bin:$HOME/bin
+
+export PATH
+
+
+TMP=/tmp; export TMP
+TMPDIR=$TMP; export TMPDIR
+
+ORACLE_HOSTNAME=drbackup-egl.localdomain; export ORACLE_HOSTNAME
+#ORACLE_UNQNAME=dreagle; export ORACLE_UNQNAME
+ORACLE_BASE=/oracleapp/app/oracle; export ORACLE_BASE
+ORACLE_HOME=/oracleapp/app/oracle/product/11.2.0.4/dbhome_1; export ORACLE_HOME
+ORACLE_SID=eaglestnd; export ORACLE_SID
+ORACLE_TERM=xterm; export ORACLE_TERM
+PATH=/usr/sbin:$PATH; export PATH
+PATH=$ORACLE_HOME/bin:$PATH; export PATH
+
+LD_LIBRARY_PATH=$ORACLE_HOME/lib:/lib:/usr/lib; export LD_LIBRARY_PATH
+CLASSPATH=$ORACLE_HOME/JRE:$ORACLE_HOME/jlib:$ORACLE_HOME/rdbms/jlib; export CLASSPATH
+=====================================================================================================
+Eagle Backup server Bash Profile
+=====================================================================================================
+
+# Get the aliases and functions
+if [ -f ~/.bashrc ]; then
+        . ~/.bashrc
+fi
+
+# User specific environment and startup programs
+PATH=$PATH:$HOME/bin
+
+export PATH
+
+# Oracle Settings
+TMP=/tmp; export TMP
+TMPDIR=$TMP; export TMPDIR
+
+ORACLE_HOSTNAME=drbackup-egl; export ORACLE_HOSTNAME
+ORACLE_BASE=/oracleapp/app/oracle; export ORACLE_BASE
+DB_HOME=$ORACLE_BASE/product/11.2.0.4/db_2; export DB_HOME
+ORACLE_HOME=$DB_HOME; export ORACLE_HOME
+ORACLE_SID=sukhoi; export ORACLE_SID
+ORACLE_TERM=xterm; export ORACLE_TERM
+BASE_PATH=/usr/sbin:$PATH; export BASE_PATH
+PATH=$ORACLE_HOME/bin:$BASE_PATH; export PATH
+
+LD_LIBRARY_PATH=$ORACLE_HOME/lib:/lib:/usr/lib; export LD_LIBRARY_PATH
+CLASSPATH=$ORACLE_HOME/JRE:$ORACLE_HOME/jlib:$ORACLE_HOME/rdbms/jlib; export CLASSPATH
+
+if [ $USER = "oracle" ]; then
+  if [ $SHELL = "/bin/ksh" ]; then
+    ulimit -p 16384
+    ulimit -n 65536
+  else
+    ulimit -u 16384 -n 65536
+  fi
+fi
+
+alias db_env='. /home/oracle/11G_db_env'
+============================================================================================
+Vishnu Backup server - Bash Profile(Laxmi)
+===============================================
+# Get the aliases and functions
+if [ -f ~/.bashrc ]; then
+        . ~/.bashrc
+fi
+
+# User specific environment and startup programs
+PATH=$PATH:$HOME/bin
+
+export PATH
+
+# Oracle Settings
+TMP=/tmp; export TMP
+TMPDIR=$TMP; export TMPDIR
+
+ORACLE_HOSTNAME=backupdb-vishnu; export ORACLE_HOSTNAME
+ORACLE_BASE=/oracleapp/app/oracle; export ORACLE_BASE
+DB_HOME=$ORACLE_BASE/product/11.2.0.4/dbhome_2; export DB_HOME
+ORACLE_HOME=$DB_HOME; export ORACLE_HOME
+ORACLE_SID=laxmi; export ORACLE_SID
+ORACLE_TERM=xterm; export ORACLE_TERM
+BASE_PATH=/usr/sbin:$PATH; export BASE_PATH
+PATH=$ORACLE_HOME/bin:$BASE_PATH; export PATH
+
+LD_LIBRARY_PATH=$ORACLE_HOME/lib:/lib:/usr/lib; export LD_LIBRARY_PATH
+CLASSPATH=$ORACLE_HOME/JRE:$ORACLE_HOME/jlib:$ORACLE_HOME/rdbms/jlib; export CLASSPATH
+
+if [ $USER = "oracle" ]; then
+  if [ $SHELL = "/bin/ksh" ]; then
+    ulimit -p 16384
+    ulimit -n 65536
+  else
+    ulimit -u 16384 -n 65536
+  fi
+fi
+
+alias db_env='. /home/oracle/11G_db_env'
+=============================================================
+
+
+# .bash_profile
+
+# Get the aliases and functions
+if [ -f ~/.bashrc ]; then
+        . ~/.bashrc
+fi
+
+# Oracle Settings
+TMP=/tmp; export TMP
+TMPDIR=$TMP; export TMPDIR
+
+ORACLE_HOSTNAME=drdbrafale; export ORACLE_HOSTNAME
+ORACLE_BASE=/oracleapp/app/oracle; export ORACLE_BASE
+GRID_HOME=/oracleapp/app/oracle/19.3.0.0/grid; export GRID_HOME
+DB_HOME=$ORACLE_BASE/product/19.3.0.0/db_1; export ORACLE_HOME
+ORACLE_HOME=$DB_HOME; export ORACLE_HOME
+ORACLE_SID=aryabhat; export ORACLE_SID
+ORACLE_UNQNAME=draryabhat; export ORACLE_UNQNAME
+ORACLE_TERM=xterm; export ORACLE_TERM
+BASE_PATH=/usr/sbin:$PATH; export BASE_PATH
+PATH=$ORACLE_HOME/bin:$BASE_PATH; export PATH
+LD_LIBRARY_PATH=$ORACLE_HOME/lib:/lib:/usr/lib; export LD_LIBRARY_PATH
+CLASSPATH=$ORACLE_HOME/JRE:$ORACLE_HOME/jlib:$ORACLE_HOME/rdbms/jlib; export CLASSPATH
+
+export AGENT_HOME=/oracleapp/app/oracle/agent/agent13c/agent_13.4.0.0.0/bin
+
+if [ $USER = "oracle" ]; then
+  if [ $SHELL = "/bin/ksh" ]; then
+    ulimit -p 16384
+    ulimit -n 65536
+  else
+    ulimit -u 16384 -n 65536
+  fi
+fi
+
+
+alias grid_env='. /home/oracle/grid_env'
+alias db_env='. /home/oracle/db_env'
+
+export HISTTIMEFORMAT="%d/%m/%y %T "
+
+mkdir -p /oracleapp/app/oracle/product/19.3.0.0/db_1
+mkdir -p /oracleapp/app/oracle/19.3.0.0/grid
+chown -R oracle:oinstall /oracleapp/
+chmod -R 775 /oracleapp/
+==================================================================
+
+mkdir -p /oracleapp/app/oracle/product/11.2.0.4/db_1
+chown -R oracle:oinstall /oracleapp/
+chmod -R 775 /oracleapp/
+
+
+
+TMP=/tmp; export TMP
+TMPDIR=$TMP; export TMPDIR
+
+ORACLE_HOSTNAME=db-expdp-vikram; export ORACLE_HOSTNAME
+#ORACLE_UNQNAME=DB11G; export ORACLE_UNQNAME
+ORACLE_BASE=/oracleapp/app/oracle; export ORACLE_BASE
+ORACLE_HOME=$ORACLE_BASE/product/19.3.0.0/db_1; export ORACLE_HOME
+ORACLE_SID=aryabhat; export ORACLE_SID
+ORACLE_TERM=xterm; export ORACLE_TERM
+PATH=/usr/sbin:$PATH; export PATH
+PATH=$ORACLE_HOME/bin:$PATH; export PATH
+
+LD_LIBRARY_PATH=$ORACLE_HOME/lib:/lib:/usr/lib; export LD_LIBRARY_PATH
+CLASSPATH=$ORACLE_HOME/JRE:$ORACLE_HOME/jlib:$ORACLE_HOME/rdbms/jlib; export CLASSPATH

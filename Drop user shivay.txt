@@ -1,0 +1,291 @@
+THORLEB,THORLEBMOB,TMPTHORLEB,THORLEBMB,ORACORETHORLEB,GLBTHORLEB 
+SALCBS,GLBSALCBS,ORACORESALCBS,TMPSALCBS
+GIRNARECCS,TMPGIRNARECCS,ORACOREGIRNARECCS,GIRNARECCSMOB,GIRNARECCSMB,GLBGIRNARECCS 
+RAJCBS,ORACORERAJCBS,TMPRAJCBS,RAJCBSMB,GLBRAJCBS
+
+select username,default_tablespace from dba_users where username='THORLEB';   					THORLEB  34GB
+select username,default_tablespace from dba_users where username='THORLEBMOB';  				MOBILEAPP
+select username,default_tablespace from dba_users where username='TMPTHORLEB';   				BANKTEMP
+select username,default_tablespace from dba_users where username='THORLEBMB'; 					MOBILEAPP
+select username,default_tablespace from dba_users where username='ORACORETHORLEB';   			ORACORE
+select username,default_tablespace from dba_users where username='GLBTHORLEB'; 					THORLEB
+
+select username,default_tablespace from dba_users where username='SALCBS';   					SALARY_EARNER  59 GB
+select username,default_tablespace from dba_users where username='GLBSALCBS'; 					SALARY_EARNER
+select username,default_tablespace from dba_users where username='ORACORESALCBS';   			ORACORE
+select username,default_tablespace from dba_users where username='TMPSALCBS'; 					BANKTEMP
+
+select username,default_tablespace from dba_users where username='GIRNARECCS';   				GIRNARE_URBAN   60 GB
+select username,default_tablespace from dba_users where username='TMPGIRNARECCS'; 				BANKTEMP
+select username,default_tablespace from dba_users where username='ORACOREGIRNARECCS';  			ORACORE 
+select username,default_tablespace from dba_users where username='GIRNARECCSMOB';  				MOBILEAPP
+select username,default_tablespace from dba_users where username='GIRNARECCSMB';   				MOBILEAPP
+select username,default_tablespace from dba_users where username='GLBGIRNARECCS'; 				GIRNARE_URBAN
+
+select username,default_tablespace from dba_users where username='RAJCBS';   					RAJCBS  86.392334GB
+select username,default_tablespace from dba_users where username='ORACORERAJCBS'; 				ORACORE
+select username,default_tablespace from dba_users where username='TMPRAJCBS';   				BANKTEMP
+select username,default_tablespace from dba_users where username='RAJCBSMB'; 					RAJCBS
+select username,default_tablespace from dba_users where username='GLBRAJCBS'; 					RAJCBS   total 240 GB
+
+
+expdp sys/Parvati786 schemas=THORLEB  directory=SHIVAY_PROD_EXPDP dumpfile=THORLEB_07_NOV_22.dmp logfile=expdpTHORLEB_07_NOV_22.log version=10.2
+expdp sys/Parvati786 schemas=THORLEBMOB  directory=SHIVAY_PROD_EXPDP dumpfile=THORLEBMOB_07_NOV_22.dmp logfile=expdpTHORLEBMOB_07_NOV_22.log version=10.2
+expdp sys/Parvati786 schemas=TMPTHORLEB  directory=SHIVAY_PROD_EXPDP dumpfile=TMPTHORLEB_07_NOV_22.dmp logfile=expdpTMPTHORLEB_07_NOV_22.log version=10.2
+expdp sys/Parvati786 schemas=THORLEBMB  directory=SHIVAY_PROD_EXPDP dumpfile=THORLEBMB_07_NOV_22.dmp logfile=expdpTHORLEBMB_07_NOV_22.log version=10.2
+expdp sys/Parvati786 schemas=ORACORETHORLEB  directory=SHIVAY_PROD_EXPDP dumpfile=ORACORETHORLEB_07_NOV_22.dmp logfile=expdpORACORETHORLEB_07_NOV_22.log version=10.2
+expdp sys/Parvati786 schemas=GLBTHORLEB  directory=SHIVAY_PROD_EXPDP dumpfile=GLBTHORLEB_07_NOV_22.dmp logfile=expdpGLBTHORLEB_07_NOV_22.log version=10.2
+expdp sys/Parvati786 schemas=SALCBS  directory=SHIVAY_PROD_EXPDP dumpfile=SALCBS_07_NOV_22.dmp logfile=expdpSALCBS_07_NOV_22.log version=10.2
+expdp sys/Parvati786 schemas=GLBSALCBS  directory=SHIVAY_PROD_EXPDP dumpfile=GLBSALCBS_07_NOV_22.dmp logfile=expdpGLBSALCBS_07_NOV_22.log version=10.2
+expdp sys/Parvati786 schemas=ORACORESALCBS  directory=SHIVAY_PROD_EXPDP dumpfile=ORACORESALCBS_07_NOV_22.dmp logfile=expdpORACORESALCBS_07_NOV_22.log version=10.2
+expdp sys/Parvati786 schemas=TMPSALCBS  directory=SHIVAY_PROD_EXPDP dumpfile=TMPSALCBS_07_NOV_22.dmp logfile=expdpTMPSALCBS_07_NOV_22.log version=10.2
+expdp sys/Parvati786 schemas=GIRNARECCS  directory=SHIVAY_PROD_EXPDP dumpfile=GIRNARECCS_07_NOV_22.dmp logfile=expdpGIRNARECCS_07_NOV_22.log version=10.2
+expdp sys/Parvati786 schemas=TMPGIRNARECCS  directory=SHIVAY_PROD_EXPDP dumpfile=TMPGIRNARECCS_07_NOV_22.dmp logfile=expdpTMPGIRNARECCS_07_NOV_22.log version=10.2
+expdp sys/Parvati786 schemas=ORACOREGIRNARECCS  directory=SHIVAY_PROD_EXPDP dumpfile=ORACOREGIRNARECCS_07_NOV_22.dmp logfile=expdpORACOREGIRNARECCS_07_NOV_22.log version=10.2
+expdp sys/Parvati786 schemas=GIRNARECCSMOB  directory=SHIVAY_PROD_EXPDP dumpfile=GIRNARECCSMOB_07_NOV_22.dmp logfile=expdpGIRNARECCSMOB_07_NOV_22.log version=10.2
+expdp sys/Parvati786 schemas=GIRNARECCSMB  directory=SHIVAY_PROD_EXPDP dumpfile=GIRNARECCSMB_07_NOV_22.dmp logfile=expdpGIRNARECCSMB_07_NOV_22.log version=10.2
+expdp sys/Parvati786 schemas=GLBGIRNARECCS  directory=SHIVAY_PROD_EXPDP dumpfile=GLBGIRNARECCS_07_NOV_22.dmp logfile=expdpGLBGIRNARECCS_07_NOV_22.log version=10.2
+expdp sys/Parvati786 schemas=RAJCBS  directory=SHIVAY_PROD_EXPDP dumpfile=RAJCBS_07_NOV_22.dmp logfile=expdpSANTDNYEUPI_07_NOV_22.log version=10.2
+expdp sys/Parvati786 schemas=ORACORERAJCBS  directory=SHIVAY_PROD_EXPDP dumpfile=ORACORERAJCBS_07_NOV_22.dmp logfile=expdpSANTDNYEUPI_07_NOV_22.log version=10.2
+expdp sys/Parvati786 schemas=TMPRAJCBS  directory=SHIVAY_PROD_EXPDP dumpfile=TMPRAJCBS_07_NOV_22.dmp logfile=expdpTMPRAJCBS_07_NOV_22.log version=10.2
+expdp sys/Parvati786 schemas=RAJCBSMB  directory=SHIVAY_PROD_EXPDP dumpfile=RAJCBSMB_07_NOV_22.dmp logfile=expdpRAJCBSMB_07_NOV_22.log version=10.2
+expdp sys/Parvati786 schemas=GLBRAJCBS  directory=SHIVAY_PROD_EXPDP dumpfile=GLBRAJCBS_07_NOV_22.dmp logfile=expdpGLBRAJCBS_07_NOV_22.log version=10.2
+
+
+THORLEB,THORLEBMOB,TMPTHORLEB,THORLEBMB,ORACORETHORLEB,GLBTHORLEB 
+SALCBS,GLBSALCBS,ORACORESALCBS,TMPSALCBS
+GIRNARECCS,TMPGIRNARECCS,ORACOREGIRNARECCS,GIRNARECCSMOB,GIRNARECCSMB,GLBGIRNARECCS 
+RAJCBS,ORACORERAJCBS,TMPRAJCBS,RAJCBSMB,GLBRAJCBS
+
+drop user THORLEB cascade;
+drop user THORLEBMOB cascade;
+drop user TMPTHORLEB cascade;
+drop user THORLEBMB cascade;
+drop user ORACORETHORLEB cascade;
+drop user GLBTHORLEB cascade;
+drop user SALCBS cascade;
+drop user GLBSALCBS cascade;
+drop user ORACORESALCBS cascade;
+drop user TMPSALCBS cascade;
+drop user GIRNARECCS cascade;
+drop user TMPGIRNARECCS cascade;
+drop user ORACOREGIRNARECCS cascade;
+drop user GIRNARECCSMOB cascade;
+drop user GIRNARECCSMB cascade;
+drop user GLBGIRNARECCS cascade;
+drop user RAJCBS cascade;
+drop user ORACORERAJCBS cascade;
+drop user TMPRAJCBS cascade;
+drop user RAJCBSMB cascade;
+drop user GLBRAJCBS cascade;
+===================================================================================
+VITAHL instance(Shifted Users from Vikram)
+
+KHANBHI,GLBKHANBHI,ORACOREKHANBHI,KHANBHIMOB,KHANBHIMB 
+RANGNATH,GLBRANGNATH,ORACORERANGNATH,RANGNATHMOB,TMPRANGNATH
+SURANAVP,GLBSURANAVP,ORACORESURANAVP,SURANAVPMB,SURANAVPMOB,TMPSURANAVP
+KBPMJ,GLBKBPMJ,ORACOREKBPMJ,KBPMJMOB,KBPMJMB,ORACOREKBPMJEXT,TMPKBPMJ
+
+
+Falcon (UAT)
+
+RUPAMULTI
+SALCBS
+SAISGBSP
+GIRNARECCS
+GORESH1
+SANJYCCS
+JANHIT
+SHIVSAGAR
+PARAGNSP
+
+select username,default_tablespace from dba_users where username='RUPAMULTI'; 	RUPAMULTI
+select username,default_tablespace from dba_users where username='SALCBS'; 		SALARY_EARNER
+select username,default_tablespace from dba_users where username='SAISGBSP'; 	SAISGBSP
+select username,default_tablespace from dba_users where username='GIRNARECCS';	GIRNARE_URBAN 
+select username,default_tablespace from dba_users where username='GORESH1'; 	GORESH1
+select username,default_tablespace from dba_users where username='SANJYCCS';	SANJAY_COOP 
+select username,default_tablespace from dba_users where username='JANHIT'; 		JANHIT_GBSP
+select username,default_tablespace from dba_users where username='SHIVSAGAR'; 	SHIVSAGAR_CCS
+select username,default_tablespace from dba_users where username='PARAGNSP'; 	PARAGNSP
+
+
+drop user RUPAMULTI cascade;
+drop user SALCBS cascade;
+drop user SAISGBSP cascade;
+drop user GIRNARECCS cascade;
+drop user GORESH1 cascade;
+drop user SANJYCCS cascade;
+drop user JANHIT cascade;
+drop user SHIVSAGAR cascade;
+drop user PARAGNSP cascade;
+
+
+BEDKIHAL
+BPCB
+CHANDGADUAT
+DYPATILTEST
+HUKERITEST
+KRISHNACBSUAT
+
+
+select username,default_tablespace from dba_users where username='BEDKIHAL';		BEDKIHAL
+select username,default_tablespace from dba_users where username='BPCB';			BHADGAON
+select username,default_tablespace from dba_users where username='CHANDGADUAT';		CHANDGADUAT
+select username,default_tablespace from dba_users where username='DYPATILTEST';		DYPATILTEST
+select username,default_tablespace from dba_users where username='HUKERITEST';		HUKERITEST
+select username,default_tablespace from dba_users where username='KRISHNACBSUAT';	UATKRISHNACBS
+
+
+drop user BEDKIHAL cascade;
+drop user BPCB cascade;
+drop user CHANDGADUAT cascade;
+drop user DYPATILTEST cascade;
+drop user HUKERITEST cascade;
+drop user KRISHNACBSUAT cascade;
+
+
+KBPMJV1
+NISHANT1
+NISHANT
+RAJCBS
+KARMVEER
+SHIVMUM
+MAULINIDHI
+USHTAIMULTI
+MAYRGBSP
+CHOICECCS
+JANKCCSSH
+YASHWANT
+RUPANSP
+FRIENDSNSP
+DURGANSP
+GORESH
+SDVSPS
+DHANSNSP
+SHARDA
+JYOTI
+BHAGYAN
+YASHANJALI
+SAISKAIJ
+DNYGBSPR
+SAWATASPS
+
+select username,default_tablespace from dba_users where username='KBPMJV1';		KBPMJV1
+select username,default_tablespace from dba_users where username='NISHANT1';	NISHANT1
+#select username,default_tablespace from dba_users where username='NISHANT';		NISHANT
+#select username,default_tablespace from dba_users where username='FRIENDSNSP';	FRIENDS_GROUP
+#select username,default_tablespace from dba_users where username='DURGANSP';	DURGANSP
+select username,default_tablespace from dba_users where username='RAJCBS';		RAJCBS
+select username,default_tablespace from dba_users where username='SHIVMUM';		SHIVAINSP_MUM
+select username,default_tablespace from dba_users where username='MAULINIDHI';	MAULINIDHI
+select username,default_tablespace from dba_users where username='USHTAIMULTI';	USHTAI_MULTI
+select username,default_tablespace from dba_users where username='MAYRGBSP';	MAYUR_GBSP
+select username,default_tablespace from dba_users where username='CHOICECCS';	CHOICECCS
+select username,default_tablespace from dba_users where username='JANKCCSSH';	JANKALYAN_CCS
+select username,default_tablespace from dba_users where username='YASHWANT';	YASHWANT
+select username,default_tablespace from dba_users where username='RUPANSP';		RUPANSP
+select username,default_tablespace from dba_users where username='GORESH';		GORESH	
+select username,default_tablespace from dba_users where username='SDVSPS';		SIND_VYAPARI
+select username,default_tablespace from dba_users where username='DHANSNSP';	DHANASHRI_DAUND
+select username,default_tablespace from dba_users where username='SHARDA';		SHARDA
+select username,default_tablespace from dba_users where username='JYOTI';		JYOTI
+select username,default_tablespace from dba_users where username='BHAGYAN';		BHAGYA_SHRI
+select username,default_tablespace from dba_users where username='YASHANJALI';	YASHANJALI_NSP
+select username,default_tablespace from dba_users where username='SAISKAIJ';	SAISKAIJ
+select username,default_tablespace from dba_users where username='DNYGBSPR';	DNYGBSP_RAJURI
+select username,default_tablespace from dba_users where username='SAWATASPS';	SAWATA_SAHKARI
+select username,default_tablespace from dba_users where username='KARMVEER';	KARMVEER
+
+
+drop user KBPMJV1 cascade;
+drop user NISHANT1 cascade;
+drop user NISHANT cascade;
+drop user RAJCBS cascade;
+drop user SHIVMUM cascade;
+drop user MAULINIDHI cascade;
+drop user USHTAIMULTI cascade;
+drop user MAYRGBSP cascade;
+drop user CHOICECCS cascade;
+drop user JANKCCSSH cascade;
+drop user YASHWANT cascade;
+drop user RUPANSP cascade;
+drop user FRIENDSNSP cascade;
+drop user DURGANSP cascade;
+drop user GORESH cascade;
+drop user SDVSPS cascade;
+drop user DHANSNSP cascade;
+drop user SHARDA cascade;
+drop user JYOTI cascade;
+drop user BHAGYAN cascade;
+drop user YASHANJALI cascade;
+drop user SAISKAIJ cascade;
+drop user DNYGBSPR cascade;
+drop user SAWATASPS cascade;
+drop user KARMVEER cascade;
+
+ANDERSUL
+DESAIGUNJ
+FAIZCBS
+GAJANANTEST
+GOVERDHAN
+INDNANBNK
+INDNANBNKUAT
+JANKALYAN
+JANKALYANUAT
+KRISHNACBSTEST
+MODERNTEST
+MUKTAI
+PPLCOBNKTEST
+RAVERCBS
+RUCB
+SHEDBALUAT
+SMCBANK
+VYAS
+VYASUAT
+ZPBANKTEST
+
+select username,default_tablespace from dba_users where username='ANDERSUL';		ANDERSUL
+select username,default_tablespace from dba_users where username='DESAIGUNJ';		DESAIGUNJ
+select username,default_tablespace from dba_users where username='FAIZCBS';			FAIZ
+select username,default_tablespace from dba_users where username='GAJANANTEST';		GAJANANTEST
+select username,default_tablespace from dba_users where username='GOVERDHAN';		GOVERDHAN
+select username,default_tablespace from dba_users where username='INDNANBNK';		INDIRA_NANDURBAR
+select username,default_tablespace from dba_users where username='INDNANBNKUAT';	INDIRA_NANDURBAR1
+select username,default_tablespace from dba_users where username='JANKALYAN';		JANKALYAN
+select username,default_tablespace from dba_users where username='JANKALYANUAT';	JANKALYANUAT
+select username,default_tablespace from dba_users where username='KRISHNACBSTEST';	KRISHNATEST
+select username,default_tablespace from dba_users where username='MODERNTEST';		MODERNTEST
+select username,default_tablespace from dba_users where username='MUKTAI';			MUKTAI
+select username,default_tablespace from dba_users where username='PPLCOBNKTEST';	PEOPLE_PACHORA1
+select username,default_tablespace from dba_users where username='RAVERCBS';		RAVERCBS
+#select username,default_tablespace from dba_users where username='RUCB';			RATNAGIRI
+select username,default_tablespace from dba_users where username='SHEDBALUAT';		SHEDBALUAT
+select username,default_tablespace from dba_users where username='SMCBANK';			SMCBANK
+select username,default_tablespace from dba_users where username='VYAS';			VYAS
+select username,default_tablespace from dba_users where username='VYASUAT';			VYASUAT
+select username,default_tablespace from dba_users where username='ZPBANKTEST';		ZPBANKTEST
+
+
+drop user ANDERSUL cascade;
+drop user DESAIGUNJ cascade;
+drop user FAIZCBS cascade;
+drop user GAJANANTEST cascade;
+drop user GOVERDHAN cascade;
+drop user INDNANBNK cascade;
+drop user INDNANBNKUAT cascade;
+drop user JANKALYAN cascade;
+drop user JANKALYANUAT cascade;
+drop user KRISHNACBSTEST cascade;
+drop user MODERNTEST cascade;
+drop user MUKTAI cascade;
+drop user PPLCOBNKTEST cascade;
+drop user RAVERCBS cascade;
+drop user RUCB cascade;
+drop user SHEDBALUAT cascade;
+drop user SMCBANK cascade;
+drop user VYAS cascade;
+drop user VYASUAT cascade;
+drop user ZPBANKTEST cascade;
+
+

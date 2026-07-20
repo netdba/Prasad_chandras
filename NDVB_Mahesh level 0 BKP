@@ -1,0 +1,106 @@
+run
+{
+allocate channel inc_chanel type disk format 'D:\app\oracle\acfsmounts\acfs_archlog\rman_backup\OCT-24-2021_7.30_AM_RMAN_INC_0\DB-%d_date-%T_%s_%u.rman';
+sql 'alter system switch logfile';
+sql 'alter database force logging';
+crosscheck backup;
+delete noprompt expired backup;
+backup as compressed backupset incremental level 0 tag='NDVB_FULL_BKP' database include current controlfile plus archivelog skip inaccessible;
+backup current controlfile for standby format 'D:\app\oracle\acfsmounts\acfs_archlog\rman_backup\OCT-24-2021_7.30_AM_RMAN_INC_0\stnd%u.ctl';
+backup current controlfile format 'D:\app\oracle\acfsmounts\acfs_archlog\rman_backup\OCT-24-2021_7.30_AM_RMAN_INC_0\ctl_%t_dbid%I.rman';
+backup spfile format 'D:\app\oracle\acfsmounts\acfs_archlog\rman_backup\OCT-24-2021_7.30_AM_RMAN_INC_0\spfile_%d_%s_%T_dbid%I.rman';
+REPORT OBSOLETE;
+crosscheck archivelog all;
+delete noprompt expired archivelog all;
+sql 'alter database no force logging';
+}
+===========
+==
+
+=====
+run
+{
+allocate channel full_chanel type disk format '/rman_backup/FULL_BACKUP/RMAN_INC_0_bkup_%T_%U.rman';
+sql 'alter system switch logfile';
+sql 'alter database force logging';
+delete noprompt archivelog until time 'sysdate - 1';
+crosscheck archivelog all;
+delete noprompt force expired archivelog all;
+crosscheck backup;
+delete noprompt force expired backup;
+backup current controlfile format '/rman_backup/FULL_BACKUP/ctl_%t_dbid%I.rman';
+backup current controlfile for standby format '/rman_backup/FULL_BACKUP/standby.ctl';
+backup as compressed backupset incremental level 0 database plus archivelog;
+REPORT OBSOLETE;
+sql 'alter database no force logging';
+release channel full_chanel;
+}
+
+=======
+
+
+run
+{
+allocate channel inc_chanel type disk format 'D:\app\oracle\acfsmounts\acfs_archlog\rman_backup\OCT-24-2021_7.30_AM_RMAN_INC_1\RMAN_INC_bkup_%T_%U.rman';
+sql 'alter system switch logfile';
+sql 'alter database force logging';
+crosscheck archivelog all;
+delete noprompt force expired archivelog all;
+backup as compressed backupset incremental level 1 database plus archivelog;
+backup spfile format 'D:\app\oracle\acfsmounts\acfs_archlog\rman_backup\OCT-24-2021_7.30_AM_RMAN_INC_1\spfile_%d_%s_%T_dbid%I.rman';
+backup current controlfile format 'D:\app\oracle\acfsmounts\acfs_archlog\rman_backup\OCT-24-2021_7.30_AM_RMAN_INC_1\ctl_%t_dbid%I.rman';
+backup current controlfile for standby format 'D:\app\oracle\acfsmounts\acfs_archlog\rman_backup\OCT-24-2021_7.30_AM_RMAN_INC_1\standby.ctl';
+REPORT OBSOLETE;
+sql 'alter database no force logging';
+release channel inc_chanel;
+}
+
+
+
+run
+{
+allocate channel full_chanel type disk format 'E:\rman_backup\JUN-27-2021-6.30AM_Incr_Level_0\RMAN_INC_0_bkup_%T_%U.rman';
+sql 'alter system switch logfile';
+sql 'alter database force logging';
+crosscheck archivelog all;
+delete noprompt force expired archivelog all;
+backup as compressed backupset incremental level 0 database plus archivelog;
+backup spfile format 'E:\rman_backup\JUN-27-2021-6.30AM_Incr_Level_0\spfile_%d_%s_%T_dbid%I.rman';
+backup current controlfile format 'E:\rman_backup\JUN-27-2021-6.30AM_Incr_Level_0\ctl_%t_dbid%I.rman';
+backup current controlfile for standby format 'E:\rman_backup\JUN-27-2021-6.30AM_Incr_Level_0\standby.ctl';
+REPORT OBSOLETE;
+sql 'alter database no force logging';
+release channel full_chanel;
+}
+
+223.196.84.130
+
+
+EAGLE_PROD_EXPDP
+
+E:\CUTBOOK\Cutbook-3-APR-2021\VITHAL
+E:\CUTBOOK\Cutbook-3-APR-2021\VIKRANT
+E:\CUTBOOK\Cutbook-10-APR-2021\SHIVAY  /  E:\CUTBOOK\Cutbook-1-JAN-2022\SHIVAY
+E:\CUTBOOK\Cutbook-10-APR-2021\EAGLE   /  E:\CUTBOOK\Cutbook-1-JAN-2022\EAGLE
+E:\CUTBOOK\Cutbook-24-APR-2021\RAFALE     E:\CUTBOOK\Cutbook-1-JAN-2022\RAFALE
+D:\CutBOOK_23-OCT-2021\VISHNU             E:\CUTBOOK\Cutbook-27-NOV-2021\VISHNU_NEW
+										  E:\CUTBOOK\Cutbook-27-NOV-2021\EAGLE_HYDRABAD
+										  E:\CUTBOOK\Cutbook-25-DEC-2021\VITHAL
+										  E:\CUTBOOK\Cutbook-25-OCT-2021\VIKRANT
+										  D:\Cutbook\10.10.10.202_cutbook_23-OCT-2021
+										  D:\Cutbook\10.10.70.35-cutbook_23-OCT-2021
+										  E:\CUTBOOK\Cutbook-25-DEC-2021\VISHNU    D:\CutBOOK_23-OCT-2021\VISHNU
+										  
+										 
+										  
+
+D:\Standby_cutbook\Cutbook_3-APR-2021
+D:\Cutbook\10.10.10.202-Cutbook_3-APRIL-2021
+D:\Cutbook\10.10.70.35-Cutbook_3-APRIL-2021
+
+
+expdp schemas=SHARADMULTI  directory=PROD_EXPDP dumpfile=SHARADMULTI_12_APR_21.dmp logfile=expdpSHARADMULTI_12_APR_21.log version=10.2
+
+SHARADMULTI/s!a*multi
+
+expdp DHANSNSP/D12$**nsp schemas=DHANSNSP  directory=PROD_EXPDP dumpfile=DHANSNSP_12_4_21.dmp logfile=expdpDHANSNSP_12_4_21.log version=10.2

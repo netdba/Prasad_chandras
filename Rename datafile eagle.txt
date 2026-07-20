@@ -1,0 +1,53 @@
+SYS @ vikram >> select 'alter database rename file '''|| member ||''' '||chr(10)||' TO ''' || '/data1/vikram/onlinelog/' || substr(member,instr(member,'/',-1)+1) || ''';' from v$logfile;
+
+'ALTERDATABASERENAMEFILE'''||MEMBER||''''||CHR(10)||'TO'''||'/DATA1/VITHAL/ONLINELOG/'||SUBSTR(MEMBER,INSTR(MEMBER,'/',-1)+1)||''';'
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+alter database rename file '+REDO01/vikram/onlinelog/group_3.256.1109946681' TO '/data1/vikram/onlinelog/group_3.256.1109946681';
+
+alter database rename file '+REDO01/vikram/onlinelog/group_2.257.1109946737' TO '/data1/vikram/onlinelog/group_2.257.1109946737';
+
+alter database rename file '+REDO01/vikram/onlinelog/group_1.258.1109946815' TO '/data1/vikram/onlinelog/group_1.258.1109946815';
+
+alter database rename file '+REDO02/vikram/onlinelog/group_3.256.1109946681' TO '/data1/vikram/onlinelog/group_3.256.1109946681';
+
+alter database rename file '+REDO02/vikram/onlinelog/group_2.257.1109946737' TO '/data1/vikram/onlinelog/group_2.257.1109946737';
+
+alter database rename file '+REDO02/vikram/onlinelog/group_1.258.1109946815' TO '/data1/vikram/onlinelog/group_1.258.1109946815';
+
+
+
+
+
+
+
+
+
+================================================================================================
+
++EREDO1/eagle/onlinelog/group_2.256.1101043027
++EREDO2/eagle/onlinelog/group_2.256.1101043031
++EREDO1/eagle/onlinelog/group_1.258.1101042849
++EBNKTMP/eagle/onlinelog/group_3.261.1101043049
++ETMP/eagle/onlinelog/group_3.268.1101043053
++EREDO2/eagle/onlinelog/group_1.258.1101042853
++EBNKTMP/eagle/onlinelog/group_4.258.1101042955
++ETMP/eagle/onlinelog/group_4.265.1101042959
++EBNKTMP/eagle/onlinelog/group_5.259.1101042963
++ETMP/eagle/onlinelog/group_5.266.1101042967
++EBNKTMP/eagle/onlinelog/group_6.260.1101042971
++ETMP/eagle/onlinelog/group_6.267.1101042977
+
+
+alter database rename file '+EREDO1/eagle/onlinelog/group_2.256.1101043027' to '/data2/eagle/datafile/group_2.256.1101043027';
+alter database rename file '+EREDO2/eagle/onlinelog/group_2.256.1101043031' to '/data2/eagle/datafile/group_2.256.1101043031';
+alter database rename file '+EREDO1/eagle/onlinelog/group_1.258.1101042849' to '/data2/eagle/datafile/group_1.258.1101042849';
+alter database rename file '+EBNKTMP/eagle/onlinelog/group_3.261.1101043049' to '/data2/eagle/datafile/group_3.261.1101043049';
+alter database rename file '+ETMP/eagle/onlinelog/group_3.268.1101043053' to '/data2/eagle/datafile/group_3.268.1101043053';
+alter database rename file '+EREDO2/eagle/onlinelog/group_1.258.1101042853' to '/data2/eagle/datafile/group_1.258.1101042853';
+alter database rename file '+EBNKTMP/eagle/onlinelog/group_4.258.1101042955' to '/data2/eagle/datafile/group_4.258.1101042955';
+alter database rename file '+ETMP/eagle/onlinelog/group_4.265.1101042959' to '/data2/eagle/datafile/group_4.265.1101042959';
+alter database rename file '+EBNKTMP/eagle/onlinelog/group_5.259.1101042963' to '/data2/eagle/datafile/group_5.259.1101042963';
+alter database rename file '+ETMP/eagle/onlinelog/group_5.266.1101042967' to '/data2/eagle/datafile/group_5.266.1101042967';
+alter database rename file '+EBNKTMP/eagle/onlinelog/group_6.260.1101042971' to '/data2/eagle/datafile/group_6.260.1101042971';
+alter database rename file '+ETMP/eagle/onlinelog/group_6.267.1101042977' to '/data2/eagle/datafile/group_6.267.1101042977';
+

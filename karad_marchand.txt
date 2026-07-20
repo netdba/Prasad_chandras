@@ -1,0 +1,92 @@
+create tablespace sundemo datafile '/oracleapp/u01/app/oracle/oradata/SUN/sundemo01.dbf' size 30G autoextend on maxsize unlimited;
+ALTER TABLESPACE sundemo ADD DATAFILE '/oracleapp/u01/app/oracle/oradata/SUN/sundemo02.dbf' size 30G autoextend on maxsize unlimited;
+create USER KRDMRCCS IDENTIFIED BY KRDMRCCS default tablespace sundemo;
+impdp KRDMRCCS/KRDMRCCS schemas=KRDMRCCS directory=SUN_EXPDP dumpfile=KRDMRCCS_9-2-2021.dmp logfile=impdpKRDMRCCS_9-2-2021.dmp.log remap_tablespace=KARAD_MARCHANT:sundemo TABLE_EXISTS_ACTION=REPLACE
+ 
+create tablespace SAMTA datafile '/app/oracle/oradata/falcon/SAMTA01.dbf' size 10G autoextend on maxsize unlimited;
+ALTER TABLESPACE SAMTA ADD DATAFILE '/app/oracle/oradata/falcon/SAMTA02.dbf' size 10G autoextend on maxsize unlimited;
+ALTER TABLESPACE users ADD DATAFILE '/app/oracle/oradata/falcon/users14.dbf' size 10G autoextend on next 100M;
+create USER SAMATA IDENTIFIED BY SAMATA default tablespace SAMTA;
+
+
+alter database datafile '/app/oracle/oradata/falcon/SAMATA01.dbf' resize 100m;
+alter database datafile '/app/oracle/oradata/falcon/SAMATA02.dbf' resize 100m;
+
+
+create user SAMATAMOB identified by SAMATAMOB  default tablespace MOBILEAPP;
+create user SAMATAMB identified by SAMATAMB  default tablespace MOBILEAPP;
+========================================================================================================================
+
+create tablespace DYPATIL datafile '/data/oracle/oradata/falcon/DYPATIL01.dbf' size 6G autoextend on maxsize unlimited;
+create tablespace MOBILEAPP datafile '/data/oracle/oradata/falcon/MOBILEAPP01.dbf' size 1G autoextend on maxsize unlimited;
+create tablespace ANDERSUL datafile '/data/oracle/oradata/falcon/ANDERSUL01.dbf' size 11G autoextend on maxsize unlimited;
+create tablespace ANDERSUL_ACBK datafile '/data/oracle/oradata/falcon/ANDERSUL_ACBK01.dbf' size 1G autoextend on maxsize unlimited;
+
+DYPATIL,GLBDYPATIL,ORACOREDYPATIL,TMPDYPATIL,DYPATILMOB
+ANDERSUL,GLBANDERSUL,ORACOREANDERSUL,TMPANDERSUL 
+
+select username,default_tablespace from dba_users where username='DYPATIL';            
+select username,default_tablespace from dba_users where username='GLBDYPATIL';          
+select username,default_tablespace from dba_users where username='ORACOREDYPATIL';
+select username,default_tablespace from dba_users where username='TMPDYPATIL';
+select username,default_tablespace from dba_users where username='DYPATILMOB';
+
+select username,default_tablespace from dba_users where username='ANDERSUL';            
+select username,default_tablespace from dba_users where username='GLBANDERSUL';          
+select username,default_tablespace from dba_users where username='ORACOREANDERSUL';
+select username,default_tablespace from dba_users where username='TMPANDERSUL';
+
+create user DYPATIL identified by DYPATIL  default tablespace DYPATIL;                                       
+create user GLBDYPATIL identified by GLBDYPATIL  default tablespace DYPATIL;
+create user ORACOREDYPATIL identified by ORACOREDYPATIL  default tablespace ORACORE;
+create user TMPDYPATIL identified by TMPDYPATIL  default tablespace BANKTEMP;
+create user DYPATILMOB identified by DYPATILMOB  default tablespace MOBILEAPP;
+
+create user ANDERSUL identified by ANDERSUL  default tablespace ANDERSUL;
+create user GLBANDERSUL identified by GLBANDERSUL  default tablespace ANDERSUL;
+create user ORACOREANDERSUL identified by ORACOREANDERSUL  default tablespace ORACORE;
+create user TMPANDERSUL identified by TMPANDERSUL  default tablespace BANKTEMP;
+
+
+expdp DYPATIL/DYPATIL schemas=DYPATIL  directory=VISHNU_PROD_EXPDP dumpfile=DYPATIL_18_2_21.dmp logfile=expdpDYPATIL_18_2_21.log version=10.2
+expdp GLBDYPATIL/GLBDYPATIL schemas=GLBDYPATIL  directory=VISHNU_PROD_EXPDP dumpfile=GLBDYPATIL_18_2_21.dmp logfile=expdpGLBDYPATIL_18_2_21.log version=10.2
+expdp ORACOREDYPATIL/ORACOREDYPATIL_1 schemas=ORACOREDYPATIL  directory=VISHNU_PROD_EXPDP dumpfile=ORACOREDYPATIL_18_2_21.dmp logfile=expdpORACORESNEHNSP_18_2_21.log version=10.2
+expdp TMPDYPATIL/TMPDYPATIL_1 schemas=TMPDYPATIL  directory=VISHNU_PROD_EXPDP dumpfile=TMPDYPATIL_18_2_21.dmp logfile=expdpTMPDYPATIL_18_2_21.log version=10.2
+expdp DYPATILMOB/DYPATILMOB_1 schemas=DYPATILMOB  directory=VISHNU_PROD_EXPDP dumpfile=DYPATILMOB_18_2_21.dmp logfile=expdpDYPATILMOB_18_2_21.log version=10.2
+
+expdp ANDERSUL/ANDERSUL schemas=ANDERSUL  directory=VISHNU_PROD_EXPDP dumpfile=ANDERSUL_18_2_21.dmp logfile=expdpANDERSUL_18_2_21.log version=10.2
+expdp GLBANDERSUL/GLBANDERSUL schemas=GLBANDERSUL  directory=VISHNU_PROD_EXPDP dumpfile=GLBANDERSUL_18_2_21.dmp logfile=expdpGLBANDERSUL_18_2_21.log version=10.2
+expdp ORACOREANDERSUL/ORACOREANDERSUL schemas=ORACOREANDERSUL  directory=VISHNU_PROD_EXPDP dumpfile=ORACOREANDERSUL_18_2_21.dmp logfile=expdpORACOREANDERSUL_18_2_21.log version=10.2
+expdp TMPANDERSUL/TMPANDERSUL schemas=TMPANDERSUL  directory=VISHNU_PROD_EXPDP dumpfile=TMPANDERSUL_18_2_21.dmp logfile=expdpTMPANDERSUL_18_2_21.log version=10.2
+
+
+conn ANDERSUL/ANDERSUL
+select count(*) from user_tables;
+conn GLBANDERSUL/GLBANDERSUL
+select count(*) from user_tables;
+conn ORACOREANDERSUL/ORACOREANDERSUL
+select count(*) from user_tables;
+conn TMPANDERSUL/TMPANDERSUL
+select count(*) from user_tables;
+
+conn ANDERSUL/ANDERSUL
+select count(*) from acbk;
+
+ALTER TABLESPACE ADITYA_NAGPUR_DEMO ADD DATAFILE '/data/oracle/oradata/falcon/ADITYA_NAGPUR_DEMO05.dbf' size 5G autoextend on maxsize unlimited;
+
+
+=====================================================================================
+
+create tablespace OMERGA datafile '/data/oracle/oradata/falcon/OMERGA01.dbf' size 10G autoextend on maxsize unlimited;
+
+create user OMERGA identified by OMERGA  default tablespace OMERGA;
+
+expdp OMERGA/OMERGA schemas=OMERGA directory=EAGLE_PROD_EXPDP dumpfile=OMERGA_21-2-21.dmp logfile=expdpOMERGA_21-2-21.log version=10.2
+
+impdp OMERGA/OMERGA schemas=OMERGA directory=PROD_EXPDP dumpfile=OMERGA_21-2-21.dmp logfile=impdpOMERGA_21-2-21.log TABLE_EXISTS_ACTION=REPLACE transform=OID:n 
+impdp UATADITYA/UATADITYA directory=FALCON_PROD_EXPDP dumpfile=ADITYA_19-2-2021.dmp logfile=impdpADITYA_19-2-2021.log transform=OID:n TABLE_EXISTS_ACTION=REPLACE remap_schema=ADITYA:UATADITYA remap_tablespace=ADITYA_NAGPUR:ADITYA_NAGPUR_DEMO
+==============================================================================================
+
+alter user SAIURBAN identified by SAIURBAN_1;
+alter user SARVOVITA identified by SARVOVITA_1;
+alter user VITHALNSP identified by VITHALNSP_1;

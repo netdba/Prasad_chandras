@@ -1,0 +1,82 @@
+NAGANUR,GLBNGNR,ORACORENAGANUR	
+
+PANDHARIDNRD,GLBPNDR,ORACOREPANDHARIDNRD
+SHRIOM,GLBSROM,ORACORESHRIOM 		 	 	
+ 	 	 	 	  
+select username,default_tablespace from dba_users where default_tablespace='SAMATAUAT';         
+select username,default_tablespace from dba_users where username='GLBSROM';  
+select username,default_tablespace from dba_users where username='ORACORESHRIOM';
+      
+(On Marcos) 
+
+CREATE TABLESPACE "NAGANUR_URBAN" DATAFILE '+DATA/marcos/datafile/NAGANUR_URBAN' SIZE 15G AUTOEXTEND ON NEXT 10K MAXSIZE UNLIMITED LOGGING FORCE LOGGING EXTENT MANAGEMENT LOCAL SEGMENT SPACE MANAGEMENT AUTO;
+
+create user SHRIOM identified by SHRIOM default tablespace SHRIOM_LATUR;
+create user GLBSROM identified by GLBSROM default tablespace SHRIOM_LATUR;
+create user ORACORESHRIOM identified by ORACORESHRIOM default tablespace ORACORE;
+
+/oracleapp/backup/grants.txt
+
+NAGANUR,GLBNGNR,ORACORENAGANUR
+
+(On Vishnu)
+
+alter user NAGANUR identified by NAGANUR_1;
+alter user GLBNGNR identified by GLBNGNR_1;
+alter user ORACORENAGANUR identified by ORACORENAGANUR_1;
+
+(EXPORT 0n VISHNU)
+
+expdp sys/Laxmi786 schemas=PANDHARIDNRD directory=PROD_EXPDP dumpfile=PANDHARIDNRD_6_OCT_22.dmp logfile=expdpPANDHARIDNRD_6_OCT_22.log version=10.2
+expdp sys/Laxmi786 schemas=GLBPNDR directory=PROD_EXPDP dumpfile=GLBPNDR_6_OCT_22.dmp logfile=expdpGLBPNDR6_OCT_22.log version=10.2
+expdp sys/Laxmi786 schemas=ORACOREPANDHARIDNRD directory=PROD_EXPDP dumpfile=ORACOREPANDHARIDNRD_6_OCT_22.dmp logfile=expdpORACOREPANDHARIDNRD_6_OCT_22.log version=10.2
+
+(IMPORT ON MARCOS)
+
+impdp PANDHARIDNRD/PANDHARIDNRD schemas=PANDHARIDNRD directory=PROD_EXPDP dumpfile=PANDHARIDNRD_6_OCT_22.dmp logfile=impdpPANDHARIDNRD_6_OCT_22.log TABLE_EXISTS_ACTION=REPLACE 
+impdp GLBPNDR/GLBPNDR schemas=GLBPNDR directory=PROD_EXPDP dumpfile=GLBPNDR_6_OCT_22.dmp logfile=impdpGLBPNDR_6_OCT_22.log TABLE_EXISTS_ACTION=REPLACE transform=OID:n
+impdp ORACORESHRIOM/ORACORESHRIOM schemas=ORACORESHRIOM directory=PROD_EXPDP dumpfile=OORACORESHRIOM_6_OCT_22.dmp logfile=impdpORACORESHRIOM_6_OCT_22.log TABLE_EXISTS_ACTION=REPLACE transform=OID:n 
+
+NAGANUR,GLBNGNR,ORACORENAGANUR
+
+alter user NAGANUR account unlock;
+alter user GLBNGNR account unlock;
+alter user ORACORENAGANUR account unlock;
+
+
+conn DHANKWAD/KuT#69DnH
+select count(*) from acbk;
+select count(*) from user_tables;
+conn GLBDHAN/GLBDHAN
+select count(*) from user_tables;
+conn ORACOREDHANKWAD/ORACOREDHANKWAD
+select count(*) from user_tables;
+
+
+conn DHANKWAD/DHANKWAD_55
+select count(*) from acbk;
+select count(*) from user_tables;
+conn GLBDHAN/GLBDHAN_56
+select count(*) from user_tables;
+conn ORACOREDHANKWAD/ORACOREDHANKWAD_57
+select count(*) from user_tables;
+
+
+alter user NAGANUR identified by "NaG2U#R" account unlock;
+
+
+
+select DISTINCT OWNER,TABLESPACE_NAME from dba_tables where OWNER='ORACORENAGANUR';
+
+
+select DISTINCT OWNER,TABLESPACE_NAME from dba_tables where OWNER='HEDGEWAR';
+
+select DISTINCT OWNER,TABLESPACE_NAME from dba_tables where tablespace_name='SANKALP';
+
+
+
+
+
+
+
+

@@ -1,0 +1,56 @@
+server : 192.168.80.39  root pass:P@ssw0rd       server : 192.168.80.30   root pass :NskPn@0912
+
+installation process:
+
+step 1:
+[root@PR ~]# yum install samba* -y
+
+step 2:
+Vi /etc/samba/smb.conf
+
+Workgroup = workgroup
+
+[backupsmb]
+
+        path = /home/oracle/NAS
+        writeable = yes
+        browseable = yes
+        valid users = oracle
+
+user: oracle
+pass: oracle
+
+step 3:
+mount process:
+
+create NAS folder using root user: 
+mkdir NAS
+mount NAS server on that folder:
+mount -t cifs -o noperm //192.168.222.39/NAS /home/oracle/NAS
+
+
+mount -t cifs -o noperm //192.168.222.39/nas2 /home/oracle/Eagle_backup
+
+
+mount -t cifs -o noperm //192.168.222.39/nas2 /home/oracle/NAS2/
+
+umount /home/oracle/NAS2/VITHAL/RMAN_BACKUP
+
+Login root
+#> service smb status
+#> service smb start
+
+
+=================================================================================================================================
+
+NAS MOUNT
+
+mkdir -p /home/oracle/BNK
+mount -t nfs 192.168.222.40:/BNK /home/oracle/BNK
+
+
+
+
+umount  -t nfs 192.168.222.40:/BNK /home/oracle/BNK
+
+

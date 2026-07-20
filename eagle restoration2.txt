@@ -1,0 +1,107 @@
+run
+{
+SET NEWNAME FOR DATAFILE 1 TO '/data/eagle/datafile/system.256.1059170801';
+SET NEWNAME FOR DATAFILE 2 TO '/data/eagle/datafile/sysaux.257.1059170801';
+SET NEWNAME FOR DATAFILE 3 TO '/data/eagle/datafile/constemp.256.1059175093';
+SET NEWNAME FOR DATAFILE 4 TO '/data/eagle/datafile/users.259.1059170801';
+SET NEWNAME FOR DATAFILE 5 TO '/data/eagle/datafile/undotbs.260.1059174939';
+SET NEWNAME FOR DATAFILE 6 TO '/data/eagle/datafile/banktemp.257.1059175175';
+SET NEWNAME FOR DATAFILE 7 TO '/data/eagle/datafile/oracore.258.1059175307';
+SET NEWNAME FOR DATAFILE 8 TO '/data/eagle/datafile/zpbank.264.1059518699';
+SET NEWNAME FOR DATAFILE 9 TO '/data/eagle/datafile/mobileapp.261.1059518761';
+SET NEWNAME FOR DATAFILE 10 TO '/data/eagle/datafile/muktai.262.1059678571';
+SET NEWNAME FOR DATAFILE 11 TO '/data/eagle/datafile/muktai_ccs.263.1059678609';
+SET NEWNAME FOR DATAFILE 12 TO '/data/eagle/datafile/wanicbs.267.1059781405';
+SET NEWNAME FOR DATAFILE 13 TO '/data/eagle/datafile/vyas.266.1059852173';
+SET NEWNAME FOR DATAFILE 14 TO '/data/eagle/datafile/ganraj.268.1059852283';
+SET NEWNAME FOR DATAFILE 15 TO '/data/eagle/datafile/users.269.1059911645';
+SET NEWNAME FOR DATAFILE 16 TO '/data/eagle/datafile/goverdhan.270.1059921463';
+SET NEWNAME FOR DATAFILE 17 TO '/data/eagle/datafile/ratnagiri.271.1059921625';
+SET NEWNAME FOR DATAFILE 18 TO '/data/eagle/datafile/vikhe_patil.272.1059948309';
+SET NEWNAME FOR DATAFILE 19 TO '/data/eagle/datafile/bhadgaon.273.1060011059';
+SET NEWNAME FOR DATAFILE 20 TO '/data/eagle/datafile/gajanan.274.1060011233';
+SET NEWNAME FOR DATAFILE 21 TO '/data/eagle/datafile/bedkihal.275.1061223629';
+SET NEWNAME FOR DATAFILE 22 TO '/data/eagle/datafile/chandgad.276.1061223723';
+SET NEWNAME FOR DATAFILE 23 TO '/data/eagle/datafile/vyankatesh.277.1061223799';
+SET NEWNAME FOR DATAFILE 24 TO '/data/eagle/datafile/gajanannsp.278.1061243955';
+SET NEWNAME FOR DATAFILE 25 TO '/data/eagle/datafile/users.279.1061287529';
+SET NEWNAME FOR DATAFILE 26 TO '/data/eagle/datafile/ravercbs.280.1061308353';
+SET NEWNAME FOR DATAFILE 27 TO '/data/eagle/datafile/krishna.281.1061308467';
+SET NEWNAME FOR DATAFILE 28 TO '/data/eagle/datafile/modern.282.1061308573';
+SET NEWNAME FOR DATAFILE 29 TO '/data/eagle/datafile/raver_acbk.283.1061327109';
+SET NEWNAME FOR DATAFILE 30 TO '/data/eagle/datafile/users.284.1061373371';
+SET NEWNAME FOR DATAFILE 31 TO '/data/eagle/datafile/pragati_bank.285.1061419665';
+SET NEWNAME FOR DATAFILE 32 TO '/data/eagle/datafile/omerga.286.1061419815';
+SET NEWNAME FOR DATAFILE 33 TO '/data/eagle/datafile/users.287.1061424057';
+SET NEWNAME FOR DATAFILE 34 TO '/data/eagle/datafile/people_pachora.288.1061426279';
+SET NEWNAME FOR DATAFILE 35 TO '/data/eagle/datafile/people_pachora.289.1061426359';
+SET NEWNAME FOR DATAFILE 36 TO '/data/eagle/datafile/lmcobnk_lasalgaon.290.1061426585';
+SET NEWNAME FOR DATAFILE 37 TO '/data/eagle/datafile/lmcobnk_lasalgaon.291.1061426625';
+SET NEWNAME FOR DATAFILE 38 TO '/data/eagle/datafile/users.292.1061430725';
+SET NEWNAME FOR DATAFILE 39 TO '/data/eagle/datafile/system.293.1061431989';
+SET NEWNAME FOR DATAFILE 40 TO '/data/eagle/datafile/indira.294.1061564577';
+SET NEWNAME FOR DATAFILE 41 TO '/data/eagle/datafile/indira_acbk.295.1061564659';
+SET NEWNAME FOR DATAFILE 42 TO '/data/eagle/datafile/jaiprakash.296.1061564697';
+SET NEWNAME FOR DATAFILE 43 TO '/data/eagle/datafile/smrtabnk_osmanabad.297.1073515801';
+SET NEWNAME FOR DATAFILE 44 TO '/data/eagle/datafile/users.298.1073646919';
+SET NEWNAME FOR DATAFILE 45 TO '/data/eagle/datafile/vyankateshwara.299.1073673117';
+SET NEWNAME FOR DATAFILE 46 TO '/data/eagle/datafile/andersul.300.1074292865';
+SET NEWNAME FOR DATAFILE 47 TO '/data/eagle/datafile/vitaurban.301.1074465383';
+SET NEWNAME FOR DATAFILE 48 TO '/data/eagle/datafile/jankalyan.302.1074628895';
+SET NEWNAME FOR DATAFILE 49 TO '/data/eagle/datafile/jankalyan_ccs.303.1074628935';
+SET NEWNAME FOR DATAFILE 50 TO '/data/eagle/datafile/niphadbnk.304.1074716091';
+SET NEWNAME FOR DATAFILE 51 TO '/data/eagle/datafile/users.305.1074794955';
+SET NEWNAME FOR DATAFILE 52 TO '/data/eagle/datafile/upiapp.306.1075045723';
+SET NEWNAME FOR DATAFILE 53 TO '/data/eagle/datafile/vyankbank.307.1075046149';
+SET NEWNAME FOR DATAFILE 54 TO '/data/eagle/datafile/samta.308.1075046175';
+SET NEWNAME FOR DATAFILE 55 TO '/data/eagle/datafile/smcbank.309.1075480543';
+SET NEWNAME FOR DATAFILE 56 TO '/data/eagle/datafile/dypatil.310.1083349105';
+SET NEWNAME FOR DATAFILE 57 TO '/data/eagle/datafile/vasundhara.311.1083960829';
+SET NEWNAME FOR DATAFILE 58 TO '/data/eagle/datafile/users.312.1084013895';
+SET NEWNAME FOR DATAFILE 59 TO '/data/eagle/datafile/shedbal_bank.313.1085928051';
+SET NEWNAME FOR DATAFILE 60 TO '/data/eagle/datafile/jaikali.314.1085928097';
+SET NEWNAME FOR DATAFILE 61 TO '/data/eagle/datafile/faiz.315.1086623507';
+SET NEWNAME FOR DATAFILE 62 TO '/data/eagle/datafile/maheshbnk.316.1086623665';
+SET NEWNAME FOR DATAFILE 63 TO '/data/eagle/datafile/users.317.1086689317';
+SET NEWNAME FOR DATAFILE 64 TO '/data/eagle/datafile/users.318.1086689367';
+SET NEWNAME FOR DATAFILE 65 TO '/data/eagle/datafile/hukeri.261.1090167507';
+SET NEWNAME FOR DATAFILE 66 TO '/data/eagle/datafile/zpbank.319.1091209709';
+SET NEWNAME FOR DATAFILE 67 TO '/data/eagle/datafile/narsinha_bank.262.1091550731';
+SET NEWNAME FOR DATAFILE 68 TO '/data/eagle/datafile/people_pachora.320.1094491095';
+SET NEWNAME FOR DATAFILE 69 TO '/data/eagle/datafile/jantabank_satara.263.1099139089';
+SET NEWNAME FOR DATAFILE 70 TO '/data/eagle/datafile/jantabank_satara.264.1099231007';
+SET NEWNAME FOR DATAFILE 71 TO '/data/eagle/datafile/users.321.1099315237';
+SET NEWNAME FOR DATAFILE 72 TO '/data/eagle/datafile/desaigunj.322.1108138973';
+SET NEWNAME FOR DATAFILE 73 TO '/data/eagle/datafile/nvmbnk_navapur.323.1109089243';
+SET NEWNAME FOR DATAFILE 74 TO '/data/eagle/datafile/indira_nandurbar.324.1109426713';
+SET NEWNAME FOR DATAFILE 75 TO '/data/eagle/datafile/users.325.1109504151';
+SET NEWNAME FOR DATAFILE 76 TO '/data/eagle/datafile/banktemp.262.1126546145';
+SET NEWNAME FOR DATAFILE 77 TO '/data/eagle/datafile/mphuleurb_patoda.dbf';
+SET NEWNAME FOR DATAFILE 78 TO '/data/eagle/datafile/undotbs.270.1137518347';
+SET NEWNAME FOR DATAFILE 79 TO '/data/eagle/datafile/users.327.1143054103';
+SET NEWNAME FOR DATAFILE 80 TO '/data/eagle/datafile/jsppplcobnk.dbf';
+SET NEWNAME FOR DATAFILE 81 TO '/data/eagle/datafile/users0999.dbf';
+SET NEWNAME FOR DATAFILE 82 TO '/data/eagle/datafile/ymcobank_yeola.dbf';
+SET NEWNAME FOR DATAFILE 83 TO '/data/eagle/datafile/ymcobank_yeola.331.1145967053';
+SET NEWNAME FOR DATAFILE 84 TO '/data/eagle/datafile/ymcobank_yeola.332.1145969269';
+SET NEWNAME FOR DATAFILE 85 TO '/data/eagle/datafile/smcbank.333.1147285769';
+SET NEWNAME FOR DATAFILE 86 TO '/data/eagle/datafile/jijamata_satara.dbf';
+SET NEWNAME FOR DATAFILE 87 TO '/data/eagle/datafile/jijamata_satara.335.1150135521';
+SET NEWNAME FOR DATAFILE 88 TO '/data/eagle/datafile/janta.269.1157570663';
+SET NEWNAME FOR DATAFILE 89 TO '/data/eagle/datafile/janta.271.1157570877';
+SET NEWNAME FOR TEMPFILE 1 TO '/data/eagle/datafile/temp_new2.259.1059174787';
+SET NEWNAME FOR TEMPFILE 2 TO '/data/eagle/datafile/temp_new.258.1059174669';
+restore database;
+switch datafile all;
+switch tempfile all;
+recover database noredo;
+}
+
+
+
+
+1    5120     TEMP_NEW2            32767       /data/eagle/datafile/temp_new2.259.1059174787
+2    32767    TEMP_NEW             32767       /data/eagle/datafile/temp_new.258.1059174669
+
+
+

@@ -1,0 +1,248 @@
+DESAIGUNJ,GLBDESAIGUNJ,ORACOREDESAIGUNJ,TMPDESAIGUNJ 	 	 	 	
+
+
+KBPMJ,GLBKBPMJ,ORACOREKBPMJ,KBPMJMOB,KBPMJMB,TMPKBPMJ
+
+ORACOREKBPMJEXT
+              
+select username,default_tablespace from dba_users where username like'%KHAMGAON%';            
+select username,default_tablespace from dba_users where username ='PANCHAYAT';   
+select username,default_tablespace from dba_users where username='ORACOREDESAIGUNJ';
+select username,default_tablespace from dba_users where username='TMPDESAIGUNJ';
+
+select username,default_tablespace from dba_users where username = 'KBPMJ';               
+select username,default_tablespace from dba_users where username ='GLBKBPMJ';            
+select username,default_tablespace from dba_users where username='ORACOREKBPMJ';   
+select username,default_tablespace from dba_users where username='KBPMJMOB';
+select username,default_tablespace from dba_users where username='KBPMJMB';
+select username,default_tablespace from dba_users where username='TMPKBPMJ';
+select username,default_tablespace from dba_users where username='ORACOREKBPMJEXT';
+
+select username,default_tablespace from dba_users where username = '%SHAR%';               
+select username,default_tablespace from dba_users where username ='GLBGANRAJ';            
+select username,default_tablespace from dba_users where username='ORACOREGANRAJ';   
+select username,default_tablespace from dba_users where username='TMPGANRAJ';
+
+select username,default_tablespace from dba_users where username = 'WANICBS';               
+select username,default_tablespace from dba_users where username ='GLBWANICBS';            
+select username,default_tablespace from dba_users where username='TMPWANICBS';   
+select username,default_tablespace from dba_users where username='ORACOREWANI';                 
+
+2)create tablespace on server which have to shifting users(OEM)--On Eagle
+
+3)create user assign particuler user to respected tablespace
+
+create user DESAIGUNJ identified by DESAIGUNJ  default tablespace DESAIGUNJ;
+create user GLBDESAIGUNJ identified by GLBDESAIGUNJ  default tablespace DESAIGUNJ;
+create user ORACOREDESAIGUNJ identified by ORACOREDESAIGUNJ default tablespace ORACORE;
+create user TMPDESAIGUNJ identified by TMPDESAIGUNJ default tablespace BANKTEMP;
+
+create user RUCB identified by RUCB  default tablespace RATNAGIRI;
+create user GLBRUCB identified by GLBRUCB  default tablespace RATNAGIRI;
+create user TMPRUCB identified by TMPRUCB default tablespace RATNAGIRI;
+create user ORACORERUCB identified by ORACORERUCB default tablespace ORACORE;
+create user RUCBMOB identified by RUCBMOB default tablespace MOBILEAPP;
+
+create user GANRAJ identified by GANRAJ  default tablespace GANRAJ;
+create user GLBGANRAJ identified by GLBGANRAJ  default tablespace GANRAJ;
+create user TMPGANRAJ identified by TMPGANRAJ default tablespace BANKTEMP;
+create user ORACOREGANRAJ identified by ORACOREGANRAJ default tablespace ORACORE;
+
+create user MUKTAI identified by MUKTAI  default tablespace MUKTAI;
+create user GLBMUKTAI identified by GLBMUKTAI  default tablespace MUKTAI;
+create user TMPMUKTAI identified by TMPMUKTAI default tablespace BANKTEMP;
+create user ORACOREMUKTAI identified by ORACOREMUKTAI default tablespace MUKTAI;
+
+
+create user DNYNSHWRI identified by DNYNSHWRI  default tablespace DNYANESHWARI;
+
+4)Required grants to user
+
+/oracleapp/setup/grants.txt
+
+MUKTAI,GLBMUKTAI,ORACOREMUKTAI,TMPMUKTAI,RUCB,GLBRUCB,ORACORERUCB,TMPRUCB,RUCBMOB,GANRAJ,GLBGANRAJ,ORACOREGANRAJ,TMPGANRAJ,WANICBS,GLBWANICBS,ORACOREWANI,TMPWANICBS	
+
+5)check active and inactive session (ON Vithal)
+
+6)alter user on Vithal instance
+
+DESAIGUNJ,GLBDESAIGUNJ,ORACOREDESAIGUNJ,TMPDESAIGUNJ 
+
+KBPMJ,GLBKBPMJ,ORACOREKBPMJ,KBPMJMOB,KBPMJMB,TMPKBPMJ,ORACOREKBPMJEXT
+
+create user KBPMJMOB identified by KBPMJMOB default tablespace MOBILEAPP;
+create user KBPMJMB identified by KBPMJMB default tablespace MOBILEAPP;
+
+
+alter user KBPMJ identified by KBPMJ_1;
+alter user GLBKBPMJ identified by GLBKBPMJ_1;
+alter user ORACOREKBPMJ identified by ORACOREKBPMJ_1;
+alter user KBPMJMOB identified by KBPMJMOB_1;
+alter user KBPMJMB identified by KBPMJMB_1;
+alter user TMPKBPMJ identified by TMPKBPMJ_1;
+alter user ORACOREKBPMJEXT identified by ORACOREKBPMJEXT_1;
+
+alter user RUCB identified by RUCB_1;
+alter user GLBRUCB identified by GLBRUCB_1;
+alter user ORACORERUCB identified by ORACORERUCB_1;
+alter user TMPRUCB identified by TMPRUCB_1;
+alter user RUCBMOB identified by RUCBMOB_1;
+
+alter user GANRAJ identified by GANRAJ_1;
+alter user GLBGANRAJ identified by GLBGANRAJ_1;
+alter user ORACOREGANRAJ identified by ORACOREGANRAJ_1;
+alter user TMPGANRAJ identified by TMPGANRAJ_1;
+
+alter user WANICBS identified by WANICBS_1;
+alter user GLBWANICBS identified by GLBWANICBS_1;
+alter user ORACOREWANI identified by ORACOREWANI_1;
+alter user TMPWANICBS identified by TMPWANICBS_1;
+
+
+drop user GANRAJ cascade;
+drop user GLBGANRAJ cascade;
+drop user ORACOREGANRAJ cascade;
+drop user TMPGANRAJ cascade;
+drop user WANICBS cascade;
+drop user GLBWANICBS cascade;
+drop user ORACOREWANI cascade;
+drop user TMPWANICBS cascade;
+
+GANRAJ
+GLBGANRAJ
+ORACOREGANRAJ
+TMPGANRAJ
+WANICBS
+GLBWANICBS
+ORACOREWANI
+TMPWANICBS
+
+7) Check active and inactive session
+
+8) expdp (Vithal)
+
+expdp PANCHAYAT/PANCHAYAT schemas=PANCHAYAT directory=PROD_EXPDP dumpfile=PANCHAYAT_30_JULY_22.dmp logfile=expdpPANCHAYAT.log version=10.2
+expdp KBPMJMB/KBPMJMB_1 schemas=KBPMJMB  directory=PROD_EXPDP dumpfile=KBPMJMB_22_JULY_22.dmp logfile=expdpKBPMJMB_22_JULY_22.log version=10.2
+expdp KBPMJ/KBPMJ_1 schemas=KBPMJ  directory=PROD_EXPDP dumpfile=KBPMJ_22_JULY_22.dmp logfile=expdpKBPMJ_22_JULY_22.log version=10.2
+expdp TMPMUKTAI/TMPMUKTAI_1 schemas=TMPMUKTAI  directory=EAGLE_PROD_EXPDP dumpfile=TMPMUKTAI_7_NOV_20.dmp logfile=expdpTMPMUKTAI_7_NOV_20.log version=10.2
+
+expdp RUCB/RUCB_1 schemas=RUCB  directory=EAGLE_PROD_EXPDP dumpfile=RUCB_7_NOV_20.dmp logfile=expdpRUCB_7_NOV_20.log version=10.2
+expdp GLBRUCB/GLBRUCB_1 schemas=GLBRUCB  directory=EAGLE_PROD_EXPDP dumpfile=GLBRUCB_7_NOV_20.dmp logfile=expdpGLBRUCB_7_NOV_20.log version=10.2
+expdp ORACORERUCB/ORACORERUCB_1 schemas=ORACORERUCB  directory=EAGLE_PROD_EXPDP dumpfile=ORACORERUCB_7_NOV_20.dmp logfile=expdpORACORERUCB_7_NOV_20.log version=10.2
+expdp TMPRUCB/TMPRUCB_1 schemas=TMPRUCB  directory=EAGLE_PROD_EXPDP dumpfile=TMPRUCB_7_NOV_20.dmp logfile=expdpTMPRUCB_7_NOV_20.log version=10.2
+expdp RUCBMOB/RUCBMOB_1 schemas=RUCBMOB  directory=EAGLE_PROD_EXPDP dumpfile=RUCBMOB_7_NOV_20.dmp logfile=expdpRUCBMOB_7_NOV_20.log version=10.2
+
+expdp GANRAJ/GANRAJ_1 schemas=GANRAJ  directory=EAGLE_PROD_EXPDP dumpfile=GANRAJ_7_NOV_20.dmp logfile=expdpGANRAJ_7_NOV_20.log version=10.2
+expdp GLBGANRAJ/GLBGANRAJ_1 schemas=GLBGANRAJ  directory=EAGLE_PROD_EXPDP dumpfile=GLBGANRAJ_7_NOV_20.dmp logfile=expdpGLBGANRAJ_7_NOV_20.log version=10.2
+expdp ORACOREGANRAJ/ORACOREGANRAJ_1 schemas=ORACOREGANRAJ  directory=EAGLE_PROD_EXPDP dumpfile=ORACOREGANRAJ_7_NOV_20.dmp logfile=expdpORACOREGANRAJ_7_NOV_20.log version=10.2
+expdp TMPGANRAJ/TMPGANRAJ_1 schemas=TMPGANRAJ  directory=EAGLE_PROD_EXPDP dumpfile=TMPGANRAJ_7_NOV_20.dmp logfile=expdpTMPGANRAJ_7_NOV_20.log version=10.2
+
+expdp WANICBS/WANICBS_1 schemas=WANICBS  directory=EAGLE_PROD_EXPDP dumpfile=WANICBS_7_NOV_20.dmp logfile=expdpWANICBS_7_NOV_20.log version=10.2
+expdp GLBWANICBS/GLBWANICBS_1 schemas=GLBWANICBS  directory=EAGLE_PROD_EXPDP dumpfile=GLBWANICBS_7_NOV_20.dmp logfile=expdpGLBWANICBS_7_NOV_20.log version=10.2
+expdp TMPWANICBS/TMPWANICBS_1 schemas=TMPWANICBS  directory=EAGLE_PROD_EXPDP dumpfile=TMPWANICBS_7_NOV_20.dmp logfile=expdpTMPWANICBS_7_NOV_20.log version=10.2
+expdp ORACOREWANI/ORACOREWANI_1 schemas=ORACOREWANI  directory=EAGLE_PROD_EXPDP dumpfile=ORACOREWANI_7_NOV_20.dmp logfile=expdpORACOREWANI_7_NOV_20.log version=10.2
+
+9) SCP 
+
+14)IMPDP (Eagle)
+
+impdp KBPMJMOB/KBPMJMOB schemas=KBPMJMOB directory=PROD_EXPDP dumpfile=KBPMJMOB_22_JULY_22.dmp logfile=impdpKBPMJMOB_22_JULY_22.log TABLE_EXISTS_ACTION=REPLACE transform=OID:n
+impdp KBPMJMB/KBPMJMB schemas=KBPMJMB directory=PROD_EXPDP dumpfile=KBPMJMB_22_JULY_22.dmp logfile=impdpKBPMJMB_22_JULY_22.log TABLE_EXISTS_ACTION=REPLACE transform=OID:n
+impdp ORACOREMUKTAI/ORACOREMUKTAI schemas=ORACOREMUKTAI directory=V_IMP_EXP_DP_2 dumpfile=ORACOREMUKTAI_7_NOV_20.dmp logfile=impdpORACOREMUKTAI_7_NOV-20.log TABLE_EXISTS_ACTION=REPLACE transform=OID:n
+impdp TMPMUKTAI/TMPMUKTAI schemas=TMPMUKTAI directory=V_IMP_EXP_DP_2 dumpfile=TMPMUKTAI_7_NOV_20.dmp logfile=impdpTMPMUKTAI_7_NOV-20.log TABLE_EXISTS_ACTION=REPLACE transform=OID:n
+
+impdp RUCB/RUCB schemas=RUCB directory=V_IMP_EXP_DP_2 dumpfile=RUCB_7_NOV_20.dmp logfile=impdpRUCB__7_NOV_20.log TABLE_EXISTS_ACTION=REPLACE transform=OID:n
+impdp GLBRUCB/GLBRUCB schemas=GLBRUCB directory=V_IMP_EXP_DP_2 dumpfile=GLBRUCB_7_NOV_20.dmp logfile=impdpGLBRUCB_7_NOV-20.log TABLE_EXISTS_ACTION=REPLACE transform=OID:n
+impdp ORACORERUCB/ORACORERUCB schemas=ORACORERUCB directory=V_IMP_EXP_DP_2 dumpfile=ORACORERUCB_7_NOV_20.dmp logfile=impdpORACORERUCB_7_NOV-20.log TABLE_EXISTS_ACTION=REPLACE transform=OID:n
+impdp TMPRUCB/TMPRUCB schemas=TMPRUCB directory=V_IMP_EXP_DP_2 dumpfile=TMPRUCB_7_NOV_20.dmp logfile=impdpTMPRUCB_7_NOV-20.log TABLE_EXISTS_ACTION=REPLACE transform=OID:n
+impdp RUCBMOB/RUCBMOB schemas=RUCBMOB directory=V_IMP_EXP_DP_2 dumpfile=RUCBMOB_7_NOV_20.dmp logfile=impdpRUCBMOB_7_NOV-20.log TABLE_EXISTS_ACTION=REPLACE transform=OID:n
+
+impdp GANRAJ/GANRAJ schemas=GANRAJ directory=V_IMP_EXP_DP_2 dumpfile=GANRAJ_7_NOV_20.dmp logfile=impdpGANRAJ__7_NOV_20.log TABLE_EXISTS_ACTION=REPLACE transform=OID:n
+impdp GLBGANRAJ/GLBGANRAJ schemas=GLBGANRAJ directory=V_IMP_EXP_DP_2 dumpfile=GLBGANRAJ_7_NOV_20.dmp logfile=impdpGLBGANRAJ_7_NOV-20.log TABLE_EXISTS_ACTION=REPLACE transform=OID:n
+impdp ORACOREGANRAJ/ORACOREGANRAJ schemas=ORACOREGANRAJ directory=V_IMP_EXP_DP_2 dumpfile=ORACOREGANRAJ_7_NOV_20.dmp logfile=impdpORACOREGANRAJ_7_NOV-20.log TABLE_EXISTS_ACTION=REPLACE transform=OID:n
+impdp TMPGANRAJ/TMPGANRAJ schemas=TMPGANRAJ directory=V_IMP_EXP_DP_2 dumpfile=TMPGANRAJ_7_NOV_20.dmp logfile=impdpTMPGANRAJ_7_NOV-20.log TABLE_EXISTS_ACTION=REPLACE transform=OID:n
+
+impdp WANICBS/WANICBS schemas=WANICBS directory=V_IMP_EXP_DP_2 dumpfile=WANICBS_7_NOV_20.dmp logfile=impdpWANICBS__7_NOV_20.log TABLE_EXISTS_ACTION=REPLACE transform=OID:n
+impdp GLBWANICBS/GLBWANICBS schemas=GLBWANICBS directory=V_IMP_EXP_DP_2 dumpfile=GLBWANICBS_7_NOV_20.dmp logfile=impdpGLBWANICBS_7_NOV-20.log TABLE_EXISTS_ACTION=REPLACE transform=OID:n
+impdp TMPWANICBS/TMPWANICBS schemas=TMPWANICBS directory=V_IMP_EXP_DP_2 dumpfile=TMPWANICBS_7_NOV_20.dmp logfile=impdpTMPWANICBS_7_NOV-20.log TABLE_EXISTS_ACTION=REPLACE  transform=OID:n
+impdp ORACOREWANI/ORACOREWANI schemas=ORACOREWANI directory=V_IMP_EXP_DP_2 dumpfile=ORACOREWANI_7_NOV_20.dmp logfile=impdpORACOREWANI_7_NOV-20.log TABLE_EXISTS_ACTION=REPLACE transform=OID:n
+
+
+DESAIGUNJ,GLBDESAIGUNJ,ORACOREDESAIGUNJ,TMPDESAIGUNJ 
+
+alter user DESAIGUNJ account unlock;
+alter user GLBDESAIGUNJ account unlock;
+alter user ORACOREDESAIGUNJ account unlock;
+alter user TMPDESAIGUNJ account unlock;
+
+conn KBPMJMOB/KBPMJMOB
+select count(*) from user_tables;
+conn KBPMJMB/KBPMJMB
+select count(*) from user_tables;
+
+
+
+conn ORACOREDESAIGUNJ/ORACOREDESAIGUNJ
+select count(*) from user_tables;
+conn TMPDESAIGUNJ/TMPDESAIGUNJ
+select count(*) from user_tables;
+
+conn RUCB/RUCB
+select count(*) from user_tables;
+conn GLBRUCB/GLBRUCB
+select count(*) from user_tables;
+conn ORACORERUCB/ORACORERUCB
+select count(*) from user_tables;
+conn TMPRUCB/TMPRUCB
+select count(*) from user_tables;
+conn RUCBMOB/RUCBMOB
+select count(*) from user_tables;
+
+conn GANRAJ/GANRAJ
+select count(*) from user_tables;
+conn GLBGANRAJ/GLBGANRAJ
+select count(*) from user_tables;
+conn ORACOREGANRAJ/ORACOREGANRAJ
+select count(*) from user_tables;
+conn TMPGANRAJ/TMPGANRAJ
+select count(*) from user_tables;
+
+conn WANICBS/WANICBS
+select count(*) from user_tables;
+conn GLBWANICBS/GLBWANICBS
+select count(*) from user_tables;
+conn TMPWANICBS/TMPWANICBS
+select count(*) from user_tables;
+conn ORACOREWANI/ORACOREWANI
+select count(*) from user_tables;
+
+
+alter user MUKTAI account unlock;
+alter user GLBMUKTAI account unlock;
+alter user ORACOREMUKTAI account unlock;
+alter user TMPMUKTAI account unlock;
+
+alter user RUCB account unlock;
+alter user GLBRUCB account unlock;
+alter user ORACORERUCB account unlock;
+alter user TMPRUCB account unlock;
+alter user RUCBMOB account unlock;
+
+alter user GANRAJ account unlock;
+alter user GLBGANRAJ account unlock;
+alter user ORACOREGANRAJ account unlock;
+alter user TMPGANRAJ account unlock;
+
+alter user WANICBS account unlock;
+alter user GLBWANICBS account unlock;
+alter user TMPWANICBS account unlock;
+alter user ORACOREWANI account unlock;
+
+
+
+
+
+
+
+
+

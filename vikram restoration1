@@ -1,0 +1,88 @@
+run
+{
+SET NEWNAME FOR DATAFILE 1 TO '+DATA/vikram/datafile/system.266.1109679397';
+SET NEWNAME FOR DATAFILE 2 TO '+DATA/vikram/datafile/sysaux.267.1109679397';
+SET NEWNAME FOR DATAFILE 3 TO '+DATA/vikram/datafile/undotbs1.268.1109679397';
+SET NEWNAME FOR DATAFILE 4 TO '+DATA/vikram/datafile/users.269.1109679397';
+SET NEWNAME FOR DATAFILE 5 TO '+DATA/vikram/datafile/banktemp.256.1109749509';
+SET NEWNAME FOR DATAFILE 6 TO '+DATA/vikram/datafile/constemp.257.1109749577';
+SET NEWNAME FOR DATAFILE 7 TO '+DATA/vikram/datafile/sanmati_nsp';
+SET NEWNAME FOR DATAFILE 8 TO '+DATA/vikram/datafile/sanmati_acbk';
+SET NEWNAME FOR DATAFILE 9 TO '+DATA/vikram/datafile/sharnira_anjangaon.dbf';
+SET NEWNAME FOR DATAFILE 10 TO '+DATA/vikram/datafile/sharnira_acbk.273.1111327399';
+SET NEWNAME FOR DATAFILE 11 TO '+DATA/vikram/datafile/janhit_gbsp.275.1111339265';
+SET NEWNAME FOR DATAFILE 12 TO '+DATA/vikram/datafile/janhit_acbk.dbf';
+SET NEWNAME FOR DATAFILE 13 TO '+DATA/vikram/datafile/surana_vyapari.277.1115248237';
+SET NEWNAME FOR DATAFILE 14 TO '+DATA/vikram/datafile/oracore.278.1115248359';
+SET NEWNAME FOR DATAFILE 15 TO '+DATA/vikram/datafile/mobileapp.279.1115248385';
+SET NEWNAME FOR DATAFILE 16 TO '+DATA/vikram/datafile/rangnath_wani';
+SET NEWNAME FOR DATAFILE 17 TO '+DATA/vikram/datafile/rangnath_wani.281.1115469999';
+SET NEWNAME FOR DATAFILE 18 TO '+DATA/vikram/datafile/rangnath_wani.282.1115470123';
+SET NEWNAME FOR DATAFILE 19 TO '+DATA/vikram/datafile/rangnath_wani.283.1115470211';
+SET NEWNAME FOR DATAFILE 20 TO '+DATA/vikram/datafile/rangnath_acbk';
+SET NEWNAME FOR DATAFILE 21 TO '+DATA/vikram/datafile/rangnath_acbk.285.1115498439';
+SET NEWNAME FOR DATAFILE 22 TO '+DATA/vikram/datafile/rangnath_acbk.286.1115505823';
+SET NEWNAME FOR DATAFILE 23 TO '+DATA/vikram/datafile/surana_vyapari.287.1115547593';
+SET NEWNAME FOR DATAFILE 24 TO '+DATA/vikram/datafile/sarvo_sangamner';
+SET NEWNAME FOR DATAFILE 25 TO '+DATA/vikram/datafile/sarvo_sangamner.289.1115560833';
+SET NEWNAME FOR DATAFILE 26 TO '+DATA/vikram/datafile/sarvo_sangamner.290.1115560943';
+SET NEWNAME FOR DATAFILE 27 TO '+DATA/vikram/datafile/sarvo_sangamner.291.1115561059';
+SET NEWNAME FOR DATAFILE 28 TO '+DATA/vikram/datafile/sarsan_acbk';
+SET NEWNAME FOR DATAFILE 29 TO '+DATA/vikram/datafile/sarsan_acbk.293.1115562531';
+SET NEWNAME FOR DATAFILE 30 TO '+DATA/vikram/datafile/rajcbs.294.1115830309';
+SET NEWNAME FOR DATAFILE 31 TO '+DATA/vikram/datafile/rajcbs.295.1115830349';
+SET NEWNAME FOR DATAFILE 32 TO '+DATA/vikram/datafile/rajcbs.296.1115830357';
+SET NEWNAME FOR DATAFILE 33 TO '+DATA/vikram/datafile/rajcbs.297.1115830365';
+SET NEWNAME FOR DATAFILE 34 TO '+DATA/vikram/datafile/rajcbs.298.1115830401';
+SET NEWNAME FOR DATAFILE 35 TO '+DATA/vikram/datafile/raj_acbk.299.1115830457';
+SET NEWNAME FOR DATAFILE 36 TO '+DATA/vikram/datafile/girnare_urban.300.1115996769';
+SET NEWNAME FOR DATAFILE 37 TO '+DATA/vikram/datafile/girnare_acbk.301.1116018521';
+SET NEWNAME FOR DATAFILE 38 TO '+DATA/vikram/datafile/girnare_urban.302.1116018677';
+SET NEWNAME FOR DATAFILE 39 TO '+DATA/vikram/datafile/girnare_urban.303.1116063155';
+SET NEWNAME FOR DATAFILE 40 TO '+DATA/vikram/datafile/salary_earner';
+SET NEWNAME FOR DATAFILE 41 TO '+DATA/vikram/datafile/salary_earner.305.1116079615';
+SET NEWNAME FOR DATAFILE 42 TO '+DATA/vikram/datafile/salary_earner.306.1116150947';
+SET NEWNAME FOR DATAFILE 43 TO '+DATA/vikram/datafile/khandesh_bhivandi';
+SET NEWNAME FOR DATAFILE 44 TO '+DATA/vikram/datafile/khandesh_bhivandi.308.1116157333';
+SET NEWNAME FOR DATAFILE 45 TO '+DATA/vikram/datafile/khandesh_bhivandi.309.1116157385';
+SET NEWNAME FOR DATAFILE 46 TO '+DATA/vikram/datafile/thorleb.310.1116453175';
+SET NEWNAME FOR DATAFILE 47 TO '+DATA/vikram/datafile/thorleb.311.1116456615';
+SET NEWNAME FOR DATAFILE 48 TO '+DATA/vikram/datafile/tirupati.312.1120648553';
+SET NEWNAME FOR DATAFILE 49 TO '+DATA/vikram/datafile/tirupati.313.1120648627';
+SET NEWNAME FOR DATAFILE 50 TO '+DATA/vikram/datafile/tirupati.314.1120648637';
+SET NEWNAME FOR DATAFILE 51 TO '+DATA/vikram/datafile/tirupati.315.1120648649';
+SET NEWNAME FOR DATAFILE 52 TO '+DATA/vikram/datafile/tirupati.316.1120648657';
+SET NEWNAME FOR DATAFILE 53 TO '+DATA/vikram/datafile/ttmsnetbankapp.317.1120648999';
+SET NEWNAME FOR DATAFILE 54 TO '+DATA/vikram/datafile/tirupati_acbk.318.1120684785';
+SET NEWNAME FOR DATAFILE 55 TO '+DATA/vikram/datafile/tirupati_acbk.319.1120684821';
+SET NEWNAME FOR DATAFILE 56 TO '+DATA/vikram/datafile/tirupati.320.1120693405';
+SET NEWNAME FOR DATAFILE 57 TO '+DATA/vikram/datafile/tirupati_acbk.321.1120693573';
+SET NEWNAME FOR DATAFILE 58 TO '+DATA/vikram/datafile/upiapp.dbf';
+SET NEWNAME FOR DATAFILE 59 TO '+DATA/vikram/datafile/vyankbank.dbf';
+SET NEWNAME FOR DATAFILE 60 TO '+DATA/vikram/datafile/samta.dbf';
+SET NEWNAME FOR DATAFILE 61 TO '+DATA/vikram/datafile/constemp.259.1121193941';
+SET NEWNAME FOR DATAFILE 62 TO '+DATA/vikram/datafile/tirupati_acbk.325.1128799327';
+SET NEWNAME FOR DATAFILE 63 TO '+DATA/vikram/datafile/shripal_nsp.326.1130354557';
+SET NEWNAME FOR DATAFILE 64 TO '+DATA/vikram/datafile/manya_sevak.dbf';
+SET NEWNAME FOR DATAFILE 65 TO '+DATA/vikram/datafile/cbisvk_nagar.328.1135656439';
+SET NEWNAME FOR DATAFILE 66 TO '+DATA/vikram/datafile/yavatmal_empsoc.dbf';
+SET NEWNAME FOR DATAFILE 67 TO '+DATA/vikram/datafile/yavatmal_empsoc.330.1136722937';
+SET NEWNAME FOR DATAFILE 68 TO '+DATA/vikram/datafile/banktemp.260.1139152245';
+SET NEWNAME FOR DATAFILE 69 TO '+DATA/vikram/datafile/yavatmal_empsoc.331.1140271481';
+SET NEWNAME FOR DATAFILE 70 TO '+DATA/vikram/datafile/shahkiyaabhiyanta.dbf';
+SET NEWNAME FOR DATAFILE 71 TO '+DATA/vikram/datafile/utkarsh_sanpada.333.1145480541';
+SET NEWNAME FOR DATAFILE 72 TO '+DATA/vikram/datafile/tirupati.334.1150134961';
+SET NEWNAME FOR DATAFILE 73 TO '+DATA/vikram/datafile/jayhind_sevak.335.1153157841';
+SET NEWNAME FOR TEMPFILE 2 TO '+BNKTMP/vikram/tempfile/temp_new.258.1109947039
+restore database;
+switch datafile all;
+switch tempfile all;
+recover database;
+}
+
+
+
+
+
+
+2    32767    TEMP_NEW             32767       +BNKTMP/vikram/tempfile/temp_new.258.1109947039

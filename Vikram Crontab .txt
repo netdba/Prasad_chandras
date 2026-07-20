@@ -1,0 +1,134 @@
+backup format '/rman_backup/RMAN_BACKUP/SCN_BKP/%d_%s_%p_%c_%t.arc.bkp' archivelog from sequence 7685 until sequence 7700;
+
+
+########################RMAN BACKUP #################################
+
+############ RMAN _FULL_BACKUP #################
+0 10 * * sun /rman_backup/RMAN_BACKUP/VIKRAM_RMAN_INC_0.sh >/dev/null 2>&1
+
+########## RMAN Daily Incremental Backup #################
+06 22 * * mon-sat /rman_backup/RMAN_BACKUP/VIKRAM_RMAN_INC_1.sh >/dev/null 2>&1
+
+
+
+*/15 * * * * rsync -av -e 'ssh -p 10124' /rman_backup/arc_marcos/archive/ oracle@192.168.222.17:/data2/archive_log/drmarcos/
+[oracle@brahmos RMAN_BACKUP]$
+
+
+=============================================================================
+
+#!/bin/bash
+################################################################
+#script for RMAN INC 0 backup for VIKRAM Database.
+#Author Ajay Kshirsagar
+#Created: 7/9/2022
+#Version 1.0
+#Script to take RMAN INC 0 backup.
+################################################################
+
+#Set Environment Variable
+export ORACLE_BASE=/app/app/oracle
+export ORACLE_SID=vikram
+export ORACLE_HOME=/app/app/oracle/product/11.2.0.4
+export PATH=$PATH:$ORACLE_HOME/bin
+
+######################################################################
+#create date directory
+datedirectory=$(date +%m-%d-%y_%H-%M-%S)
+
+mkdir -p /rman_backup/RMAN_BACKUP/"RMAN_FULL_$datedirectory"
+
+#setbackup location
+BackupLocation=/rman_backup/RMAN_BACKUP/RMAN_FULL_$datedirectory
+
+#set log file name
+file_name="$BackupLocation/FULL_RMAN_Backup_`date "+%m-%d-%y_%H-%M-%S"`.log"
+
+#######################################################################
+fullbackup=`rman target / <<EOF
+run
+{
+allocate channel full_chanel type disk format '$BackupLocation/RMAN_full_bkup_%T_%U.rman';
+sql 'alter system switch logfile';
+sql 'alter database force logging';
+crosscheck archivelog all;
+delete noprompt force expired archivelog all;
+crosscheck backup;
+delete noprompt force expired backup;
+backup current controlfile format '$BackupLocation/ctl_%t_dbid%I.rman';
+backup current controlfile for standby format '$BackupLocation/standby_%t_dbid%I.ctl';
+backup as compressed backupset incremental level 0 database plus archivelog;
+delete noprompt force archivelog until time 'sysdate - 1';
+crosscheck archivelog all;
+delete noprompt force expired archivelog all;
+REPORT OBSOLETE;
+sql 'alter database no force logging';
+release channel full_chanel;
+}
+exit
+EOF
+`
+echo -e "$fullbackup\n" > $file_name
+
+#rsync -av /rman_backup/RMAN_BACKUP/ oracle@192.168.80.30:/home/oracle/NAS/MARCOS/RMAN_BACKUP/
+rsync -av -e 'ssh -p 11093' /rman_backup/RMAN_BACKUP/ oracle@192.168.222.18:/home/oracle/NAS2/VIKRAM/RMAN_BACKUP/
+=============================================================================================================================
+/rman_backup/RMAN_BACKUP/VIKRAM_PROD_EXPDP/
+
+*/15 * * * * /oracleapp/scripts/stnd_auto_recover.sh  >> /oracleapp/scripts/stnd_auto_recover.log 2>&1
+=============================================================================================================================
+
+#!/bin/bash
+################################################################
+#script for RMAN INC 1 backup for VIKRAM Database.
+#Author Ajay Kshirsagar
+#Created: 7/9/2022
+#Version 1.0
+#Script to take RMAN INC 1 backup.
+################################################################
+
+#Set Environment Variable
+export ORACLE_BASE=/app/app/oracle
+export ORACLE_SID=vikram
+export ORACLE_HOME=/app/app/oracle/product/11.2.0.4
+export PATH=$PATH:$ORACLE_HOME/bin
+
+######################################################################
+
+#create date directory
+datedirectory=$(date +%m-%d-%y_%H-%M-%S)
+
+mkdir -p /rman_backup/RMAN_BACKUP/"RMAN_INC_$datedirectory"
+
+#setbackup location
+BackupLocation=/rman_backup/RMAN_BACKUP/RMAN_INC_$datedirectory
+
+#set log file name
+file_name="$BackupLocation/INC_RMAN_Backup_`date "+%m-%d-%y_%H-%M-%S"`.log"
+
+backup=`rman target / <<EOF
+run
+{
+allocate channel inc_chanel type disk format '$BackupLocation/RMAN_INC_bkup_%T_%U.rman';
+sql 'alter system switch logfile';
+sql 'alter database force logging';
+crosscheck archivelog all;
+delete noprompt force expired archivelog all;
+backup current controlfile format '$BackupLocation/ctl_%t_dbid%I.rman';
+backup current controlfile for standby format '$BackupLocation/standby.ctl';
+backup as compressed backupset incremental level 1 database plus archivelog;
+crosscheck archivelog all;
+delete noprompt force expired archivelog all;
+sql 'alter database no force logging';
+release channel inc_chanel;
+}
+exit
+EOF
+`
+echo -e "$backup\n" > $file_name
+
+#rsync -av /rman_backup/RMAN_BACKUP/ oracle@192.168.80.30:/home/oracle/NAS/MARCOS/RMAN_BACKUP/
+rsync -av -e 'ssh -p 11093' /rman_backup/RMAN_BACKUP/ oracle@192.168.222.18:/home/oracle/NAS2/VIKRAM/RMAN_BACKUP/
+=========================================================================================================================
+
+

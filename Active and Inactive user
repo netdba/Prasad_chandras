@@ -1,0 +1,116 @@
+exec dbms_stats.gather_schema_stats(ownname=>'&schema_name', CASCADE=>TRUE,ESTIMATE_PERCENT=>dbms_stats.auto_sample_size,degree =>4);
+
+1)Check active and inactive session=========
+
+select max(tdate) from dayend;
+select max(tdate) from daystart;
+=================================================================================================
+
+SELECT 'ALTER SYSTEM KILL SESSION '||''''||sid ||','|| serial#||''''||' immediate;'
+ FROM v$session
+ WHERE status ='ACTIVE' and  USERNAME='SAHWKN';
+ 
+ SELECT 'ALTER SYSTEM KILL SESSION '||''''||sid ||','|| serial#||''''||' immediate;'
+ FROM v$session
+ WHERE status ='INACTIVE' and  USERNAME='GODVARI';
+
+======================================================================================================
+alter system flush shared_pool;
+
+KHANBHI,GLBKHANBHI,ORACOREKHANBHI,KHANBHIMOB,KHANBHIMB
+
+SELECT DISTINCT USERNAME FROM V$SESSION WHERE CLIENT_INFO IS NOT NULL AND USERNAME='KARMVEER';
+
+SELECT 'ALTER SYSTEM KILL SESSION '||''''||sid ||','|| serial#||''''||' immediate;'
+FROM v$session
+WHERE status ='INACTIVE' and type != 'BACKGROUND' and username ='KARMVEER';
+	
+SELECT 'ALTER SYSTEM KILL SESSION '||''''||sid ||','|| serial#||''''||' immediate;'
+FROM v$session
+WHERE status ='ACTIVE' and type != 'BACKGROUND' and username ='KARMVEER';  	
+====================================================================================================================================
+SELECT 'ALTER SYSTEM KILL SESSION '||''''||sid ||','|| serial#||''''||' immediate;'
+ FROM v$session
+ WHERE status ='INACTIVE' and USERNAME like 'KARMVEER';
+ 
+ SELECT 'ALTER SYSTEM KILL SESSION '||''''||sid ||','|| serial#||''''||' immediate;'
+ FROM v$session
+ WHERE status ='ACTIVE' and USERNAME like 'KARMVEER';
+
+==============================================================================================		
+SELECT 'ALTER SYSTEM KILL SESSION '||''''||sid ||','|| serial#||''''||' immediate;'
+FROM v$session
+WHERE status ='INACTIVE' and type != 'BACKGROUND' and username='KARMVEER';			
+==================================================================================================			
+set heading off
+spool on
+spool kill.sql
+SELECT 'ALTER SYSTEM KILL SESSION '||''''||sid ||','|| serial#||''''||' immediate;'
+FROM v$session
+WHERE status ='INACTIVE' and type != 'BACKGROUND';
+spool off
+@kill.sql
+==================================================================================
+spool on
+spool ina.sql
+set heading off
+
+SELECT 'ALTER SYSTEM KILL SESSION '||''''||sid ||','|| serial#||''''||' immediate;'
+FROM v$session
+WHERE status ='INACTIVE' and  USERNAME='SANKALPNSP';
+spool off
+@ina.sql
+	 
+spool on
+spool act.sql
+set heading off
+SELECT 'ALTER SYSTEM KILL SESSION '||''''||sid ||','|| serial#||''''||' immediate;'
+FROM v$session
+WHERE status ='ACTIVE' and  USERNAME='NSANGAMNIDHI';
+spool off
+@act.sql
+==========================================================================================================
+Kill all session user 
+============================================
+
+BEGIN
+FOR r IN (select sid,serial# from v$session where username = 'HUKERI')
+LOOP
+EXECUTE IMMEDIATE 'alter system kill session ''' || r.sid
+|| ',' || r.serial# || '''';
+END LOOP;
+END;
+/
+
+===================================================================================================================
+SELECT 'ALTER SYSTEM KILL SESSION '''||sid||','||serial#||''' IMMEDIATE;' FROM v$session;		
+		
+select sql_id ,prev_sql_id ,sql_address ,sid,serial#,username from v$session where sql_id='6gaqktrhk7mgh';
+
+
+alter system kill session '10911,48903' immediate; 
+alter system kill session '9018,34507' immediate;
+alter system kill session '6926,44946' immediate;
+alter system kill session '1073,47534' immediate;
+alter system kill session '1689,10875' immediate;
+alter system kill session '1901,3992' immediate;
+=================================================================================================================================================
+Kill inactive setion of 1800 sec 
+========================================================================================
+SET LINES 300
+SET PAGES 999
+COL SESSIONS_TO_KILL FOR A50
+SELECT 'ALTER SYSTEM KILL SESSION ' || q'[']' || SID || ',' || SERIAL# || q'[' IMMEDIATE;]' SESSIONS_TO_KILL 
+FROM V$SESSION WHERE STATUS='INACTIVE' AND TYPE != 'BACKGROUND' AND 
+LAST_CALL_ET >= 1800 
+ORDER BY LAST_CALL_ET DESC;
+
+==============================================================================================================
+exec DBMS_SHARED_POOL.PURGE ('00000006349BFD58, 2706911918', 'C');
+exec DBMS_SHARED_POOL.PURGE ('00000007BE80E550, 1819671409', 'C');
+exec DBMS_SHARED_POOL.PURGE ('0000000137E3D100, 3777220080', 'C');
+exec DBMS_SHARED_POOL.PURGE ('000000022E78FE78, 959474304', 'C');   
+exec DBMS_SHARED_POOL.PURGE ('00000006BAA9ADD0, 959474304', 'C');
+exec DBMS_SHARED_POOL.PURGE ('000000089E3D5930, 1842714903', 'C');
+
+select ADDRESS, HASH_VALUE from V$SQLAREA where SQL_Id='56980hjqxb68r';

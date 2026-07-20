@@ -1,0 +1,213 @@
+﻿Gangapur road DC
+1) Vishnu - PR: 192.168.100.114  (Instance name: VISHNU)
+            DR: 192.168.100.112
+			DR NEW :192.168.80.45 (Ambad) root - drserver@cbs
+            Remote :- (223.196.84.153) /25992
+Vishnu new DR : 172.31.4.4(Gangapur road)/192.168.80.45(ambad)
+		 
+Ambad DC
+
+1) VISHNU - PR: 192.168.90.6 (Instance name: VISHNU)              https://192.168.90.6:1158/em
+			DR: 192.168.90.16
+			
+			sys/Laxmi786
+			oracle/Oracle
+
+10.20.3.3			
+			
+2) Vithal - PR: 192.168.80.1   / 1683(Instance name: VITHAL)      https://192.168.80.1:1158/em
+            DR: 192.168.80.11  / 2288
+            Remote :- (103.115.232.9) 10845/48651  // new Remote (103.115.232.9:60013)
+			
+			 sys/Vithal786
+			 oracle/Oracle9216
+		
+#3) Vikrant - PR: 192.168.80.5   / 6654 (Instance name: VIKRANT)    https://192.168.80.5:1158/em   
+             DR: 192.168.80.15  / 5466
+             Remote :- (103.115.239.9) /10845 
+		    
+			sys/Oracle786
+			oracle/oracle
+						 
+			  
+4)  Shivay - PR: 192.168.80.32 / 4916 (Instance name: SHIVAY) /  192.168.80.6 new(Eagle H_DR) / (192.168.30.51 - for WINSCP )   https://192.168.80.32:1158/em   https://192.168.80.32:5500/em/  
+ 			 DR: 192.168.80.41 (Shivay DR)                        
+			 DR: 192.168.80.43 (Eagle DR) 5998
+			  
+			 sys/Parvati786  (Shivay)
+			 sys/Fighter786  (Eagle) 
+			 oracle/oracle_db2
+			 
+5) ARYABHAT - PR: 192.168.80.31 / 6120         https://192.168.80.31:5500/em/    
+			  DR: 192.168.90.37
+			  DR: 192.168.80.42-OLD													P2P Link IP : 192.168.222.142
+			  DR: 192.168.90.14 NEW DR                                              p2p Link IP : 192.168.222.14
+			 
+			 sys/Math314
+			 oracle/oracle_db1			 
+			 
+6)  Finco  - PR: 192.168.80.28:3032       https://192.168.80.28:1158/em/
+			 DR: 192.168.80.29:7230
+			 
+			 sys/Sita786
+			 oracle/oracle
+
+
+7)Tirupati  - PR: 192.168.90.16           https://192.168.90.16:1158/em/
+			  DR: 192.168.80.15/5466
+
+			 sys/Tirupati786
+			 oracle/oracle
+
+
+8) brahmos(marcos)-PR: 192.168.90.7/10322					https://192.168.90.7:1158/em/
+			      -DR: 192.168.45.17/10124  Backup server
+				  -DR: 192.168.90.42  New DR (Continue)
+			
+			  sys/Isro2001
+			  oracle/Mark2
+
+9) arihant(Vikram)-PR: 192.168.90.8/14032         https://192.168.90.8:1158/em/
+			      -DR: 192.168.90.18/11093
+				
+				sys/Vikram786
+				oracle/Ins2009/oracle
+				
+10)  DNYANDA - 192.168.6.89  Administrator/1234   https://10.10.10.10:5500/em/login
+			PR - 10.10.10.10
+			DR - 
+
+			sys/Dnycbs786
+			oracle/dny_oracle
+
+11) Vithal Backup server :192.168.80.60
+12) Shivay Backup server : 192.168.80.59/9665
+13) Eagle Backup Server  : 192.168.45.70/7132
+14) VISHNU Backup Server : 192.168.45.71/10811
+15) Marcos Backup server : 192.168.45.17/10124
+15) Oracle DB Backup Restore: 192.168.45.72
+
+
+/oracleapp/app/oracle/product/11.2.0.4/db_2/root.sh	
+
+	
+Remote Client:
+
+1) NDVB - PR: 10.10.10.41/42 (Instance name: NDVBCBS)
+          DR: 10.10.10.202(local DR)
+	      DR: 10.10.70.35 (Mumbai DR)
+          Remote: - (192.168.1.92)  (dba/dba@netwin)   (dba_netwin / Netwin@dba21)   https://database-scan:1158/em/console/logon/logon
+		  
+2) Mahesh - PR: 192.168.1.250 (Instance name: CBSMH)
+            DR: 192.168.2.252
+            Remote :- (192.168.1.156) (DBUSER/mahesh@123)
+UAT:
+1)	saistnd :- 192.168.100.170 ---Gangapur road (Instance name: KRISHNA)
+2)  wolf :- 192.168.100.120 (V1)-WE8ISO
+3)  LION :- 192.168.100.120 (V2)-UTF8
+
+
+# DELETED 2)	falcon :- 192.168.80.27 /5499  ---- Ambad username:(sys / as sysdba)-(Falcon786)
+
+3)  New Falcon:- 192.168.45.52/7788  Falcon & python (Falcon786 & Python786)     https://192.168.45.52:1158/em/  https://192.168.45.52:5500/em/
+
+
+4) Migration UAT :- 192.168.45.55:8233 panther & jaguar  (Panther786 & Jaguar786)  https://192.168.45.55:5500/em/ (Jaguar)   https://192.168.45.55:1158/em/
+/em
+
+5) Migration UAT(NEW) : - 192.168.40.100 / 3340 harry(19c) & potter(11g)   https://192.168.40.100:1158/em/ (Potter)   https://192.168.40.100:5500/em/
+
+6) Apollo UAT : - 192.168.45.51/13222  APOLLO(V2) (Apollo786) https://192.168.45.51:5500/em/
+   Balaji UAT : - 192.168.45.51/13222  BaLAJI(V1) (Balaji786) https://192.168.45.51:5501/em/
+   
+
+
+3)   Report Server:
+     1) rpvithal :- 192.168.80.4 :2720 (https://192.168.80.4:1158/em) sys/Rptvithal786
+	 2) rptcbs    :- 192.168.100.113 oracle/oracle786 sys/rptcbs786
+	 
+4) Backup Server : 192.168.80.30
+   Backup Server : 192.168.200.9 (2220)    VISHNU 192.168.90.60     192.168.80.60(DB Backup server shifted to ambad)
+
+#5) jsptest/test19c : 192.168.80.40
+
+ 
+
+JANATA BANK   RDP 103.208.75.21 administrator janata@123
+			  DB server : 192.168.10.11
+			  DR server : 192.168.10.225
+ 
+
+
+=======================================================================
+Knowledge Transfer:
+=======================================================================
+1) Oracle s/w installation.
+2) Export and Import Activity.
+3) User creation and specify default tablespace.
+4) OEM monitoring.
+5) PR-DR Lagging.
+6) NDVB archives copy on 10.10.41-42 to 10.10.10.202 and 10.10.70.35
+7) Sunday activity: 1) Full backup 
+		            2) Stat_ gathers (Remaining)
+                    3) Cutbook Activity
+8) User shifting. 
+
+==============================================================================
+SELECT DISTINCT USERNAME FROM V$SESSION WHERE CLIENT_INFO IS NOT NULL AND USERNAME<>'SYSMAN';  = Check Active Users                 
+
+CUTBOOK:  10.10.70.35 (STANDBY SERVER OF NDVBCBS) –Mumbai Server
+Sqlplus / as sysdba
+Alter database open read only;
+Conn ndvbcbs/ndvbcbs
+Cutbook location: D:\standby_cutbook\TESTBAL_Mum.txt
+CUTBOOK:  10.10.10.202 (STANDBY SERVER OF NDVBCBS) – Local 
+C:\Users\dba> sqlplus sys/Oracle786@ndvpdr as sysdba
+Alter database open read only;
+Conn ndvbcbs/ndvbcbs@ndvpdr
+Cutbook location: D:\standby_cutbook\TESTBAL.txt
+CUTBOOK: 192.168.1.252 (STANDBY SERVER OF MAHESH) 
+sqlplus / as sysdba
+Alter database open read only;
+Conn main/main
+Cutbook location: D:\standby_cutbook\TESTBAL.txt
+CUTBOOK: 192.168.80.11 (STANDBY SERVER OF VITTHAL) 
+Sqlplus / as sysdba
+Alter database open read only;
+Conn user/Password === 10 users
+Cutbook location: /oracleapp/scripts/cutbook/TESTBAL.txt
+CUTBOOK: 192.168.90.15 (STANDBY SERVER OF VIKRANT) 
+Sqlplus / as sysdba
+Alter database open read only;
+Conn user/Password ===10 Users
+Cutbook location:  /oracleapp/scripts/cutbook/TESTBAL.txt
+=============================================================================
+CUTBOOK: 192.168.100.112 (STANDBY SERVER OF VISHNU) 
+Sqlplus / as sysdba
+Alter database open read only;
+Conn user/Password === 10 Users
+Cutbook location: /oracleapp/scripts/cutbook/TESTBAL.txt
+Cutbook Activity:
+=============================================================================
+1) Stop crontab on both servers.
+2) DR Side: select name, open_mode, database_role from v$database;
+3) open the standby DB in read only mode
+	SQL> alter database open read only;
+3)	Find the user name and there default tablespace on DR side.
+4)	SQL>select username, default_tablespace from dba_users;
+5) Open the cutbook scripts:
+	Location: /orcleapp/scripts/TESTBAL.txt
+Edit scripts with username and date.
+6) Connect to sql with user we want to take cutbook
+Sqlplus username/password
+7) Run the scripts from sqlprompt
+	SQL>TESTBAL.txt
+8) DR Physical standby database in mount stat.
+	SQL>shut immediate
+	SQL>startup nomount
+	SQL>alter database mount standby database;
+9) Start reschedules cronjob from both servers.
+============================================================================
+
+scp /home/ubuntu/myfile username@IP_of_windows_machine:/C:/Users/Anshul/Desktop 
+

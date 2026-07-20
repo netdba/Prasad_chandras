@@ -1,0 +1,296 @@
+https://blog.pythian.com/oracle-11g-se-switch-over/
+
+https://oracle-base.com/articles/11g/oracle-db-11gr2-installation-on-oracle-linux-7
+
+https://oracle-base.com/articles/19c/oracle-db-19c-installation-on-oracle-linux-7
+
+https://dbatricksworld.com/switch-over-and-switch-back-oracle-11g-manual-data-guard-part-ii/
+
+http://www.roboform.com/password-generator
+
+https://dbaclass.com/article/use-expdp-export-data-physical-standby-database/  (database link)
+
+http://172.20.20.140:98/Login.aspx ==== Leave Portal 
+
+http://172.20.20.140:98/Login.aspx  ======Zimbra Username : ajay.kshirsagar  Pass: A@1234
+
+192.168.8.159 ---Office desktop IP
+======================================
+Mail URL : ajay.kshirsagar@netwinindia.in (Ajax@12345)
+======================================
+https://mail.yahoosmallbusiness.com/saml/login  
+
+Mail id :- netwin_dba@netwinindia.in
+pass:- Netdba@123    Netdba@123
+
+======================================
+Check ASM disk group size 
+======================================
+select name,free_mb/1024,total_mb/1024,free_mb/total_mb*100 as percentage from v$asm_diskgroup;
+
+==================
+# select only user exclude (GLB,ORACORE,TMP,MOB,MB)
+==================
+set heading off;
+select username from dba_users where username not like 'GLB%' AND username not like '%ORACORE%' AND username not like '%TMP%' AND username not like '%MOB' AND username not like '%MB'  AND username not like '%SYSMAN%';
+set heading on;
+
+select username from dba_users where username like 'GLB%' 
+
+select username from dba_users where username  like 'GLB%';
+===================
+# Check active Users 
+===================
+SELECT DISTINCT USERNAME FROM V$SESSION WHERE CLIENT_INFO IS NOT NULL AND USERNAME<>'SYSMAN';  
+
+alter system kill session '1052,62529' immediate;                 
+
+===================
+#Check User Size (Schema)
+===================
+SELECT sum(bytes)/1024/1024/1024 as "Size in GB" from dba_segments WHERE owner = UPPER('&schema_name'); 
+
+   
+===================
+All user (schema SIZE) 
+=====================
+select owner,sum(bytes)/1024/1024/1024 as "Size_MB" from dba_segments where owner not like 'GLB%' and owner not like 'ORACORE%' AND owner not like '%MOB%' AND owner not like '%MB%' AND owner not like '%TMP%'group by owner ORDER BY "Size_MB" DESC;
+ 
+ 
+select owner from dba_segments where owner not like 'GLB%' and owner not like '%MOB%' AND owner not like '%MB%' AND owner not like '%TMP%' owner not like '%MOB%'; 
+
+select u1.USERNAME,u2.username from dba_users u1 left join dba_users u2 on u1.username=substr( u2.username,8,length(u2.username)) where u1.username not like 'ORACORE%' and u1.USERNAME not like '%MOB%' and u1.USERNAME not like 'GLB%' and u1.USERNAME not like '%MB%' AND u1.USERNAME not like '%TMP%';
+ 
+==========================================
+All User List (MAIN user,ORACORE,MOB,MB)
+========================================== 
+col USERNAME for a15
+col username for a19
+col username for a15
+col username for a15
+select u1.USERNAME,u2.username,u3.username,u4.username from dba_users u1 left join dba_users u2 on u1.username=substr( u2.username,8,LENGTH(u2.username)) left join dba_users u3 on concat(u1.username,'MOB')=u3.username left join dba_users u4 on concat(u1.username,'MB')=u4.username WHERE u1.username not like 'ORACORE%' and u1.USERNAME not like '%MOB%' and u1.USERNAME not like 'GLB%' and u1.USERNAME not like '%MB%' AND u1.USERNAME not like '%TMP%' order by u1.USERNAME,u2.username,u3.username,u4.username; 
+ 
+===================
+REM #Archive loggap 
+===================
+SELECT ARCH.THREAD# "Thread", ARCH.SEQUENCE# "Last Sequence Received",
+APPL.SEQUENCE# "Last Sequence Applied",ARCH.APPLIED "Applied",(ARCH.SEQUENCE#-APPL.SEQUENCE#) "Difference"
+FROM
+(SELECT THREAD# ,SEQUENCE#,APPLIED FROM V$ARCHIVED_LOG WHERE (THREAD#,FIRST_TIME ) IN
+(SELECT THREAD#,MAX(FIRST_TIME) FROM V$ARCHIVED_LOG GROUP BY THREAD#)) ARCH,
+(SELECT THREAD# ,SEQUENCE# FROM V$LOG_HISTORY WHERE (THREAD#,FIRST_TIME ) IN
+(SELECT THREAD#,MAX(FIRST_TIME) FROM V$LOG_HISTORY GROUP BY THREAD#)) APPL
+WHERE ARCH.THREAD# = APPL.THREAD#
+ORDER BY 1;
+============================================================================
+Check User session: 
+============================================================================
+set linesize 200
+col OWNER for a12
+col OBJECT_NAME  for a15
+coll OSUSER for a7
+col MACHINE for a10
+select   c.owner,  c.object_name,  c.object_type,  b.sid,  b.serial#,b.status, b.osuser, b.machine
+from v$locked_object a , v$session b, dba_objects c 
+where b.sid = a.session_id and a.object_id = c.object_id and c.owner like '%MAHALAXMI%';   
+
+alter system kill session '8410,2075' immediate;
+alter system kill session '10090,64873' immediate;
+alter system kill session '8410,2075' immediate;
+alter system kill session '10090,64873' immediate;
+alter system kill session '8410,2075' immediate;
+alter system kill session '10090,64873' immediate;
+alter system kill session '10090,64873' immediate;
+alter system kill session '10090,64873' immediate;
+
+=================================================================================
+table lock session:
+=================================================================================
+SET PAGESIZE 300
+set linesize 300
+col OWNER for a15
+col OBJECT_TYPE for a10
+col OBJECT_NAME for a20
+col PROGRAM for a20
+col MACHINE for a20
+col TERMINAL for a10
+col OSUSER for a13
+col USERNAME for a15
+col WAIT_CLASS for a10
+select c.owner,a.sid,a.serial#,c.object_name,a.status, a.machine,c.object_type,a.username,a.terminal,a.program
+from V$session a,V$locked_object b,dba_objects c where a.sid=b.session_id and b.object_id=c.object_id and c.owner = upper('&SCHEMA_NAME'); and c.OBJECT_NAME=upper('&TABLE_NAME');
+============================================================================
+query for table locking with logon_time and machine details
+=============================================================================
+SET PAGESIZE 300
+set linesize 300
+col OWNER for a15
+col OBJECT_TYPE for a10
+col OBJECT_NAME for a10
+col PROGRAM for a10
+col MACHINE for a10
+col TERMINAL for a10
+col OSUSER for a10
+col USERNAME for a10
+col WAIT_CLASS for a10
+select c.owner,a.sid,a.serial#,c.object_name,a.status, a.osuser, a.machine,c.object_type,a.username,a.terminal,a.program,TO_CHAR(a.logon_Time,'DD-MON-YYYY HH24:MI:SS') AS logon_time 
+from V$session a,V$locked_object b,dba_objects c where a.sid=b.session_id and b.object_id=c.object_id and c.owner = upper('&SCHEMA_NAME'); and c.OBJECT_NAME=upper('&TABLE_NAME');
+===========================================================================================================
+Check undo tablespace full (Which user utilized full undotablespace)
+========================================================================
+
+
+show parameter undo;
+
+set pagesize 200
+set lines 200
+set long 999
+col username for a9
+SELECT a.name,b.status , d.username , d.sid , d.serial#
+FROM v$rollname a,v$rollstat b, v$transaction c , v$session d
+WHERE a.usn = b.usn
+AND a.usn = c.xidusn
+AND c.ses_addr = d.saddr
+AND a.name IN (
+SELECT segment_name
+FROM dba_segments
+WHERE tablespace_name = 'UNDOTBS1');
+===========================================================================================
+COLUMN tablespace_name FORMAT A20
+COLUMN Free% FORMAT A20
+SELECT t.tablespace_name, t.total_space_in_MB, f.free_space_in_MB,
+ TO_CHAR((f.free_space_in_MB*100/t.total_space_in_MB),'99990.000') "Free%" 
+ FROM (SELECT tablespace_name, SUM(bytes)/1024/1024 Total_space_in_MB FROM DBA_DATA_FILES GROUP BY tablespace_name) t,
+ (SELECT tablespace_name, SUM(bytes)/1024/1024 Free_space_in_MB FROM DBA_FREE_SPACE GROUP BY tablespace_name) f 
+ WHERE  t.tablespace_name= f.tablespace_name;
+ 
+---tablespace with datafile details-----
+SET LINESIZE 195
+SET PAGESIZE 9999
+SET VERIFY   OFF
+COLUMN tablespace FORMAT a28 HEADING 'Tablespace Name'
+COLUMN filename    FORMAT a50 HEADING 'Filename'
+COLUMN filesize FORMAT 999,999,999,999,999,999,999 HEADING 'File Size'
+COLUMN used FORMAT 99,999,999,999,999,999,999 HEADING 'Used (in bytes)'
+COLUMN pct_used FORMAT 999 HEADING 'Pct. Used'
+BREAK ON report
+COMPUTE SUM OF filesize ON report
+COMPUTE SUM OF used ON report
+COMPUTE AVG OF pct_used ON report
+SELECT /*+ ordered */d.tablespace_name tablespace, d.file_name filename, d.file_id file_id, d.bytes filesize, NVL((d.bytes - s.bytes), d.bytes) used ,
+ TRUNC(((NVL((d.bytes - s.bytes) , d.bytes)) / d.bytes) * 100/(1024*1024))  pct_used FROM sys.dba_data_files d , v$datafile v,
+ ( select file_id, SUM(bytes/(1024*1024)) bytes from sys.dba_free_space GROUP BY file_id) s WHERE (s.file_id (+)= d.file_id) AND (d.file_name = v.name) 
+ UNION 
+ SELECT d.tablespace_name tablespace, d.file_name filename, d.file_id file_id, d.bytes filesize, NVL(t.bytes_cached, 0) used, 
+ TRUNC((t.bytes_cached / d.bytes) * 100) pct_used FROM  sys.dba_temp_files d, v$temp_extent_pool t, 
+ v$tempfile v WHERE (t.file_id (+)= d.file_id) AND (d.file_id = v.file#)
+/
+========================================
+create Tablespace Manually
+========================================
+CREATE TABLESPACE "DUMMY" DATAFILE '+DATA' SIZE 100M AUTOEXTEND ON NEXT 10K MAXSIZE UNLIMITED LOGGING FORCE LOGGING EXTENT MANAGEMENT LOCAL SEGMENT SPACE MANAGEMENT AUTO
+
+CREATE TABLESPACE TEST DATAFILE '/data2/oracle/oradata/python/python/PYTHON/test01.dbf' SIZE 100M AUTOEXTEND ON NEXT 100M LOGGING FORCE LOGGING; 
+
+
+CREATE TABLESPACE "SANMATI_NSP" DATAFILE '+DATA/vikram/datafile/SANMATI_NSP' SIZE 100M AUTOEXTEND ON NEXT 10K MAXSIZE UNLIMITED LOGGING FORCE LOGGING;
+CREATE TABLESPACE "SANMATI_ACBK" DATAFILE '+DATA/vikram/datafile/SANMATI_ACBK' SIZE 100M AUTOEXTEND ON NEXT 10K MAXSIZE UNLIMITED LOGGING FORCE LOGGING;
+
+impdp SANMATI/SANMATI schemas=SANMATI directory=VIKRAM_EXPDP dumpfile=SANMATI_26_JULY_22.dmp logfile=SANMATI.log transform=OID:n remap_tablespace=USERS:SANMATI_NSP,SANMATI_NSP:SANMATI_NSP
+
+
+1)production server NDVB  \\10.10.10.41\d$\app\oracle\acfsmounts\acfs_archlog  ===cut archivelog
+
+2)paste (local remote) F:\oracle\acfsmounts\acfs_archlog\9-8-2020 ====paste archivelog and copy archivelog and 7-zip
+
+3) paste (local DR)   \network\10.10.10.202\f$\oracle\Archdest\ndvpdr===paste only archivelog
+
+4)RMAN ->catelog->yes- >recover
+
+5)copy 7-zip folder and paste to mumbai DR ==\\10.10.70.35\arch_log
+
+6)extract 7-zip 
+
+7)RMAN ->catelog->yes- >recover
+--------------------------------------------------------------------------------------------------
+Oracle Installtion 7.5: https://oracle-base.com/articles/11g/oracle-db-11gr2-installation-on-oracle-linux-7 
+==============================================================================================================
+Xclock Issue : https://www.thegeekdiary.com/how-to-resolve-the-error-bash-xclock-command-not-found-in-centos-rhel/
+==============================================================================================================
+=============================================================================
+Backup status check==
+==============================================================================
+col STATUS format a9
+col hrs format 999.99
+select
+SESSION_KEY, INPUT_TYPE, STATUS,
+to_char(START_TIME,'mm/dd/yy hh24:mi') start_time,
+to_char(END_TIME,'mm/dd/yy hh24:mi')   end_time,
+elapsed_seconds/3600                   hrs
+from V$RMAN_BACKUP_JOB_DETAILS
+order by session_key;
+============================================================================
+SELECT end_time, status
+FROM v$rman_backup_job_details
+WHERE end_time =
+(select max(end_time)
+from v$rman_backup_job_details);
+
+=============================
+Mahesh Bank Connectivity
+============================
+Archive log backup script or Mahesh Bank panchDR-------
+
+sqlplus sys/Oracle786@cbsmain as sysdba ----PRODUCTION
+sqlplus sys/Oracle786@pandr as sysdba ------DR
+rman target sys/Oracle786@pandr ------ RMAN TARGET
+
+CATALOG START WITH 'd:\oracle\cbsmh\arch_log\';
+recover automatic standby database;
+
+
+
+exec proc_clear_temp_storage1;
+
+
+
+
+===================================
+kill INactive session from last 2 Hrs.(72000)
+=====================================
+SET LINES 300
+SET PAGES 999
+COL SESSIONS_TO_KILL FOR A50
+SELECT 'ALTER SYSTEM KILL SESSION ' || q'[']' || SID || ',' || SERIAL# || q'[' IMMEDIATE;]' SESSIONS_TO_KILL
+FROM V$SESSION
+WHERE STATUS='INACTIVE'
+AND TYPE != 'BACKGROUND'
+AND LAST_CALL_ET >= 7200
+ORDER BY LAST_CALL_ET DESC;
+============================================================
+Kill UPI inactive user 
+============================================================
+begin
+		for rs in(select a.value, s.username, s.sid, s.serial# from v$sesstat a, v$statname b, v$session s 
+		          where a.statistic# = b.statistic#  and s.sid=a.sid and b.name = 'opened cursors current' and s.username is not null  AND STATUS='INACTIVE' AND 
+				  LAST_CALL_ET >(case when USERNAME LIKE '%UPI%' then 600 else 1200 end)) 
+		loop
+				execute immediate 'ALTER SYSTEM KILL SESSION '''||rs.sid||','||rs.serial#||''' IMMEDIATE';
+		end loop;
+end;
+/
+
+=============================================================
+Kill UPI high Cursor 
+=============================================================
+begin
+		for rs in(select a.value, s.username, s.sid, s.serial# from v$sesstat a, v$statname b, v$session s 
+		          where a.statistic# = b.statistic#  and s.sid=a.sid and b.name = 'opened cursors current' and s.username is not null  AND STATUS='ACTIVE' AND 
+				  USERNAME LIKE '%UPI%' and value >500 )
+		loop
+				execute immediate 'ALTER SYSTEM KILL SESSION '''||rs.sid||','||rs.serial#||''' IMMEDIATE';
+		end loop;
+end;
+/
+
+===============================================================
